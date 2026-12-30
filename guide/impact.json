@@ -1,7 +1,7 @@
 {
   "version": "1",
   "reviewer": "Codex",
-  "scope": "First review build. Match typed routes, common settings, offline records, conversion safety and service limits.",
+  "scope": "Isolate optional plan fields from mandatory bank fields. Test each distribution on Android's debug JVM test target and also run every available application test task. Keep Play release packaging and lint.",
   "topics": {
     "G100": {
       "decision": "new",
@@ -132,8 +132,8 @@
       "reason": "Read all five switches and verified device-controlled theme."
     },
     "G200": {
-      "decision": "new",
-      "reason": "Verified local JSON and ZIP decoding, manual plans, forecast limits and confirmation."
+      "decision": "verified",
+      "reason": "Verified subscription export parsing still accepts missing optional fields. Strict bank responses keep the separate required-field parser."
     },
     "G201": {
       "decision": "new",

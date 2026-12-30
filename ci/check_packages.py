@@ -102,7 +102,8 @@ def package(pattern,personal):
             sha=os.environ[field].encode()
             need(any(sha in block for block in dex),"Missing "+field+" in "+variant)
             print(variant,field,sha.decode())
-    reports=list((BUILD/"test-results"/("test"+variant[0].upper()+variant[1:]+"UnitTest")).glob("TEST-*.xml"))
+    tested="PersonalDebug" if personal else "PlayDebug"
+    reports=list((BUILD/"test-results"/("test"+tested+"UnitTest")).glob("TEST-*.xml"))
     names=set()
     count=0
     for report in reports:
@@ -111,7 +112,7 @@ def package(pattern,personal):
         names.add(suite.get("name","").split(".")[-1])
         count+=int(suite.get("tests","0"))
     need({"FinanceTest","BankingTest"}<=names and count>0,"Missing financial or banking tests")
-    print(variant,count,"JVM tests passed with package, manifest and variant checks")
+    print(tested,count,"JVM tests passed,",variant,"package, manifest and variant checks passed")
 
 
 if __name__=="__main__":
