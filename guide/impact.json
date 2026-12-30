@@ -1,254 +1,260 @@
 {
   "version": "1",
   "reviewer": "Codex",
-  "scope": "Verify canonical public link resolution and safe chapter reservations. The emulator now compares every restored table with its synthetic source projection and repeats the check after automatic backup.",
+  "scope": "Bind every context to its signed-out, read-only Workflowy destination. Public cross-links use the relations in the on-device reader. Verify the reader's response to an offline retry in G300 and resolve every packaged UI ID on the emulator.",
+  "publicBindingCheck": {
+    "revision": "c83b245e11d062b21c558cfd15649dd1db8229e9",
+    "job": "https://github.com/gernalix/Soldi/actions/runs/52804524065/job/163450248033",
+    "verifiedTopics": 62,
+    "atMs": 1798652481728
+  },
   "topics": {
     "G100": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Checked the balance cutoff, included accounts and independent monthly flows."
     },
     "G101": {
       "decision": "verified",
-      "reason": "The currency and month still represent the same filters. Both receive separate space and fit accessible text sizes on narrow screens."
+      "reason": "Read period controls and per-currency filtering in all month views."
     },
     "G102": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Traced the three groups of menu routes and both settings shortcuts."
     },
     "G103": {
       "decision": "verified",
-      "reason": "The simulated first import now checks its dry run. Empty-profile requirements and the first screen remain unchanged."
+      "reason": "Verified empty state actions and the clean-install restriction on a converted archive."
     },
     "G110": {
-      "decision": "updated",
-      "reason": "Explain title templates in G115 and link them to the two payment forms."
+      "decision": "verified",
+      "reason": "Matched the two payment forms, account constraint, validation and confirmation."
     },
     "G111": {
-      "decision": "updated",
-      "reason": "Added schedule creation and saved bank movement links."
+      "decision": "verified",
+      "reason": "Reviewed copy semantics, repeat exclusions, saved message and statement-linked restrictions."
     },
     "G112": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Verified paired transfer deletion, timed Undo and durable recovery list."
     },
     "G113": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Checked line calculations, protected attachments and separation between item sum and posted total."
     },
     "G114": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Read exact split rounding, first-entry ownership, calendar shifts and count bounds."
     },
     "G120": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Compared current per-account balances with historical Overview and transfer links."
     },
     "G121": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Confirmed currency lock, optional opening date and constraints on earlier transactions."
     },
     "G122": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Checked exact difference calculation and one adjustment without opening balance mutation."
     },
     "G130": {
-      "decision": "updated",
-      "reason": "Describe observed cards, unassigned by default. Keep incomplete details visible for manual correction."
+      "decision": "verified",
+      "reason": "Reviewed card validation, unlinking on deletion and limitations of manual status labels."
     },
     "G140": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Reviewed positive inputs, atomic paired writes and edit versus repeat."
     },
     "G141": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Checked rate direction and treatment of an already included fee."
     },
     "G150": {
-      "decision": "updated",
-      "reason": "Describe ledger thumbnails and the gallery entry. No attachment starts a recognition or indexing operation."
+      "decision": "verified",
+      "reason": "Separated original attachment from the OCR entry point and checked line ownership."
     },
     "G151": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Traced on-device recognition, editable text, preview fields and optional retention."
     },
     "G152": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Checked required debit and credit, transfer preview and manual fallback."
     },
     "G153": {
       "decision": "verified",
-      "reason": "Verified the original document export still operates on validated private bytes."
+      "reason": "Checked MIME choices, provider permissions, original extraction and archive preview limit."
     },
     "G160": {
-      "decision": "updated",
-      "reason": "Check future date defaults, monthly day anchoring and both transfer legs."
+      "decision": "verified",
+      "reason": "Read recurrence generation, calendar boundaries, optional reminders and pause behavior."
     },
     "G161": {
       "decision": "verified",
-      "reason": "This and following now honors the replacement even on a previously overridden first date. Posted dates remain protected."
+      "reason": "Checked occurrence overrides, blocked changes to posted dates and grouped posting."
     },
     "G162": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Checked Android notification permission, profile scope, retrospective cutoff and worker timing."
     },
     "G163": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Checked local first weekday, daily closing balance and currency-specific schedule marks."
     },
     "G170": {
       "decision": "verified",
-      "reason": "The monthly budget heading and chart labels follow the device locale. Per-currency totals and budget calculations stay the same."
+      "reason": "Verified outflow selection, overlapping tag totals and store fallback."
     },
     "G171": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Confirmed monthly replacement range and single-month deletion."
     },
     "G172": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Compared chart dimensions with the six absolute monthly totals and derived net flow."
     },
     "G180": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Compared classification fields with catalogue creation, rename and search routes."
     },
     "G181": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Verified price history by currency, unit price, quantity and selection of the original payment."
     },
     "G182": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Checked ownership, image selector, status transitions and preservation of payment."
     },
     "G190": {
-      "decision": "updated",
-      "reason": "Point to photo browsing and visual comparison as distinct user actions in Search."
+      "decision": "verified",
+      "reason": "Verified all-word matching over posted rows, item text, account, card and retained photo index."
     },
     "G191": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Traced absolute amount comparison, month constraint and replacement by search name."
     },
     "G192": {
-      "decision": "updated",
-      "reason": "Restored the original display-options key and all five switches. No photo search uses this ID."
+      "decision": "verified",
+      "reason": "Read all five switches and verified device-controlled theme."
     },
     "G200": {
-      "decision": "updated",
-      "reason": "Reviewed navigation and separation of statement references from local payments. When a plan is linked to a bank movement, open it under Linked bank movements. Set or remove these links from the movement in Home banking."
+      "decision": "verified",
+      "reason": "Verified local JSON and ZIP decoding, manual plans, forecast limits and confirmation."
     },
     "G201": {
-      "decision": "updated",
-      "reason": "Reviewed navigation and separation of statement references from local payments. For a saved bank reference, tap the linked movement to inspect the statement. Set or remove that reference from the movement in Home banking."
+      "decision": "verified",
+      "reason": "Checked manual entry without mailbox access, matching amount, currency and exclusion recovery."
     },
     "G240": {
-      "decision": "updated",
-      "reason": "Link to the new opt-in. The saved bank page still distinguishes statements from local accounts."
+      "decision": "verified",
+      "reason": "Compared the Overview, Accounts and Settings routes, read-only status and offline filters."
     },
     "G241": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Verified both consent paths, unavailable service in review builds and revocation behavior."
     },
     "G242": {
-      "decision": "updated",
-      "reason": "Reviewed navigation and separation of statement references from local payments. Cards in saved statements lists earlier observations. A bank and the last four digits may match more than one card. Check the original before selecting a default."
+      "decision": "verified",
+      "reason": "Reviewed same-currency associations, optional card selection and time-aligned comparison."
     },
     "G243": {
-      "decision": "updated",
-      "reason": "Reviewed navigation and separation of statement references from local payments. Scroll to Related records for saved documents, receipts and plans when available. They are separate from recording a payment."
+      "decision": "verified",
+      "reason": "Checked pending rejection, signed three-day match window, review requirement and persistent import identity."
     },
     "G244": {
       "decision": "verified",
-      "reason": "The new device assertion compares every statement and its document parts without changing history retention or deletion."
+      "reason": "Traced historical archive and version views as well as disconnected-only removal."
     },
     "G245": {
       "decision": "verified",
-      "reason": "Server deadlines are recorded before validation of partial flags. Incomplete pages never update account data or reduce waiting times."
+      "reason": "Checked rolling quota, failures and stricter provider restrictions against the coordinator."
     },
     "G300": {
-      "decision": "new",
-      "reason": "Read online launch, reader fallback, navigation and absence of embedded credentials."
+      "decision": "updated",
+      "reason": "Verified public destinations within one share, the Android reader’s retry message, related links and the return to a saved form."
     },
     "G301": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Reviewed the shared dropdown and horizontal filters reused by dynamic instances."
     },
     "G302": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Reviewed the Android wheel controls and distinction between local dates and instants."
     },
     "G310": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Mapped the settings sections and the separate bank service route."
     },
     "G311": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Checked the three actual setup actions and the separation between local and verified copies."
     },
     "G320": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Confirmed profile naming, active-only changes, inactive deletion and separate service scopes."
     },
     "G321": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Reviewed generation switch and the one previous set available for undo."
     },
     "G322": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Compared profile event paging with additive import from a matching backup."
     },
     "G330": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Verified folder permission, delayed background work, verified retention and disconnect semantics."
     },
     "G331": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Reviewed hybrid age recipient requirements and older key retention."
     },
     "G332": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Checked opt-in HTTPS endpoint validation and success-only messages."
     },
     "G333": {
       "decision": "verified",
-      "reason": "Both restored profiles must match the reviewed projection. The command still performs a single all-profile replacement and refuses a used destination."
+      "reason": "Verified full replacement, initial import guard, revision checks and recovery key usage."
     },
     "G334": {
       "decision": "verified",
-      "reason": "The test exercises the complete encrypted backup path. Individual SQLite profile transfer still uses its separate settings action."
+      "reason": "Checked raw database import identities, inactive-only new profile and plain export."
     },
     "G350": {
-      "decision": "updated",
-      "reason": "Include balance alerts among the independent local opt-ins. No bank minimum or permission moves between installations."
+      "decision": "verified",
+      "reason": "Checked private database, independent opt-ins and browser boundary."
     },
     "G351": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Confirmed launcher capability check, intent destinations and confirmation ownership."
     },
     "G352": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Verified distinct app and common revisions and allowlisted status fields."
     },
     "G360": {
       "decision": "verified",
-      "reason": "Reviewed recovery visibility after a failed profile read, including retry and the backup shortcut."
+      "reason": "Reviewed validation errors, profile revision conflicts, read failures, storage and provider errors."
     },
     "G193": {
-      "decision": "updated",
-      "reason": "Verified links point to the separately numbered gallery chapter and on-device search still requires an explicit action."
+      "decision": "verified",
+      "reason": "Checked explicit consent, model verification, local indexing, stop, temporary queries, limits, and ordinary search fallback."
     },
     "G194": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Checked payment thumbnails, item ownership, gallery tiles and navigation to the saved transaction."
     },
     "G246": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Checked opt-in, permission denial, equal consecutive complete readings, independent currencies, deduplication and reset."
     },
     "G247": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Checked manual reference selection, unlinked state, preserved historical matches and multiple card versions."
     },
     "G115": {
-      "decision": "new",
+      "decision": "verified",
       "reason": "Verified selection rather than typing, amount direction, exclusions and independent payment identity."
     }
   }

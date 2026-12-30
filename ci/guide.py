@@ -15,6 +15,7 @@ require(guide["appId"]=="com.gernalix.soldi","Wrong adapter")
 require(app.config["workflows"]==["android-ci.yml","migration-ci.yml","android-emulator.yml"],"All checks required")
 require(app.config["anonymousWorkflow"]=="android-ci.yml","Unexpected proof job")
 runtime=read(Path(app.config["generated"]))
+require(runtime["share"]==guide["share"],"Reader bound to another share")
 for entry in guide["contexts"]:
     if entry["state"]!="active":
         continue

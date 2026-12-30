@@ -342,7 +342,7 @@ An incomplete, stale or invalid response cannot replace the last complete copy. 
 
 Tap the question mark on a screen, menu or confirmation. When the public guide is available and Android has a connection, Soldi asks a browser or a compatible app to open the relevant chapter. You need no Workflowy account.
 
-Return to Soldi to read the copy included with your version. If you are offline or the page cannot open, the on-device text stays available. Follow a related title in the reader, try Open online where available or choose Close to return to the form.
+Return to Soldi to read the copy included with your version. If you are offline or the page cannot open, the on-device text stays available. Follow a related title in the reader or try Open online. If Soldi cannot start the browser, it shows a message and keeps your place. If a browser reports a missing page, go back to Soldi to continue reading. Choose Close to return to the form.
 
 The guide uses a shared topic for identical controls. It never needs a payment, account name or recovery key. Preview labels describe a review build. Check your version in Diagnostics.
 

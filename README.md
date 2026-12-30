@@ -8,7 +8,8 @@ cd Soldi
 git submodule update --init --checkout
 ```
 
-- [Guida in inglese](guide/chapters.md) e [inventario dei contesti](guide/registry.json)
+- [Guida pubblica in inglese](https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3) in sola lettura, [testo di questa revisione](guide/chapters.md) e [inventario dei contesti](guide/registry.json)
+- [Overview](https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/a66950e2dd2d), [assistenza anche offline](https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/2e83ca66b94d) e [ripristino dei profili](https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/f74aec383965). Le pagine contrassegnate come Preview descrivono una versione in revisione.
 - [Comportamento e limiti](docs/product.md), [privacy](docs/privacy.md), [dati](apps/soldi/docs/dati.md) e [banche](apps/soldi/docs/banche.md)
 - [Debug, aggiornamento, export e distribuzione](docs/development.md)
 - [Conversione privata di una copia completa](tools/migration/README.md)

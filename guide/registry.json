@@ -7,7 +7,8 @@
   "supported": [
     "1"
   ],
-  "share": null,
+  "share": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3",
+  "rootFingerprint": "9e1e21a3aabebc1771e0422e142d7cfc5904525df16e0cc49f64867c4a4515b1",
   "contexts": [
     {
       "uiId": 1019,
@@ -1906,8 +1907,8 @@
         "G240"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "52404f22-eb14-4634-b710-a66950e2dd2d",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/a66950e2dd2d",
       "state": "active"
     },
     "G101": {
@@ -1920,8 +1921,8 @@
         "G192"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "55f69b4b-6f80-4948-bad0-9c413cade9f1",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/9c413cade9f1",
       "state": "active"
     },
     "G102": {
@@ -1934,8 +1935,8 @@
         "G153"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "e521d043-7552-43e3-977d-6598d3ca21c0",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/6598d3ca21c0",
       "state": "active"
     },
     "G103": {
@@ -1948,8 +1949,8 @@
         "G333"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "8db161d5-6795-4a3a-a8e4-86c286402cb3",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/86c286402cb3",
       "state": "active"
     },
     "G110": {
@@ -1964,8 +1965,8 @@
         "G115"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "68555a70-195f-4ce8-8d71-aef2a8ce9290",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/aef2a8ce9290",
       "state": "active"
     },
     "G111": {
@@ -1981,8 +1982,8 @@
         "G115"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "2dd636bb-7b78-418d-9384-b6bc978462be",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/b6bc978462be",
       "state": "active"
     },
     "G112": {
@@ -1995,8 +1996,8 @@
         "G322"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "dcdf7c87-fad2-4a12-98de-68e2626c8c76",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/68e2626c8c76",
       "state": "active"
     },
     "G113": {
@@ -2010,8 +2011,8 @@
         "G181"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "5018c63d-8265-4067-91b2-968a30a10edc",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/968a30a10edc",
       "state": "active"
     },
     "G114": {
@@ -2024,8 +2025,8 @@
         "G163"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "2bb362b7-89a4-4bb5-bd90-43463fde67eb",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/43463fde67eb",
       "state": "active"
     },
     "G120": {
@@ -2039,8 +2040,8 @@
         "G140"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "c7cb0c15-0c13-4e18-8659-9e4e105e4a68",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/9e4e105e4a68",
       "state": "active"
     },
     "G121": {
@@ -2053,8 +2054,8 @@
         "G242"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "b789d74b-f7af-4a64-afdb-5a1e5f8711ce",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/5a1e5f8711ce",
       "state": "active"
     },
     "G122": {
@@ -2066,8 +2067,8 @@
         "G322"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "33bff920-6324-40cb-b621-0dff51640744",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/0dff51640744",
       "state": "active"
     },
     "G130": {
@@ -2081,8 +2082,8 @@
         "G247"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "6cd7ae35-88a2-4e14-81f8-1a708915c5c3",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/1a708915c5c3",
       "state": "active"
     },
     "G140": {
@@ -2095,8 +2096,8 @@
         "G243"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "7de30fb9-014c-4893-a85c-bf81d720b956",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/bf81d720b956",
       "state": "active"
     },
     "G141": {
@@ -2108,8 +2109,8 @@
         "G120"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "12e57aa6-aec9-4e04-a9d8-da9c25ccb4a2",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/da9c25ccb4a2",
       "state": "active"
     },
     "G150": {
@@ -2123,8 +2124,8 @@
         "G194"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "ad84dc74-2a62-415e-b7f9-d90314896fa2",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/d90314896fa2",
       "state": "active"
     },
     "G151": {
@@ -2137,8 +2138,8 @@
         "G152"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "d7847651-d15c-4802-84c2-8f738b04b0dd",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/8f738b04b0dd",
       "state": "active"
     },
     "G152": {
@@ -2150,8 +2151,8 @@
         "G151"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "96d7175f-1812-4b43-a149-ff7fb9877ef3",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/ff7fb9877ef3",
       "state": "active"
     },
     "G153": {
@@ -2164,8 +2165,8 @@
         "G331"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "1027c7c6-d85a-4200-a5cd-5538e686957f",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/5538e686957f",
       "state": "active"
     },
     "G160": {
@@ -2179,8 +2180,8 @@
         "G111"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "50b832af-14c1-4dc4-ae78-651123f8769a",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/651123f8769a",
       "state": "active"
     },
     "G161": {
@@ -2194,8 +2195,8 @@
       "dependsOn": [
         "G160"
       ],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "70e6e133-6d64-4834-ae5c-45306a9feefb",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/45306a9feefb",
       "state": "active"
     },
     "G162": {
@@ -2208,8 +2209,8 @@
         "G161"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "29879b6f-7705-4530-a7d1-0194ad4d2d81",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/0194ad4d2d81",
       "state": "active"
     },
     "G163": {
@@ -2221,8 +2222,8 @@
         "G161"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "5a1536a1-2a79-4e36-af39-1d3da1ee3836",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/1d3da1ee3836",
       "state": "active"
     },
     "G170": {
@@ -2235,8 +2236,8 @@
         "G192"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "56beb7f8-ae77-4ab6-9bb1-1935bee0561b",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/1935bee0561b",
       "state": "active"
     },
     "G171": {
@@ -2248,8 +2249,8 @@
         "G172"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "fcdec21d-bc61-4720-a02e-45433c5f44b1",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/45433c5f44b1",
       "state": "active"
     },
     "G172": {
@@ -2261,8 +2262,8 @@
         "G170"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "1986cec4-f4ea-479b-8b5f-fbd13fc264ab",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/fbd13fc264ab",
       "state": "active"
     },
     "G180": {
@@ -2275,8 +2276,8 @@
         "G191"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "d7e88423-8e00-4a3f-bfb3-d89431c5a96e",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/d89431c5a96e",
       "state": "active"
     },
     "G181": {
@@ -2288,8 +2289,8 @@
         "G182"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "cc716aa9-d8fb-469e-a99f-865cc12322f5",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/865cc12322f5",
       "state": "active"
     },
     "G182": {
@@ -2301,8 +2302,8 @@
         "G181"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "250f0c37-aee7-45e9-b4ab-22322b4277fd",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/22322b4277fd",
       "state": "active"
     },
     "G190": {
@@ -2315,8 +2316,8 @@
         "G194"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "e156e0fe-66d6-4e55-8da9-46ef2a51d5ba",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/46ef2a51d5ba",
       "state": "active"
     },
     "G191": {
@@ -2328,8 +2329,8 @@
         "G180"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "2e58c4b0-53a7-4c86-b135-8895387ed0e5",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/8895387ed0e5",
       "state": "active"
     },
     "G192": {
@@ -2341,8 +2342,8 @@
         "G170"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "1a3fc36c-bd85-4ee7-8a12-4c2e17502541",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/4c2e17502541",
       "state": "active"
     },
     "G200": {
@@ -2355,8 +2356,8 @@
         "G247"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "92f8c4a6-70f5-4cdb-81c8-2a78b68ff637",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/2a78b68ff637",
       "state": "active"
     },
     "G201": {
@@ -2369,8 +2370,8 @@
         "G247"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "5cc53583-fb75-486e-a466-648491179c94",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/648491179c94",
       "state": "active"
     },
     "G240": {
@@ -2385,8 +2386,8 @@
         "G246"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "eed217ef-098e-4ede-bacb-6442e484a4a2",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/6442e484a4a2",
       "state": "active"
     },
     "G241": {
@@ -2398,8 +2399,8 @@
         "G350"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "776559f3-01dd-4874-906a-b5752b404547",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/b5752b404547",
       "state": "active"
     },
     "G242": {
@@ -2414,8 +2415,8 @@
         "G247"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "12e39999-fd11-4a8b-be28-730ddd257f5b",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/730ddd257f5b",
       "state": "active"
     },
     "G243": {
@@ -2429,8 +2430,8 @@
         "G247"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "2bdceb97-51ab-4b53-a45e-76a06783cfdc",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/76a06783cfdc",
       "state": "active"
     },
     "G244": {
@@ -2444,8 +2445,8 @@
         "G247"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "119af4bf-e99f-4d1d-9a59-c7ff21e10f58",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/c7ff21e10f58",
       "state": "active"
     },
     "G245": {
@@ -2457,8 +2458,8 @@
         "G352"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "9da1cc57-09b2-4d7d-86d9-9c8c315fe99d",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/9c8c315fe99d",
       "state": "active"
     },
     "G300": {
@@ -2471,8 +2472,8 @@
         "G350"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "fbe9fb13-7d86-4d5d-a6b4-2e83ca66b94d",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/2e83ca66b94d",
       "state": "active"
     },
     "G301": {
@@ -2484,8 +2485,8 @@
         "G360"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "69b02c28-23fd-4043-8133-8340c31ad807",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/8340c31ad807",
       "state": "active"
     },
     "G302": {
@@ -2497,8 +2498,8 @@
         "G163"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "44c23d9f-0bfa-428a-aac2-63a2721e78dc",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/63a2721e78dc",
       "state": "active"
     },
     "G310": {
@@ -2513,8 +2514,8 @@
         "G352"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "0aafc89e-fa6a-4327-a4fc-368fd8e5019b",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/368fd8e5019b",
       "state": "active"
     },
     "G311": {
@@ -2528,8 +2529,8 @@
         "G322"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "ba175831-0ceb-4d19-865a-1192a9fd2a19",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/1192a9fd2a19",
       "state": "active"
     },
     "G320": {
@@ -2542,8 +2543,8 @@
         "G350"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "3528f4e9-4174-431a-bcf5-4b463bba1817",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/4b463bba1817",
       "state": "active"
     },
     "G321": {
@@ -2555,8 +2556,8 @@
         "G333"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "b60cc03b-1314-4dd1-ac7f-2a12486414cb",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/2a12486414cb",
       "state": "active"
     },
     "G322": {
@@ -2568,8 +2569,8 @@
         "G333"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "04ec912c-5f0a-42de-95f4-2dc639b07b05",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/2dc639b07b05",
       "state": "active"
     },
     "G330": {
@@ -2583,8 +2584,8 @@
         "G360"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "0fbc9b4c-be14-4eb1-827f-e82e52c67896",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/e82e52c67896",
       "state": "active"
     },
     "G331": {
@@ -2597,8 +2598,8 @@
         "G350"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "c05f788f-1dbb-4ca0-b744-b2b0d90f8605",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/b2b0d90f8605",
       "state": "active"
     },
     "G332": {
@@ -2610,8 +2611,8 @@
         "G350"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "9b822035-43f5-4108-b1bf-cce4223285f0",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/cce4223285f0",
       "state": "active"
     },
     "G333": {
@@ -2624,8 +2625,8 @@
         "G360"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "c7f20e70-1891-4fb4-bc38-f74aec383965",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/f74aec383965",
       "state": "active"
     },
     "G334": {
@@ -2638,8 +2639,8 @@
         "G333"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "39f2528c-86f3-4d4a-833a-3b2e05653bf0",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/3b2e05653bf0",
       "state": "active"
     },
     "G350": {
@@ -2653,8 +2654,8 @@
         "G193"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "8c041d3e-7ad0-45a9-ac66-8a7a559516ef",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/8a7a559516ef",
       "state": "active"
     },
     "G351": {
@@ -2666,8 +2667,8 @@
         "G310"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "697bfb33-01a6-4050-8a24-9348612c97da",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/9348612c97da",
       "state": "active"
     },
     "G352": {
@@ -2679,8 +2680,8 @@
         "G245"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "fce91a00-5a45-490d-98a1-2a2e98238641",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/2a2e98238641",
       "state": "active"
     },
     "G360": {
@@ -2693,8 +2694,8 @@
         "G352"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "e91041ec-a04a-444d-826c-76cab8b30dce",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/76cab8b30dce",
       "state": "active"
     },
     "G193": {
@@ -2707,8 +2708,8 @@
         "G350"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "8aab0e05-4d0b-4665-837e-b2968a0fd036",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/b2968a0fd036",
       "state": "active"
     },
     "G194": {
@@ -2721,8 +2722,8 @@
         "G112"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "ef9e1dad-b5f8-49e7-9ca9-de5432275e8e",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/de5432275e8e",
       "state": "active"
     },
     "G246": {
@@ -2738,8 +2739,8 @@
       "dependsOn": [
         "G242"
       ],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "af7d20b9-6475-405e-b68a-3f73bff35ee6",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/3f73bff35ee6",
       "state": "active"
     },
     "G247": {
@@ -2753,8 +2754,8 @@
         "G244"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "4783823c-f266-49b5-8f9e-3903c18e1e51",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/3903c18e1e51",
       "state": "active"
     },
     "G115": {
@@ -2767,8 +2768,8 @@
         "G113"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "d1869af4-fe4a-4663-9cdf-1391fd97868f",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/1391fd97868f",
       "state": "active"
     }
   }
