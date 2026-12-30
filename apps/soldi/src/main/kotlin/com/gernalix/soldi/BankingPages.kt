@@ -1,0 +1,225 @@
+package com.gernalix.soldi
+
+import com.gernalix.common.settings.HelpButton
+import com.gernalix.common.settings.HelpKey
+
+import android.content.Intent
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.*
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.*
+import androidx.compose.ui.text.style.*
+import androidx.compose.ui.unit.*
+import com.gernalix.common.storage.EpochMillis
+import java.math.BigDecimal
+import java.math.RoundingMode
+import java.time.*
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+import kotlinx.coroutines.*
+
+@Composable internal fun BankingPages(m:WalletModel,d:Ledger,r:Route) {
+    val data=d.banking
+    val settings=settingsAction("PRODUCT_SETTINGS")
+    when(r.page) {
+        Page.ASSOCIATION -> {
+            val bank=data.banks.firstOrNull{it.id==r.id} ?: return
+            val mapping=data.mappings[r.id to r.extra]
+            val allowed=d.accounts.filter{it.currency==r.extra}
+            var wallet by remember { mutableStateOf(mapping?.account.orEmpty()) }
+            var card by remember { mutableStateOf(mapping?.card.orEmpty()) }
+            val cards=d.cards.filter{it.account==null || it.account==wallet}
+            Heading(bank.bank+" · "+r.extra)
+            Pane {
+                Hint("Choose the account for comparison and a default card for confirmed imports. This keeps both ledgers separate.")
+                Choose("Local account",wallet,listOf("")+allowed.map{it.id},{if(it=="") "Unlinked" else d.accountLabel(it)}){
+                    wallet=it;card=""
+                }
+                if(wallet.isNotEmpty() && cards.isNotEmpty()) Choose("Card (optional)",card,listOf("")+cards.map{it.id},
+                    {id->cards.find{it.id==id}?.label ?: "No card"}){card=it}
+                ActionButton("Save link","check",primary=true){
+                    m.save(d,"Bank account link changed"){associate(r.id,r.extra,wallet.nonempty(),card.nonempty())}
+                }
+            }
+            if(allowed.isEmpty()) ActionButton("Add account","plus"){m.go(Page.NEW_ACCOUNT)}
+            val balance=data.balances.filter { it.external==r.id && it.currency==r.extra && it.kind=="ITBD" &&
+                it.seenMs==data.fetchedAtMs }.singleOrNull()
+            if(balance!=null && wallet.isNotBlank()) {
+                val local=d.byAccount.getValue(wallet)
+                val sameDay=balance.day==null || balance.day==balance.seenMs.local().toLocalDate()
+                if(sameDay && balance.seenMs>=local.openedAtMs) {
+                    val recorded=d.balance(local,balance.seenMs)
+                    Pane {
+                        PairLine("Booked",balance.value.money(r.extra))
+                        PairLine("Local at reading",recorded.money(r.extra))
+                        PairLine("Difference",(balance.value-recorded).money(r.extra,true))
+                        Hint("As of "+balance.seenMs.displayTime()+". Pending and future entries may affect a comparison.")
+                    }
+                } else Hint("The dates differ. Check the original statement before adjusting your ledger.")
+            }
+            Heading("History")
+            BalanceRows(data.balances.filter{it.external==r.id && it.currency==r.extra})
+        }
+        Page.STATEMENT -> {
+            val item=r.statement ?: return
+            val mapping=data.mapping(item)
+            val linked=data.matches[item.key]?.let{d.byId[it]}
+            Pane(true) {
+                Text(item.title.ifBlank{item.bank},fontWeight=FontWeight.Bold,fontSize=20.sp)
+                FitAmount(item.amount.money(item.currency,true),30,modifier=Modifier.fillMaxWidth())
+                PairLine("Bank",item.bank)
+                PairLine("Status",item.status)
+                PairLine("Booking date",item.day?.display() ?: "Unknown")
+                PairLine("First observed",item.seenMs.displayTime())
+                if(mapping!=null) PairLine("Local",d.accountLabel(mapping.account))
+            }
+            when {
+                linked!=null -> {
+                    Hint(if(linked.deletedMs==null) "Already linked. This movement cannot be imported again." else
+                        "This payment is in recently deleted. Recover the original to avoid a duplicate.")
+                    ActionButton("View linked payment","card"){m.openTransaction(linked.id)}
+                }
+                !item.booked -> Hint("Only dated, booked movements with a non-zero amount can be imported.")
+                mapping==null -> ActionButton("Link account","bank"){m.go(Page.ASSOCIATION,item.external,item.currency)}
+                else -> {
+                    val candidates=d.candidates(item)
+                    val review=d.needsReview(item)
+                    var reviewed by remember{mutableStateOf(false)}
+                    var verify by remember{mutableStateOf(false)}
+                    var selected by remember{mutableStateOf<String?>(null)}
+                    if(review) Pane {
+                        Text("Review possible duplicates",fontWeight=FontWeight.SemiBold)
+                        Hint("Compare amounts, dates and pending items. Link an existing payment when it describes the same purchase.")
+                    }
+                    if(candidates.isNotEmpty()) {
+                        Heading("Existing payments")
+                        Group {
+                            candidates.forEachIndexed { index,candidate->
+                                val available=candidate.deletedMs==null && candidate.id !in data.matches.values
+                                val action=when {
+                                    candidate.deletedMs!=null -> "Recently deleted"
+                                    available -> "Link payment"
+                                    else -> "Already linked"
+                                }
+                                Cell("card",candidate.label,candidate.day.display()+" · "+action,
+                                    candidate.amount.money(candidate.currency,true),split=index>0) {
+                                    if(available){selected=candidate.id;verify=true} else m.openTransaction(candidate.id)
+                                }
+                            }
+                        }
+                    }
+                    if(review) SwitchRow("This is a separate purchase",reviewed,
+                        "I checked existing entries, deleted items and the bank statement."){reviewed=it}
+                    ActionButton("Import as new payment","plus",primary=true,enabled=!review || reviewed){
+                        selected=null;verify=true
+                    }
+                    if(verify) Confirm(if(selected==null) HelpKey("bank.import") else HelpKey("bank.link"),
+                        if(selected==null) "Record this movement?" else "Link existing payment?",
+                        if(selected==null) "One payment will change your balance by "+item.amount.money(item.currency,true)+"."
+                        else "The existing entry and amount will stay unchanged.","Confirm",{verify=false}){
+                        verify=false
+                        val chosen=selected
+                        m.save(d,"Bank statement reviewed",success="Movement linked"){match(d,item,chosen,reviewed)}
+                    }
+                }
+            }
+            Heading("Observed versions")
+            Collection(data.history.filter{it.key==item.key},"No versions."){version,split->
+                Cell("history",version.status,version.seenMs.displayTime(),version.amount.money(version.currency,true),split=split)
+            }
+        }
+        Page.BALANCES -> {
+            Heading("Original statements")
+            Collection(data.archives,"No archived documents."){record,split->
+                Cell("file",record.title,record.dateMs.displayTime(),split=split){m.go(Page.DOCUMENT,record.document)}
+            }
+            Heading("Balance history")
+            BalanceRows(data.balances)
+        }
+        else -> {
+            var active by remember {mutableStateOf("")}
+            var query by remember {mutableStateOf("")}
+            var kind by remember {mutableStateOf("All")}
+            Pane(true) {
+                Text("Read-only access",fontSize=19.sp,fontWeight=FontWeight.SemiBold)
+                Hint(data.fetchedAtMs?.let{"Last complete reading · "+it.displayTime()}
+                    ?: "No offline statements yet. Access and automatic refresh are optional.")
+                ActionButton("Access and refresh","gear",primary=true,action=settings)
+            }
+            Heading("Linked banks","History"){m.go(Page.BALANCES)}
+            if(data.banks.isEmpty()) {
+                HelpRow("First reading",HelpKey("bank.empty"))
+                Empty("bank","Your accounts and balances will appear here.")
+            } else Group {
+                var index=0
+                data.banks.forEachIndexed { n,bank->
+                    val units=data.options(bank.id)
+                    if(units.isEmpty()) Cell("bank",bank.bank,"No reported currency",split=index++>0)
+                    units.forEach { unit->
+                        val mapping=data.mappings[bank.id to unit]
+                        val balance=data.balances.firstOrNull { it.external==bank.id && it.currency==unit && it.kind=="ITBD" }
+                            ?: data.balances.firstOrNull{it.external==bank.id && it.currency==unit}
+                        val local=mapping?.account?.let{d.byAccount[it]?.name} ?: "Link account"
+                        val card=mapping?.card?.let{id->d.cards.find{it.id==id}?.lastFour}
+                        val sub=listOfNotNull("Account ${n+1}",local,card?.let{"•• $it"},balance?.kind).joinToString(" · ")
+                        Cell("bank",bank.bank,sub,balance?.value?.money(unit) ?: unit,split=index++>0){m.go(Page.ASSOCIATION,bank.id,unit)}
+                    }
+                }
+            }
+            if(data.banks.isNotEmpty()) {
+                Heading("Bank movements")
+                Field("Filter offline movements",query){query=it}
+                Choose("Bank account",active,listOf("")+data.banks.map{it.id},{id->
+                    val n=data.banks.indexOfFirst{it.id==id}
+                    if(n<0) "All accounts" else data.banks[n].bank+" · "+(n+1)
+                }) {active=it}
+                ChoiceBar(listOf("All","Booked","Pending","Unlinked"),kind){kind=it}
+                val filtered=data.current.filter{ item->
+                    (active=="" || active==item.external) &&
+                    ("${item.bank} ${item.title} ${item.currency} ${item.amount.exact()} ${item.day}".contains(query.trim(),true)) &&
+                    when(kind){"Booked"->item.booked;"Pending"->item.status=="PDNG";"Unlinked"->item.key !in data.matches;else->true}
+                }
+                Collection(filtered,"No matching bank movements."){ item,split->
+                    val status=when { item.key in data.matches->"Linked";item.booked->"Review";item.status=="PDNG"->"Pending";else->item.status }
+                    val label=listOfNotNull(item.bank,item.day?.display(),status).joinToString(" · ")
+                    Cell("card",item.title.ifBlank{item.bank},label,item.amount.money(item.currency,true),item.amount.signum()>0,
+                        neutral=true,split=split){m.go(Route(Page.STATEMENT,statement=item))}
+                }
+            }
+        }
+    }
+}
+
+@Composable private fun BalanceRows(rows:List<HistoricBalance>) {
+    Collection(rows,"No balance history."){item,split->
+        Cell("bank",item.bank+" · "+item.kind,item.seenMs.displayTime(),item.value.money(item.currency),split=split)
+    }
+}
+
+// Shared per route, independent of title, locale and row count.
+internal val help_BANKS = HelpKey("bank.home")
+internal val help_ASSOCIATION = HelpKey("bank.account")
+internal val help_STATEMENT = HelpKey("bank.review")
+internal val help_BALANCES = HelpKey("bank.history")

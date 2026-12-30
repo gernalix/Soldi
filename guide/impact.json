@@ -1,0 +1,235 @@
+{
+  "version": "1",
+  "reviewer": "Codex",
+  "scope": "First review build. Match typed routes, common settings, offline records, conversion safety and service limits.",
+  "topics": {
+    "G100": {
+      "decision": "new",
+      "reason": "Checked the balance cutoff, included accounts and independent monthly flows."
+    },
+    "G101": {
+      "decision": "new",
+      "reason": "Read period controls and per-currency filtering in all month views."
+    },
+    "G102": {
+      "decision": "new",
+      "reason": "Traced the three groups of menu routes and both settings shortcuts."
+    },
+    "G103": {
+      "decision": "new",
+      "reason": "Verified empty state actions and the clean-install restriction on a converted archive."
+    },
+    "G110": {
+      "decision": "new",
+      "reason": "Matched the two payment forms, account constraint, validation and confirmation."
+    },
+    "G111": {
+      "decision": "new",
+      "reason": "Reviewed copy semantics, repeat exclusions, saved message and statement-linked restrictions."
+    },
+    "G112": {
+      "decision": "new",
+      "reason": "Verified paired transfer deletion, timed Undo and durable recovery list."
+    },
+    "G113": {
+      "decision": "new",
+      "reason": "Checked line calculations, protected attachments and separation between item sum and posted total."
+    },
+    "G114": {
+      "decision": "new",
+      "reason": "Read exact split rounding, first-entry ownership, calendar shifts and count bounds."
+    },
+    "G120": {
+      "decision": "new",
+      "reason": "Compared current per-account balances with historical Overview and transfer links."
+    },
+    "G121": {
+      "decision": "new",
+      "reason": "Confirmed currency lock, optional opening date and constraints on earlier transactions."
+    },
+    "G122": {
+      "decision": "new",
+      "reason": "Checked exact difference calculation and one adjustment without opening balance mutation."
+    },
+    "G130": {
+      "decision": "new",
+      "reason": "Reviewed card validation, unlinking on deletion and limitations of manual status labels."
+    },
+    "G140": {
+      "decision": "new",
+      "reason": "Reviewed positive inputs, atomic paired writes and edit versus repeat."
+    },
+    "G141": {
+      "decision": "new",
+      "reason": "Checked rate direction and treatment of an already included fee."
+    },
+    "G150": {
+      "decision": "new",
+      "reason": "Separated original attachment from the OCR entry point and checked line ownership."
+    },
+    "G151": {
+      "decision": "new",
+      "reason": "Traced on-device recognition, editable text, preview fields and optional retention."
+    },
+    "G152": {
+      "decision": "new",
+      "reason": "Checked required debit and credit, transfer preview and manual fallback."
+    },
+    "G153": {
+      "decision": "new",
+      "reason": "Checked MIME choices, provider permissions, original extraction and archive preview limit."
+    },
+    "G160": {
+      "decision": "new",
+      "reason": "Read recurrence generation, calendar boundaries, optional reminders and pause behavior."
+    },
+    "G161": {
+      "decision": "new",
+      "reason": "Checked occurrence overrides, blocked changes to posted dates and grouped posting."
+    },
+    "G162": {
+      "decision": "new",
+      "reason": "Checked Android notification permission, profile scope, retrospective cutoff and worker timing."
+    },
+    "G163": {
+      "decision": "new",
+      "reason": "Checked local first weekday, daily closing balance and currency-specific schedule marks."
+    },
+    "G170": {
+      "decision": "new",
+      "reason": "Verified outflow selection, overlapping tag totals and store fallback."
+    },
+    "G171": {
+      "decision": "new",
+      "reason": "Confirmed monthly replacement range and single-month deletion."
+    },
+    "G172": {
+      "decision": "new",
+      "reason": "Compared chart dimensions with the six absolute monthly totals and derived net flow."
+    },
+    "G180": {
+      "decision": "new",
+      "reason": "Compared classification fields with catalogue creation, rename and search routes."
+    },
+    "G181": {
+      "decision": "new",
+      "reason": "Verified price history by currency, unit price, quantity and selection of the original payment."
+    },
+    "G182": {
+      "decision": "new",
+      "reason": "Checked ownership, image selector, status transitions and preservation of payment."
+    },
+    "G190": {
+      "decision": "new",
+      "reason": "Verified all-word matching over posted rows, item text, account, card and retained photo index."
+    },
+    "G191": {
+      "decision": "new",
+      "reason": "Traced absolute amount comparison, month constraint and replacement by search name."
+    },
+    "G192": {
+      "decision": "new",
+      "reason": "Read all five switches and verified device-controlled theme."
+    },
+    "G200": {
+      "decision": "new",
+      "reason": "Verified local JSON and ZIP decoding, manual plans, forecast limits and confirmation."
+    },
+    "G201": {
+      "decision": "new",
+      "reason": "Checked manual entry without mailbox access, matching amount, currency and exclusion recovery."
+    },
+    "G240": {
+      "decision": "new",
+      "reason": "Compared the Overview, Accounts and Settings routes, read-only status and offline filters."
+    },
+    "G241": {
+      "decision": "new",
+      "reason": "Verified both consent paths, unavailable service in review builds and revocation behavior."
+    },
+    "G242": {
+      "decision": "new",
+      "reason": "Reviewed same-currency associations, optional card selection and time-aligned comparison."
+    },
+    "G243": {
+      "decision": "new",
+      "reason": "Checked pending rejection, signed three-day match window, review requirement and persistent import identity."
+    },
+    "G244": {
+      "decision": "new",
+      "reason": "Traced historical archive and version views as well as disconnected-only removal."
+    },
+    "G245": {
+      "decision": "new",
+      "reason": "Checked rolling quota, failures and stricter provider restrictions against the coordinator."
+    },
+    "G300": {
+      "decision": "new",
+      "reason": "Read online launch, reader fallback, navigation and absence of embedded credentials."
+    },
+    "G301": {
+      "decision": "new",
+      "reason": "Reviewed the shared dropdown and horizontal filters reused by dynamic instances."
+    },
+    "G302": {
+      "decision": "new",
+      "reason": "Reviewed the Android wheel controls and distinction between local dates and instants."
+    },
+    "G310": {
+      "decision": "new",
+      "reason": "Mapped the settings sections and the separate bank service route."
+    },
+    "G311": {
+      "decision": "new",
+      "reason": "Checked the three actual setup actions and the separation between local and verified copies."
+    },
+    "G320": {
+      "decision": "new",
+      "reason": "Confirmed profile naming, active-only changes, inactive deletion and separate service scopes."
+    },
+    "G321": {
+      "decision": "new",
+      "reason": "Reviewed generation switch and the one previous set available for undo."
+    },
+    "G322": {
+      "decision": "new",
+      "reason": "Compared profile event paging with additive import from a matching backup."
+    },
+    "G330": {
+      "decision": "new",
+      "reason": "Verified folder permission, delayed background work, verified retention and disconnect semantics."
+    },
+    "G331": {
+      "decision": "new",
+      "reason": "Reviewed hybrid age recipient requirements and older key retention."
+    },
+    "G332": {
+      "decision": "new",
+      "reason": "Checked opt-in HTTPS endpoint validation and success-only messages."
+    },
+    "G333": {
+      "decision": "new",
+      "reason": "Verified full replacement, initial import guard, revision checks and recovery key usage."
+    },
+    "G334": {
+      "decision": "new",
+      "reason": "Checked raw database import identities, inactive-only new profile and plain export."
+    },
+    "G350": {
+      "decision": "new",
+      "reason": "Checked private database, independent opt-ins and browser boundary."
+    },
+    "G351": {
+      "decision": "new",
+      "reason": "Confirmed launcher capability check, intent destinations and confirmation ownership."
+    },
+    "G352": {
+      "decision": "new",
+      "reason": "Verified distinct app and common revisions and allowlisted status fields."
+    },
+    "G360": {
+      "decision": "new",
+      "reason": "Reviewed validation errors, profile revision conflicts, read failures, storage and provider errors."
+    }
+  }
+}

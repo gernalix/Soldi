@@ -1,0 +1,122 @@
+"""Inspect both distributions, merged manifests, actual bytecode, offline index and unit reports."""
+import json
+import os
+import re
+import subprocess
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from zipfile import ZipFile
+
+APP=Path("apps/soldi")
+BUILD=APP/"build"
+PIN=Path("shared/android-common")
+BASE="com.gernalix.soldi"
+NS="{http://schemas.android.com/apk/res/android}"
+OLD=re.compile("|".join(("personal"+r"[ _-]?hub",r"\bP"+r"H\b","p"+"hbackup","hub"+"context"+r"\b",
+                         "hub"+"module",":feature"+":",":contracts"+":")),re.I)
+
+
+def need(test, message):
+    if not test:
+        raise SystemExit(message)
+
+
+def sources():
+    files=subprocess.check_output(["git","ls-files","-z"]).decode().strip("\0").split("\0")
+    for name in files:
+        p=Path(name)
+        if p==PIN:
+            continue
+        need(p.suffix not in {".apk",".aab",".db",".sqlite",".key",".age",".jks",".log",".pem",".zip"},"Data file in Git")
+        text=p.read_text()
+        need(not OLD.search(name+"\n"+text),"Unexpected namespace in "+name)
+        if name.startswith("apps/") and p.suffix in (".xml",".kt",".sql",".kts"):
+            need(not re.search(r"import com\.gernalix\.(?!common\.|personal\.|soldi\.)|android\.webkit\.WebView|"
+                               r"MODE_NIGHT_|setDefaultNightMode|:qa\b|:apps:(?!soldi)|file://",text),
+                 "Foreign product or unsupported UI surface in "+name)
+            need("tools/migration" not in text,"Converter has leaked into the application")
+        if p.suffix==".sql":
+            need(not re.search(r"\b\w+_ms\s+(?!INTEGER)",text,re.I),"Invalid timestamp type")
+    need(list(Path("apps").glob("*/product.properties"))==[APP/"product.properties"],"Extra product")
+    need(all(OLD.search(item) for item in ("personal"+"Hub","P"+"H","hub"+"Context")),"Invalid namespace tests")
+    index=json.loads((APP/"src/main/resources/guide/index.json").read_text())
+    need(index["appId"]==BASE and len(index["contexts"])>=100 and len(index["topics"])>=50,"Missing guide")
+    print("Verified source boundaries, storage declarations, native UI and application identity")
+
+
+def manifest(variant, app_id):
+    candidates=[]
+    for group in ("merged_manifests","merged_manifest","packaged_manifests"):
+        candidates+=list((BUILD/"intermediates"/group/variant).glob("**/AndroidManifest.xml"))
+    need(candidates,"No merged manifest for "+variant)
+    for path in candidates:
+        root=ET.parse(path).getroot()
+        app=root.find("application")
+        need(root.get("package")==app_id and app.get(NS+"name")==BASE+".SoldiApplication","Wrong application")
+        need(app.get(NS+"allowBackup")=="false" and app.get(NS+"usesCleartextTraffic")=="false","Storage/network regression")
+        launch=[a for a in app.findall("activity") if a.find("intent-filter/category[@"+NS+"name='android.intent.category.LAUNCHER']") is not None]
+        need(len(launch)==1 and launch[0].get(NS+"name")==BASE+".SoldiActivity","Wrong main screen")
+        need(any(a.get(NS+"name")=="com.gernalix.common.settings.SettingsActivity" for a in app.findall("activity")),
+             "Missing settings")
+        providers=app.findall("provider")
+        need(any(p.get(NS+"authorities")==app_id+".captures" and p.get(NS+"exported")=="false" for p in providers),
+             "Insecure photo provider")
+        need(not any(p.get(NS+"exported")=="true" for p in providers),"Exported provider")
+        permissions={p.get(NS+"name","") for p in root.findall("uses-permission")}
+        forbidden={"READ_CONTACTS","WRITE_CONTACTS","READ_SMS","READ_EXTERNAL_STORAGE","MANAGE_EXTERNAL_STORAGE",
+                   "READ_MEDIA_IMAGES","QUERY_ALL_PACKAGES","ACCESS_FINE_LOCATION"}
+        need(not {p.split(".")[-1] for p in permissions} & forbidden,"Unneeded access")
+        need(not OLD.search(path.read_text()),"Foreign manifest identity")
+
+
+def package(pattern,personal):
+    paths=list((BUILD/"outputs").glob(pattern))
+    need(len(paths)==1,"Expected one "+pattern)
+    product=BASE+(".qa" if personal else "")
+    variant="personalDebug" if personal else "playRelease"
+    manifest(variant,product)
+    expected=(APP/"src/main/resources/guide/index.json").read_bytes()
+    with ZipFile(paths[0]) as z:
+        names=z.namelist()
+        need(not any("tools/migration" in n or n.endswith((".py",".key",".age",".sqlite",".db")) for n in names),
+             "Unexpected data or converter in package")
+        guides=[n for n in names if n.endswith("/guide/index.json") or n=="guide/index.json"]
+        need(len(guides)==1 and z.read(guides[0])==expected,"Packaged help differs from Git")
+        binaries=[z.read(n) for n in names if n.endswith("AndroidManifest.xml")]
+        need(binaries and any(product.encode() in p or product.encode("utf-16le") in p for p in binaries),"Wrong packaged identity")
+        dex=[z.read(n) for n in names if n.endswith(".dex")]
+        need(dex and all(not OLD.search(part.decode("latin1")) for part in dex),"Missing bytecode or obsolete product")
+        for clazz in ("soldi/SoldiActivity","soldi/BankWorker","soldi/ReminderWorker","common/settings/HelpGuide",
+                      "common/settings/SettingsActivity","common/backup/BackupEngine","common/storage/ProfileStore"):
+            need(any(("Lcom/gernalix/"+clazz+";").encode() in part for part in dex),"Missing "+clazz)
+        need(not any(b"Lcom/gernalix/qa/" in part or b"Lorg/example/client/" in part for part in dex),"QA embedded")
+        need(personal==any(b"Lcom/gernalix/personal/" in part for part in dex),"Wrong distribution dependency")
+        if not personal:
+            need(not any(n.upper().endswith((".RSA",".DSA",".EC",".SF")) and n.startswith("META-INF/") for n in names),
+                 "Play bundle must be unsigned")
+            for n in names:
+                if n.endswith((".dex",".pb",".xml")):
+                    data=z.read(n).lower()
+                    need(not any(b in data for b in (b"personal_bridge",b"data bridge",b"databridge")),"Personal service in Play")
+        for field in ("GITHUB_SHA","COMMON_SHA"):
+            sha=os.environ[field].encode()
+            need(any(sha in block for block in dex),"Missing "+field+" in "+variant)
+            print(variant,field,sha.decode())
+    reports=list((BUILD/"test-results"/("test"+variant[0].upper()+variant[1:]+"UnitTest")).glob("TEST-*.xml"))
+    names=set()
+    count=0
+    for report in reports:
+        suite=ET.parse(report).getroot()
+        need(not any(int(suite.get(metric,"0")) for metric in ("skipped","failures","errors")),"Incomplete tests")
+        names.add(suite.get("name","").split(".")[-1])
+        count+=int(suite.get("tests","0"))
+    need({"FinanceTest","BankingTest"}<=names and count>0,"Missing financial or banking tests")
+    print(variant,count,"JVM tests passed with package, manifest and variant checks")
+
+
+if __name__=="__main__":
+    need(os.environ.get("GITHUB_ACTIONS")=="true" and os.environ["RUNNER_ENVIRONMENT"]=="github-hosted","CI only")
+    need(os.environ["GITHUB_SHA"]!=os.environ["COMMON_SHA"],"Distinct revisions required")
+    sources()
+    package("apk/personal/debug/*.apk", True)
+    package("bundle/playRelease/*.aab", False)

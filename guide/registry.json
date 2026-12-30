@@ -1,0 +1,2550 @@
+{
+  "format": 1,
+  "appId": "com.gernalix.soldi",
+  "prefix": "soldi",
+  "version": "1",
+  "channel": "preview",
+  "supported": [
+    "1"
+  ],
+  "share": null,
+  "contexts": [
+    {
+      "uiId": 1019,
+      "key": "soldi.subscriptions",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Catalogue.kt#EvidencePages",
+      "topics": [
+        "G200",
+        "G162"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1045,
+      "key": "soldi.transaction.items",
+      "type": "panel",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Payments.kt#PaymentForm",
+      "topics": [
+        "G113",
+        "G114"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1141,
+      "key": "soldi.settings.backup",
+      "type": "screen",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/SettingsActivity.kt#Page",
+      "topics": [
+        "G330"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1169,
+      "key": "soldi.exchange.scan",
+      "type": "wizard",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Photos.kt#Scan",
+      "topics": [
+        "G152",
+        "G141"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1340,
+      "key": "soldi.purchased.add",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Catalogue.kt#Catalogue",
+      "topics": [
+        "G182"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1365,
+      "key": "soldi.settings.backup.sqlite",
+      "type": "panel",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Backup.kt#Backup",
+      "topics": [
+        "G334"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1450,
+      "key": "soldi.guide.reader",
+      "type": "dialog",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/ContextHelp.kt#HelpButton",
+      "topics": [
+        "G300"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1492,
+      "key": "soldi.settings.backup.clear",
+      "type": "dialog",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Backup.kt#Backup",
+      "topics": [
+        "G331"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1503,
+      "key": "soldi.transaction.expense",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Payments.kt#PaymentForm",
+      "topics": [
+        "G110",
+        "G113",
+        "G114"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1573,
+      "key": "soldi.account.detail",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Accounts.kt#AccountPages",
+      "topics": [
+        "G120",
+        "G122"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1597,
+      "key": "soldi.settings.service.consent",
+      "type": "dialog",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/SettingsActivity.kt#Home",
+      "topics": [
+        "G350"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1607,
+      "key": "soldi.transfer",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Accounts.kt#TransferForm",
+      "topics": [
+        "G140",
+        "G141"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1636,
+      "key": "soldi.settings.history",
+      "type": "screen",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/SettingsActivity.kt#Page",
+      "topics": [
+        "G322"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1684,
+      "key": "soldi.bank.saved",
+      "type": "panel",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/SoldiSettings.kt#SavedReading",
+      "topics": [
+        "G244",
+        "G241"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1718,
+      "key": "soldi.settings.profiles.remove",
+      "type": "dialog",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Profiles.kt#Profiles",
+      "topics": [
+        "G320"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1719,
+      "key": "soldi.settings.load.error",
+      "type": "error",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/SettingsActivity.kt#Settings",
+      "topics": [
+        "G360"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1729,
+      "key": "soldi.list.edit",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Catalogue.kt#Catalogue",
+      "topics": [
+        "G180",
+        "G181"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1740,
+      "key": "soldi.wallet.saved",
+      "type": "message",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/SoldiActivity.kt#Wallet",
+      "topics": [
+        "G111",
+        "G322"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 1758,
+      "key": "soldi.transaction.income",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Payments.kt#PaymentForm",
+      "topics": [
+        "G110",
+        "G114"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 2203,
+      "key": "soldi.settings.profiles",
+      "type": "screen",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/SettingsActivity.kt#Page",
+      "topics": [
+        "G320"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 2219,
+      "key": "soldi.transaction.photos",
+      "type": "panel",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Photos.kt#PaymentPhotos",
+      "topics": [
+        "G150"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 2301,
+      "key": "soldi.spending",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Spending.kt#Spending",
+      "topics": [
+        "G170",
+        "G171"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 2316,
+      "key": "soldi.documents",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Photos.kt#PhotoPages",
+      "topics": [
+        "G153",
+        "G150"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 2495,
+      "key": "soldi.document.export",
+      "type": "picker",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Photos.kt#SaveOriginal",
+      "topics": [
+        "G153"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 2537,
+      "key": "soldi.more",
+      "type": "menu",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Overview.kt#More",
+      "topics": [
+        "G102",
+        "G310"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 2599,
+      "key": "soldi.photo.scan",
+      "type": "picker",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Photos.kt#PhotoActions",
+      "topics": [
+        "G151",
+        "G152"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 2794,
+      "key": "soldi.calendar",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Recurring.kt#CalendarPage",
+      "topics": [
+        "G163",
+        "G101"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 2807,
+      "key": "soldi.product.stores",
+      "type": "menu",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Catalogue.kt#Catalogue",
+      "topics": [
+        "G181",
+        "G113"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 2876,
+      "key": "soldi.settings.backup.key",
+      "type": "prompt",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Backup.kt#Backup",
+      "topics": [
+        "G331"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 2890,
+      "key": "soldi.transaction.repeat",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Payments.kt#PaymentForm",
+      "topics": [
+        "G111",
+        "G110"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 3025,
+      "key": "soldi.date.select",
+      "type": "picker",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Components.kt#DateField",
+      "topics": [
+        "G302"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 3043,
+      "key": "soldi.settings.profiles.new",
+      "type": "prompt",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Profiles.kt#Profiles",
+      "topics": [
+        "G320"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 3182,
+      "key": "soldi.recurring.record",
+      "type": "dialog",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Recurring.kt#Recurring",
+      "topics": [
+        "G161"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 3201,
+      "key": "soldi.settings.shortcuts",
+      "type": "menu",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/SettingsActivity.kt#Page",
+      "topics": [
+        "G351"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 3271,
+      "key": "soldi.bank.link",
+      "type": "dialog",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/BankingPages.kt#BankingPages",
+      "topics": [
+        "G243"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 3501,
+      "key": "soldi.exchange.review",
+      "type": "panel",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Accounts.kt#TransferForm",
+      "topics": [
+        "G152",
+        "G141"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 3569,
+      "key": "soldi.bank.account",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/BankingPages.kt#BankingPages",
+      "topics": [
+        "G242",
+        "G243"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 3620,
+      "key": "soldi.settings.shortcuts.error",
+      "type": "error",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/SettingsActivity.kt#Shortcuts",
+      "topics": [
+        "G351"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 3759,
+      "key": "soldi.period.select",
+      "type": "dialog",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Overview.kt#MonthPicker",
+      "topics": [
+        "G101"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 3887,
+      "key": "soldi.budget",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Spending.kt#SpendingPages",
+      "topics": [
+        "G171",
+        "G170"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 3928,
+      "key": "soldi.settings.backup.history",
+      "type": "prompt",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Backup.kt#Backup",
+      "topics": [
+        "G322"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 3975,
+      "key": "soldi.cards",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Accounts.kt#CardPages",
+      "topics": [
+        "G130",
+        "G120"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4020,
+      "key": "soldi.reminders.permission",
+      "type": "permission",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Recurring.kt#Reminders",
+      "topics": [
+        "G162",
+        "G350"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4056,
+      "key": "soldi.settings.backup.protection",
+      "type": "panel",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Backup.kt#Backup",
+      "topics": [
+        "G331"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4093,
+      "key": "soldi.menu.choose",
+      "type": "menu",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Components.kt#Choose",
+      "topics": [
+        "G301"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4138,
+      "key": "soldi.settings.diagnostics",
+      "type": "screen",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/SettingsActivity.kt#Page",
+      "topics": [
+        "G352"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4210,
+      "key": "soldi.accounts",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Accounts.kt#Accounts",
+      "topics": [
+        "G120",
+        "G121",
+        "G130"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4237,
+      "key": "soldi.settings.profiles.switch",
+      "type": "dialog",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Profiles.kt#Profiles",
+      "topics": [
+        "G320"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4251,
+      "key": "soldi.overview",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Overview.kt#Overview",
+      "topics": [
+        "G100",
+        "G101",
+        "G110",
+        "G240"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4256,
+      "key": "soldi.statistics",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Spending.kt#SpendingPages",
+      "topics": [
+        "G172",
+        "G170"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4325,
+      "key": "soldi.bank.clear",
+      "type": "dialog",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/SoldiSettings.kt#BankScreen",
+      "topics": [
+        "G244",
+        "G241"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4457,
+      "key": "soldi.settings.backup.replace",
+      "type": "dialog",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Backup.kt#Backup",
+      "topics": [
+        "G334"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4529,
+      "key": "soldi.bank.empty",
+      "type": "empty",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/BankingPages.kt#BankingPages",
+      "topics": [
+        "G240",
+        "G241"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4535,
+      "key": "soldi.bank.disconnect",
+      "type": "dialog",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/SoldiSettings.kt#BankScreen",
+      "topics": [
+        "G241",
+        "G350"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4593,
+      "key": "soldi.bank.error",
+      "type": "error",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/SoldiSettings.kt#BankScreen",
+      "topics": [
+        "G245",
+        "G360"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4607,
+      "key": "soldi.search.filters",
+      "type": "submenu",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Spending.kt#Search",
+      "topics": [
+        "G191"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4610,
+      "key": "soldi.photo.attach",
+      "type": "picker",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Photos.kt#PhotoActions",
+      "topics": [
+        "G150"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4668,
+      "key": "soldi.image",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Photos.kt#PhotoPages",
+      "topics": [
+        "G150",
+        "G153"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4670,
+      "key": "soldi.category.tags",
+      "type": "menu",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Catalogue.kt#Catalogue",
+      "topics": [
+        "G180",
+        "G190"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4708,
+      "key": "soldi.account.reconcile",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Accounts.kt#AccountPages",
+      "topics": [
+        "G122",
+        "G243"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4844,
+      "key": "soldi.bank.import",
+      "type": "dialog",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/BankingPages.kt#BankingPages",
+      "topics": [
+        "G243"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4892,
+      "key": "soldi.bank.limit",
+      "type": "message",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/SoldiSettings.kt#BankScreen",
+      "topics": [
+        "G245",
+        "G241"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4902,
+      "key": "soldi.settings.backup.monitor",
+      "type": "prompt",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Backup.kt#Backup",
+      "topics": [
+        "G332"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4929,
+      "key": "soldi.recurring.occurrence",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Recurring.kt#RulePages",
+      "topics": [
+        "G161",
+        "G162"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4934,
+      "key": "soldi.bank.reconnect",
+      "type": "recovery",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/SoldiSettings.kt#BankScreen",
+      "topics": [
+        "G245"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4970,
+      "key": "soldi.settings.backup.export",
+      "type": "dialog",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Backup.kt#Backup",
+      "topics": [
+        "G334"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4987,
+      "key": "soldi.bank.review",
+      "type": "wizard",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/BankingPages.kt#BankingPages",
+      "topics": [
+        "G243",
+        "G242"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 4988,
+      "key": "soldi.settings.backup.stop",
+      "type": "dialog",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Backup.kt#Backup",
+      "topics": [
+        "G330"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 5031,
+      "key": "soldi.display",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Spending.kt#FindPages",
+      "topics": [
+        "G192",
+        "G101"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 5112,
+      "key": "soldi.photos",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Photos.kt#PhotoPages",
+      "topics": [
+        "G150",
+        "G151"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 5164,
+      "key": "soldi.settings.home",
+      "type": "screen",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/SettingsActivity.kt#Page",
+      "topics": [
+        "G310"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 5179,
+      "key": "soldi.account.required",
+      "type": "empty",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Accounts.kt#NeedAccount",
+      "topics": [
+        "G121",
+        "G140"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 5226,
+      "key": "soldi.settings.profiles.copy",
+      "type": "prompt",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Profiles.kt#Profiles",
+      "topics": [
+        "G320"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 5719,
+      "key": "soldi.posting.automatic",
+      "type": "dialog",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Recurring.kt#Reminders",
+      "topics": [
+        "G162",
+        "G161"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 5856,
+      "key": "soldi.bank.history",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/BankingPages.kt#BankingPages",
+      "topics": [
+        "G244",
+        "G240"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 6007,
+      "key": "soldi.settings.setup",
+      "type": "wizard",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/SettingsActivity.kt#Page",
+      "topics": [
+        "G311"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 6156,
+      "key": "soldi.recurring.edit",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Recurring.kt#RulePages",
+      "topics": [
+        "G160",
+        "G161"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 6318,
+      "key": "soldi.account.edit",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Accounts.kt#AccountPages",
+      "topics": [
+        "G121",
+        "G122"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 6340,
+      "key": "soldi.overview.first",
+      "type": "empty",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Overview.kt#Overview",
+      "topics": [
+        "G103",
+        "G121",
+        "G333"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 6397,
+      "key": "soldi.document.view",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Photos.kt#PhotoPages",
+      "topics": [
+        "G153",
+        "G244"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 6398,
+      "key": "soldi.history",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Spending.kt#FindPages",
+      "topics": [
+        "G322",
+        "G112"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 6554,
+      "key": "soldi.transaction.edit",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Payments.kt#PaymentForm",
+      "topics": [
+        "G111",
+        "G110"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 6680,
+      "key": "soldi.settings.backup.picker.error",
+      "type": "error",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Backup.kt#Backup",
+      "topics": [
+        "G360"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 6711,
+      "key": "soldi.settings.backup.restore",
+      "type": "prompt",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Backup.kt#Backup",
+      "topics": [
+        "G333"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 6758,
+      "key": "soldi.reminders",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Recurring.kt#Reminders",
+      "topics": [
+        "G162",
+        "G161"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 6790,
+      "key": "soldi.subscription.edit",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Catalogue.kt#EvidencePages",
+      "topics": [
+        "G200"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 6811,
+      "key": "soldi.settings.backup.folder",
+      "type": "picker",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Backup.kt#Backup",
+      "topics": [
+        "G330"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 6871,
+      "key": "soldi.bank.connect",
+      "type": "prompt",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/SoldiSettings.kt#BankScreen",
+      "topics": [
+        "G241",
+        "G350"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 6893,
+      "key": "soldi.settings.privacy",
+      "type": "screen",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/SettingsActivity.kt#Page",
+      "topics": [
+        "G350"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 6984,
+      "key": "soldi.deleted",
+      "type": "recovery",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Spending.kt#FindPages",
+      "topics": [
+        "G112",
+        "G322"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 7050,
+      "key": "soldi.settings.profiles.rename",
+      "type": "prompt",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Profiles.kt#Profiles",
+      "topics": [
+        "G320"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 7228,
+      "key": "soldi.settings.backup.full",
+      "type": "panel",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Backup.kt#Backup",
+      "topics": [
+        "G333"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 7242,
+      "key": "soldi.settings.shortcuts.launcher",
+      "type": "permission",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/SettingsActivity.kt#Shortcuts",
+      "topics": [
+        "G351"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 7344,
+      "key": "soldi.receipt.list",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Catalogue.kt#EvidencePages",
+      "topics": [
+        "G201",
+        "G153"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 7438,
+      "key": "soldi.settings.backup.inactive",
+      "type": "dialog",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Backup.kt#Backup",
+      "topics": [
+        "G334"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 8038,
+      "key": "soldi.subscription.import",
+      "type": "picker",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Catalogue.kt#EvidencePages",
+      "topics": [
+        "G200"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 8070,
+      "key": "soldi.time.select",
+      "type": "picker",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Components.kt#MomentField",
+      "topics": [
+        "G302"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 8100,
+      "key": "soldi.account.add",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Accounts.kt#AccountPages",
+      "topics": [
+        "G121",
+        "G120"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 8103,
+      "key": "soldi.transaction.detail",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Payments.kt#DetailPayment",
+      "topics": [
+        "G111",
+        "G112",
+        "G150"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 8131,
+      "key": "soldi.settings.backup.ping",
+      "type": "panel",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Backup.kt#Monitoring",
+      "topics": [
+        "G332"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 8213,
+      "key": "soldi.card.remove",
+      "type": "dialog",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Accounts.kt#CardPages",
+      "topics": [
+        "G130"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 8372,
+      "key": "soldi.settings.product",
+      "type": "screen",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/SettingsActivity.kt#Page",
+      "topics": [
+        "G240"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 8556,
+      "key": "soldi.settings.result",
+      "type": "message",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/SettingsActivity.kt#Settings",
+      "topics": [
+        "G360"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 8604,
+      "key": "soldi.settings.profiles.undo",
+      "type": "dialog",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Profiles.kt#Profiles",
+      "topics": [
+        "G321"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 8783,
+      "key": "soldi.document.import",
+      "type": "picker",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Photos.kt#PhotoPages",
+      "topics": [
+        "G153"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 9016,
+      "key": "soldi.receipt.scan",
+      "type": "wizard",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Photos.kt#Scan",
+      "topics": [
+        "G151",
+        "G152"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 9049,
+      "key": "soldi.transaction.delete.prompt",
+      "type": "dialog",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Payments.kt#DetailPayment",
+      "topics": [
+        "G112"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 9092,
+      "key": "soldi.recurring",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Recurring.kt#Recurring",
+      "topics": [
+        "G160",
+        "G161"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 9107,
+      "key": "soldi.purchased",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Catalogue.kt#Catalogue",
+      "topics": [
+        "G182",
+        "G150"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 9247,
+      "key": "soldi.wallet.error",
+      "type": "error",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/SoldiActivity.kt#Wallet",
+      "topics": [
+        "G360"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 9260,
+      "key": "soldi.wallet.recover",
+      "type": "recovery",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/SoldiActivity.kt#Wallet",
+      "topics": [
+        "G360",
+        "G333"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 9394,
+      "key": "soldi.settings.backup.problem",
+      "type": "recovery",
+      "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/Backup.kt#Backup",
+      "topics": [
+        "G360"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 9462,
+      "key": "soldi.bank.auto",
+      "type": "dialog",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/SoldiSettings.kt#BankScreen",
+      "topics": [
+        "G241"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 9463,
+      "key": "soldi.receipt.edit",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Catalogue.kt#EvidencePages",
+      "topics": [
+        "G201",
+        "G111"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 9529,
+      "key": "soldi.search",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Spending.kt#Search",
+      "topics": [
+        "G190",
+        "G191"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 9572,
+      "key": "soldi.bank.home",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/BankingPages.kt#BankingPages",
+      "topics": [
+        "G240",
+        "G241",
+        "G242"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 9623,
+      "key": "soldi.card.edit",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Accounts.kt#CardPages",
+      "topics": [
+        "G130"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 9645,
+      "key": "soldi.exchange",
+      "type": "form",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Accounts.kt#TransferForm",
+      "topics": [
+        "G141",
+        "G152"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 9673,
+      "key": "soldi.product.history",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Catalogue.kt#Catalogue",
+      "topics": [
+        "G181",
+        "G113"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 9941,
+      "key": "soldi.transaction.receipt",
+      "type": "panel",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Payments.kt#PaymentForm",
+      "topics": [
+        "G151",
+        "G110"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    }
+  ],
+  "topics": {
+    "G100": {
+      "key": "guide.overview",
+      "parent": null,
+      "order": 100,
+      "related": [
+        "G101",
+        "G110",
+        "G120",
+        "G240"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G101": {
+      "key": "guide.period",
+      "parent": "G100",
+      "order": 101,
+      "related": [
+        "G100",
+        "G163",
+        "G192"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G102": {
+      "key": "guide.more",
+      "parent": "G100",
+      "order": 102,
+      "related": [
+        "G190",
+        "G310",
+        "G153"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G103": {
+      "key": "guide.start",
+      "parent": "G100",
+      "order": 103,
+      "related": [
+        "G121",
+        "G311",
+        "G333"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G110": {
+      "key": "guide.payment",
+      "parent": null,
+      "order": 110,
+      "related": [
+        "G111",
+        "G113",
+        "G114",
+        "G151"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G111": {
+      "key": "guide.detail",
+      "parent": "G110",
+      "order": 111,
+      "related": [
+        "G112",
+        "G140",
+        "G243"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G112": {
+      "key": "guide.recover",
+      "parent": "G110",
+      "order": 112,
+      "related": [
+        "G111",
+        "G321",
+        "G322"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G113": {
+      "key": "guide.items",
+      "parent": "G110",
+      "order": 113,
+      "related": [
+        "G114",
+        "G150",
+        "G180",
+        "G181"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G114": {
+      "key": "guide.instalments",
+      "parent": "G110",
+      "order": 114,
+      "related": [
+        "G113",
+        "G162",
+        "G163"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G120": {
+      "key": "guide.accounts",
+      "parent": null,
+      "order": 120,
+      "related": [
+        "G121",
+        "G122",
+        "G130",
+        "G140"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G121": {
+      "key": "guide.opening",
+      "parent": "G120",
+      "order": 121,
+      "related": [
+        "G122",
+        "G100",
+        "G242"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G122": {
+      "key": "guide.adjustment",
+      "parent": "G120",
+      "order": 122,
+      "related": [
+        "G243",
+        "G322"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G130": {
+      "key": "guide.cards",
+      "parent": "G120",
+      "order": 130,
+      "related": [
+        "G110",
+        "G242",
+        "G331"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G140": {
+      "key": "guide.transfer",
+      "parent": "G120",
+      "order": 140,
+      "related": [
+        "G141",
+        "G112",
+        "G243"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G141": {
+      "key": "guide.exchange",
+      "parent": "G140",
+      "order": 141,
+      "related": [
+        "G152",
+        "G120"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G150": {
+      "key": "guide.photos",
+      "parent": null,
+      "order": 150,
+      "related": [
+        "G151",
+        "G153",
+        "G113"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G151": {
+      "key": "guide.scan",
+      "parent": "G150",
+      "order": 151,
+      "related": [
+        "G110",
+        "G113",
+        "G152"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G152": {
+      "key": "guide.exchange_capture",
+      "parent": "G150",
+      "order": 152,
+      "related": [
+        "G141",
+        "G151"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G153": {
+      "key": "guide.documents",
+      "parent": "G150",
+      "order": 153,
+      "related": [
+        "G150",
+        "G244",
+        "G331"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G160": {
+      "key": "guide.recurring",
+      "parent": null,
+      "order": 160,
+      "related": [
+        "G161",
+        "G162",
+        "G163"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G161": {
+      "key": "guide.occurrences",
+      "parent": "G160",
+      "order": 161,
+      "related": [
+        "G162",
+        "G112"
+      ],
+      "dependsOn": [
+        "G160"
+      ],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G162": {
+      "key": "guide.reminders",
+      "parent": "G160",
+      "order": 162,
+      "related": [
+        "G350",
+        "G200",
+        "G161"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G163": {
+      "key": "guide.calendar",
+      "parent": "G160",
+      "order": 163,
+      "related": [
+        "G101",
+        "G161"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G170": {
+      "key": "guide.spending",
+      "parent": null,
+      "order": 170,
+      "related": [
+        "G171",
+        "G172",
+        "G192"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G171": {
+      "key": "guide.budget",
+      "parent": "G170",
+      "order": 171,
+      "related": [
+        "G100",
+        "G172"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G172": {
+      "key": "guide.statistics",
+      "parent": "G170",
+      "order": 172,
+      "related": [
+        "G101",
+        "G170"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G180": {
+      "key": "guide.classification",
+      "parent": null,
+      "order": 180,
+      "related": [
+        "G113",
+        "G170",
+        "G191"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G181": {
+      "key": "guide.products",
+      "parent": "G180",
+      "order": 181,
+      "related": [
+        "G113",
+        "G182"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G182": {
+      "key": "guide.purchases",
+      "parent": "G180",
+      "order": 182,
+      "related": [
+        "G150",
+        "G181"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G190": {
+      "key": "guide.search",
+      "parent": null,
+      "order": 190,
+      "related": [
+        "G191",
+        "G112"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G191": {
+      "key": "guide.filters",
+      "parent": "G190",
+      "order": 191,
+      "related": [
+        "G101",
+        "G180"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G192": {
+      "key": "guide.display",
+      "parent": "G190",
+      "order": 192,
+      "related": [
+        "G100",
+        "G170"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G200": {
+      "key": "guide.plans",
+      "parent": null,
+      "order": 200,
+      "related": [
+        "G162",
+        "G201"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G201": {
+      "key": "guide.receipts",
+      "parent": "G200",
+      "order": 201,
+      "related": [
+        "G110",
+        "G153"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G240": {
+      "key": "guide.bank",
+      "parent": null,
+      "order": 240,
+      "related": [
+        "G241",
+        "G242",
+        "G243",
+        "G244"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G241": {
+      "key": "guide.consent",
+      "parent": "G240",
+      "order": 241,
+      "related": [
+        "G245",
+        "G350"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G242": {
+      "key": "guide.association",
+      "parent": "G240",
+      "order": 242,
+      "related": [
+        "G120",
+        "G122",
+        "G243"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G243": {
+      "key": "guide.movement",
+      "parent": "G240",
+      "order": 243,
+      "related": [
+        "G112",
+        "G122",
+        "G242"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G244": {
+      "key": "guide.bank_history",
+      "parent": "G240",
+      "order": 244,
+      "related": [
+        "G153",
+        "G241",
+        "G245"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G245": {
+      "key": "guide.refresh",
+      "parent": "G240",
+      "order": 245,
+      "related": [
+        "G241",
+        "G352"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G300": {
+      "key": "guide.help",
+      "parent": null,
+      "order": 300,
+      "related": [
+        "G301",
+        "G302",
+        "G350"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G301": {
+      "key": "guide.choices",
+      "parent": "G300",
+      "order": 301,
+      "related": [
+        "G302",
+        "G360"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G302": {
+      "key": "guide.dates",
+      "parent": "G300",
+      "order": 302,
+      "related": [
+        "G101",
+        "G163"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G310": {
+      "key": "guide.settings",
+      "parent": null,
+      "order": 310,
+      "related": [
+        "G311",
+        "G320",
+        "G330",
+        "G350",
+        "G352"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G311": {
+      "key": "guide.setup",
+      "parent": "G310",
+      "order": 311,
+      "related": [
+        "G320",
+        "G331",
+        "G330",
+        "G322"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G320": {
+      "key": "guide.profiles",
+      "parent": "G310",
+      "order": 320,
+      "related": [
+        "G321",
+        "G330",
+        "G350"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G321": {
+      "key": "guide.undo",
+      "parent": "G320",
+      "order": 321,
+      "related": [
+        "G112",
+        "G333"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G322": {
+      "key": "guide.history",
+      "parent": "G320",
+      "order": 322,
+      "related": [
+        "G112",
+        "G333"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G330": {
+      "key": "guide.backup",
+      "parent": "G310",
+      "order": 330,
+      "related": [
+        "G331",
+        "G332",
+        "G333",
+        "G360"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G331": {
+      "key": "guide.keys",
+      "parent": "G330",
+      "order": 331,
+      "related": [
+        "G333",
+        "G334",
+        "G350"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G332": {
+      "key": "guide.monitoring",
+      "parent": "G330",
+      "order": 332,
+      "related": [
+        "G330",
+        "G350"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G333": {
+      "key": "guide.restore",
+      "parent": "G330",
+      "order": 333,
+      "related": [
+        "G331",
+        "G321",
+        "G360"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G334": {
+      "key": "guide.database",
+      "parent": "G330",
+      "order": 334,
+      "related": [
+        "G321",
+        "G331",
+        "G333"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G350": {
+      "key": "guide.privacy",
+      "parent": "G310",
+      "order": 350,
+      "related": [
+        "G241",
+        "G331",
+        "G332"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G351": {
+      "key": "guide.shortcuts",
+      "parent": "G310",
+      "order": 351,
+      "related": [
+        "G330",
+        "G310"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G352": {
+      "key": "guide.diagnostics",
+      "parent": "G310",
+      "order": 352,
+      "related": [
+        "G360",
+        "G245"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G360": {
+      "key": "guide.trouble",
+      "parent": "G310",
+      "order": 360,
+      "related": [
+        "G322",
+        "G330",
+        "G352"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    }
+  }
+}

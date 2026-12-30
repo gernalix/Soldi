@@ -1,0 +1,175 @@
+{
+  "envelopeSha256": "85fc18f24b7b2f6bbfd0e05145a254e73ef19db2e872fb3ef9609e96d399a9cd",
+  "version": 30,
+  "identity": "eb696bcfde2fd606dafb38ba59c29770",
+  "tables": {
+    "finance_accounts": {
+      "id": "TEXT",
+      "name": "TEXT",
+      "currency": "TEXT",
+      "openingBalance": "TEXT",
+      "openedAt": "INTEGER",
+      "included": "INTEGER"
+    },
+    "finance_line_items": {
+      "id": "INTEGER",
+      "transactionId": "INTEGER",
+      "name": "TEXT",
+      "quantity": "TEXT",
+      "unitPrice": "TEXT",
+      "productId": "INTEGER",
+      "uuid": "TEXT"
+    },
+    "finance_cards": {
+      "id": "TEXT",
+      "name": "TEXT",
+      "network": "TEXT",
+      "bank": "TEXT",
+      "accountId": "TEXT",
+      "lastFour": "TEXT",
+      "expiry": "TEXT",
+      "manualStatus": "TEXT",
+      "number": "TEXT"
+    },
+    "finance_products": {
+      "id": "INTEGER",
+      "name": "TEXT",
+      "uuid": "TEXT"
+    },
+    "finance_titles": {
+      "id": "INTEGER",
+      "name": "TEXT",
+      "canonical_id": "TEXT"
+    },
+    "finance_chains": {
+      "id": "INTEGER",
+      "name": "TEXT",
+      "canonical_id": "TEXT"
+    },
+    "finance_stores": {
+      "placeId": "TEXT",
+      "chainId": "INTEGER"
+    },
+    "finance_transactions": {
+      "id": "INTEGER",
+      "accountId": "TEXT",
+      "uuid": "TEXT",
+      "titleId": "INTEGER",
+      "amount": "TEXT",
+      "currency": "TEXT",
+      "chainId": "INTEGER",
+      "placeId": "TEXT",
+      "fromReceipt": "INTEGER",
+      "notes": "TEXT",
+      "occurredAt": "INTEGER",
+      "createdAt": "INTEGER",
+      "updatedAt": "INTEGER",
+      "personId": "INTEGER",
+      "macroId": "TEXT",
+      "recurrenceId": "TEXT",
+      "occurrenceKey": "TEXT",
+      "reminderAt": "INTEGER",
+      "person_canonical_id": "TEXT"
+    },
+    "finance_tags": {
+      "id": "INTEGER",
+      "name": "TEXT",
+      "canonical_id": "TEXT"
+    },
+    "finance_transaction_tags": {
+      "transactionId": "INTEGER",
+      "tagId": "INTEGER"
+    },
+    "finance_transfers": {
+      "id": "TEXT",
+      "sourceTransactionId": "INTEGER",
+      "targetTransactionId": "INTEGER",
+      "quotedRate": "TEXT",
+      "feeAmount": "TEXT",
+      "feeCurrency": "TEXT",
+      "createdAt": "INTEGER"
+    },
+    "finance_macros": {
+      "id": "TEXT",
+      "title": "TEXT",
+      "accountId": "TEXT",
+      "currency": "TEXT",
+      "occurredAt": "INTEGER",
+      "notes": "TEXT",
+      "createdAt": "INTEGER"
+    },
+    "finance_recurrences": {
+      "id": "TEXT",
+      "title": "TEXT",
+      "amount": "TEXT",
+      "currency": "TEXT",
+      "accountId": "TEXT",
+      "personId": "INTEGER",
+      "chain": "TEXT",
+      "placeId": "TEXT",
+      "notes": "TEXT",
+      "dayOfMonth": "INTEGER",
+      "lastBusinessDay": "INTEGER",
+      "startDate": "TEXT",
+      "endDate": "TEXT",
+      "reminderDaysBefore": "INTEGER",
+      "enabled": "INTEGER",
+      "createdAt": "INTEGER",
+      "updatedAt": "INTEGER",
+      "kind": "TEXT",
+      "targetAccountId": "TEXT",
+      "targetAmount": "TEXT",
+      "quotedRate": "TEXT",
+      "feeAmount": "TEXT",
+      "feeCurrency": "TEXT",
+      "person_canonical_id": "TEXT"
+    },
+    "finance_recurrence_tags": {
+      "recurrenceId": "TEXT",
+      "tagId": "INTEGER"
+    },
+    "finance_recurrence_overrides": {
+      "recurrenceId": "TEXT",
+      "occurrenceDate": "TEXT",
+      "amount": "TEXT",
+      "targetAmount": "TEXT",
+      "skipped": "INTEGER",
+      "transactionId": "INTEGER",
+      "createdAt": "INTEGER"
+    },
+    "finance_attachments": {
+      "id": "TEXT",
+      "transactionId": "INTEGER",
+      "kind": "TEXT",
+      "uri": "TEXT",
+      "title": "TEXT",
+      "mimeType": "TEXT",
+      "createdAt": "INTEGER"
+    },
+    "finance_photo_index": {
+      "attachmentId": "TEXT",
+      "transactionId": "INTEGER",
+      "sourceRef": "TEXT",
+      "sourceHash": "TEXT",
+      "modelId": "TEXT",
+      "modelVersion": "TEXT",
+      "embedding": "BLOB",
+      "ocrText": "TEXT",
+      "labels": "TEXT",
+      "status": "TEXT",
+      "error": "TEXT",
+      "createdAt": "INTEGER",
+      "updatedAt": "INTEGER"
+    },
+    "finance_owned_items": {
+      "uuid": "TEXT",
+      "sourceTransactionId": "INTEGER",
+      "name": "TEXT",
+      "primaryAttachmentId": "TEXT",
+      "createdAt": "INTEGER",
+      "updatedAt": "INTEGER",
+      "archivedAt": "INTEGER",
+      "disposedAt": "INTEGER"
+    }
+  }
+}

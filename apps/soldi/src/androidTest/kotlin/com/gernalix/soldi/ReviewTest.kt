@@ -1,0 +1,402 @@
+package com.gernalix.soldi
+
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.os.SystemClock
+import android.provider.DocumentsContract
+import android.provider.DocumentsContract.Document
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.core.content.FileProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.Until
+import com.gernalix.common.backup.BackupProtectionMode
+import com.gernalix.common.backup.RestoreAction
+import com.gernalix.common.settings.HelpGuide
+import com.gernalix.common.settings.HelpKey
+import com.gernalix.common.settings.SettingsActivity
+import com.gernalix.common.settings.SettingsApplication
+import com.gernalix.common.storage.EpochMillis
+import java.io.File
+import java.math.BigDecimal
+import java.security.MessageDigest
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.regex.Pattern
+import org.json.JSONObject
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+private val instrumentation get()=InstrumentationRegistry.getInstrumentation()
+private val app get()=instrumentation.targetContext.applicationContext as SettingsApplication
+private val args get()=InstrumentationRegistry.getArguments()
+private val device get()=UiDevice.getInstance(instrumentation)
+
+private fun guard() {
+    check(app.packageName=="com.gernalix.soldi.qa" && BuildConfig.BANK_SERVICE.isEmpty())
+    check(args.getString("synthetic")=="true" && Build.VERSION.SDK_INT==35)
+    check(Build.HARDWARE in setOf("ranchu","goldfish") || Build.MODEL.contains("sdk",true))
+}
+
+private fun capture(name:String) {
+    instrumentation.waitForIdleSync()
+    SystemClock.sleep(210)
+    check(device.currentPackageName==app.packageName)
+    val dir=File(app.cacheDir,"review").apply{mkdirs()}
+    val target=File(dir,"$name.png")
+    assertTrue(device.takeScreenshot(target) && target.length()>4096L)
+}
+
+@RunWith(AndroidJUnit4::class)
+class ReviewTest {
+    @get:Rule val ui=createAndroidComposeRule<SoldiActivity>()
+    private val engine get()=app.backups
+    private val profiles get()=engine.profiles
+    private val folder="primary:Documents/SoldiProof"
+    private val authority="com.android.externalstorage.documents"
+
+    @Before fun init() {
+        guard()
+        ui.waitUntil(20000){ui.onAllNodesWithText("Overview").fetchSemanticsNodes().isNotEmpty()}
+    }
+
+    private fun shot(name:String) {
+        ui.waitForIdle()
+        capture(name)
+    }
+
+    private fun select(label:String)=ui.onNode(hasText(label) and hasClickAction()).assertIsDisplayed().performClick()
+    private fun scroll(label:String)=ui.onNode(hasText(label) and hasClickAction()).performScrollTo().assertIsDisplayed()
+    private fun waitFor(label:String) {
+        ui.waitUntil(15000){ui.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()}
+    }
+    private fun refresh(expected: Ledger) {
+        val model=ui.activity.wallet
+        ui.runOnIdle { model.refresh() }
+        ui.waitUntil(15000){model.ledger?.revision==expected.revision && model.ledger?.profile==expected.profile}
+        ui.waitForIdle()
+    }
+
+    private fun chooseFolder():Uri {
+        val latch=CountDownLatch(1)
+        var tree:Uri?=null
+        ui.activityRule.scenario.onActivity { activity->
+            val result=activity.activityResultRegistry.register("synthetic-import",ActivityResultContracts.OpenDocumentTree()){uri->
+                tree=uri
+                latch.countDown()
+            }
+            result.launch(DocumentsContract.buildDocumentUri(authority,folder))
+        }
+        for(text in listOf("Use this folder","Allow")) {
+            val node=device.wait(Until.findObject(By.text(Pattern.compile(text,Pattern.CASE_INSENSITIVE))),15000)
+            requireNotNull(node){"Missing system action $text"}.click()
+        }
+        check(latch.await(20,TimeUnit.SECONDS))
+        val selected=requireNotNull(tree)
+        assertEquals(folder,DocumentsContract.getTreeDocumentId(selected))
+        app.contentResolver.takePersistableUriPermission(selected,
+            Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+        return selected
+    }
+
+    private fun children(tree:Uri):Map<String,Uri> {
+        val children=DocumentsContract.buildChildDocumentsUriUsingTree(tree,folder)
+        val columns=arrayOf(Document.COLUMN_DISPLAY_NAME,Document.COLUMN_DOCUMENT_ID)
+        return requireNotNull(app.contentResolver.query(children,columns,null,null,null)).use { cursor->
+            buildMap {
+                while(cursor.moveToNext()) put(cursor.getString(0),DocumentsContract.buildDocumentUriUsingTree(tree,cursor.getString(1)))
+            }
+        }
+    }
+
+    private fun equal(expected:String,actual:BigDecimal) {
+        assertEquals("Expected $expected but read $actual",0,actual.compareTo(BigDecimal(expected)))
+    }
+    private fun originals(d:Ledger) {
+        val payment=d.entries.single{it.title=="Groceries"}
+        assertEquals(2,payment.lines.size)
+        equal("-42.80",payment.amount)
+        assertNotEquals(0,payment.linesTotal.compareTo(payment.amount.abs()))
+        assertEquals(2,payment.attachments.size)
+        val expected=File(app.filesDir,"originals").readLines()
+        for(photo in payment.attachments) {
+            val digest=ui.activity.wallet.original(d,photo.document){file->
+                assertEquals(photo.bytes,file.length())
+                MessageDigest.getInstance("SHA-256").digest(file.readBytes()).joinToString(""){"%02x".format(it)}
+            }
+            assertEquals(expected[if(photo.line==null) 0 else 1],digest)
+        }
+    }
+
+    private fun restored(d:Ledger) {
+        assertEquals("Everyday",d.profileName)
+        assertEquals(2,profiles.profiles().all.size)
+        assertEquals(10,d.entries.size)
+        assertEquals(3,d.accounts.size)
+        equal("3995.86",d.total("EUR",EpochMillis.now()))
+        equal("803.57",d.total("DKK",EpochMillis.now()))
+        equal("3295.86",d.balance(d.accounts.single{it.name=="Everyday"},EpochMillis.now()))
+        assertEquals(1,d.transfers.size)
+        assertEquals(2,d.transferByEntry.size)
+        assertEquals("4826",d.cards.single().lastFour)
+        assertEquals(3,d.rules.size)
+        assertEquals(3,d.exceptions.size)
+        assertEquals(2,d.banking.banks.size)
+        assertEquals(4,d.banking.current.size)
+        assertEquals(1,d.banking.matches.size)
+        assertEquals(2,d.banking.archives.size)
+        assertEquals(1,d.owned.size)
+        assertEquals(1,d.subscriptions.size)
+        assertEquals(1,d.receipts.size)
+        originals(d)
+    }
+
+    @Test fun migratedLedgerAndVerifiedAutomaticRestore() {
+        val empty=profiles.ledger()
+        assertTrue(empty.accounts.isEmpty() && empty.entries.isEmpty())
+        assertNull(engine.status().folder)
+        ui.onNodeWithTag("balance").assertIsDisplayed()
+        shot("00-empty")
+        val picker=chooseFolder()
+        val key=File(app.filesDir,"hybrid.key").readLines().single{it.isNotBlank() && !it.startsWith("#")}.trim()
+        val input=children(picker).getValue("migration.bundle.age")
+        engine.restore(input,RestoreAction.ALL_PROFILES,empty.profile,key)
+        val original=profiles.ledger()
+        restored(original)
+        val second=profiles.profiles().all.single{it.name=="Studio"}
+        profiles.switchTo(second.id)
+        val inactive=profiles.ledger()
+        assertEquals("Workshop",inactive.entries.single().title)
+        equal("9.90",inactive.entries.single().amount)
+        profiles.switchTo(original.profile)
+        val active=profiles.ledger()
+        refresh(active)
+        ui.onNodeWithTag("balance").assertIsDisplayed()
+        waitFor("Groceries")
+        shot("01-overview")
+        select("Accounts")
+        ui.onNodeWithText("My accounts").assertIsDisplayed()
+        shot("02-accounts")
+        select("Recurring")
+        ui.onNodeWithText("Recurring payments").assertIsDisplayed()
+        shot("03-recurring")
+        select("Spending")
+        ui.onNodeWithText("Set budget").assertIsDisplayed()
+        shot("04-spending")
+        select("More")
+        ui.onNodeWithText("Tools").assertIsDisplayed()
+        shot("05-more")
+        select("Overview")
+        scroll("Home banking").performClick()
+        waitFor("Access and refresh")
+        shot("06-banking")
+        scroll("Metro pass").performClick()
+        waitFor("Review possible duplicates")
+        shot("07-review")
+        ui.onNodeWithContentDescription("Back").performClick()
+        ui.onNodeWithContentDescription("Back").performClick()
+        scroll("Groceries").performClick()
+        waitFor("Confirmed total")
+        shot("08-payment")
+        ui.onNodeWithText("Receipt photos").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText("Attach image").performScrollTo()
+        shot("09-photos")
+        ui.onNodeWithContentDescription("Back").performClick()
+        scroll("Expense").performClick()
+        scroll("Save payment").performClick()
+        waitFor("Enter a positive amount and a title. Check each item and the instalment count.")
+        ui.onNodeWithTag("amount").performScrollTo()
+        shot("10-error")
+        ui.onNodeWithContentDescription("Dismiss error").performClick()
+        ui.onNodeWithTag("amount").performTextReplacement("6.25")
+        ui.onNodeWithTag("payment-title").performScrollTo().performClick().performTextReplacement("Lunch")
+        device.waitForIdle(500)
+        shot("11-entry")
+        ui.onNodeWithTag("payment-title").performImeAction()
+        scroll("Save payment").performClick()
+        waitFor("Payment saved")
+        shot("12-saved")
+        val changed=profiles.ledger()
+        assertEquals(11,changed.entries.size)
+        equal("3989.61",changed.total("EUR",EpochMillis.now()))
+        val lunch=changed.entries.single{it.title=="Lunch"}
+        scroll("Edit").performClick()
+        ui.onNodeWithTag("amount").performScrollTo().performTextReplacement("7.50")
+        scroll("Save payment").performClick()
+        waitFor("Payment saved")
+        val edited=profiles.ledger()
+        equal("-7.50",edited.byId.getValue(lunch.id).amount)
+        equal("3988.36",edited.total("EUR",EpochMillis.now()))
+        assertThrows(Exception::class.java){ engine.restore(input,RestoreAction.ALL_PROFILES,edited.profile,key) }
+        assertEquals(edited.revision,profiles.revision())
+        engine.recipient(File(app.filesDir,"hybrid.pub").readText().trim())
+        engine.configureFolder(picker)
+        assertEquals(BackupProtectionMode.ENCRYPTED,engine.status().choice.mode)
+        val end=SystemClock.elapsedRealtime()+60000L
+        while(engine.status().lastSuccessAtMs==null && SystemClock.elapsedRealtime()<end) SystemClock.sleep(250)
+        assertNotNull("No automatic backup. Error "+engine.status().error,engine.status().lastSuccessAtMs)
+        val backup=children(picker).filterKeys{it.startsWith(app.packageName+"-copy-")}.values.first()
+        requireNotNull(app.contentResolver.openInputStream(backup)).use {
+            assertEquals("age-encryption.org/v1",it.bufferedReader().readLine())
+        }
+        profiles.edit(edited,"Exercise backup rollback"){ deleted(lunch.id,true) }
+        equal("3995.86",profiles.ledger().total("EUR",EpochMillis.now()))
+        engine.restore(backup,RestoreAction.ALL_PROFILES,edited.profile,key)
+        val after=profiles.ledger()
+        assertEquals(edited.entries,after.entries)
+        assertEquals(edited.transfers,after.transfers)
+        assertEquals(edited.rules,after.rules)
+        assertEquals(edited.banking,after.banking)
+        assertEquals(edited.cards,after.cards)
+        equal("3988.36",after.total("EUR",EpochMillis.now()))
+        originals(after)
+        refresh(after)
+        val model=ui.activity.wallet
+        ui.runOnIdle { model.home(Page.OVERVIEW) }
+        waitFor("Lunch")
+        shot("13-restored")
+        engine.configureFolder(null)
+        File(app.cacheDir,"review/device.json").writeText(JSONObject().put("profiles",2)
+            .put("entries",after.entries.size).put("originalsVerified",2).put("bankAccounts",after.banking.banks.size)
+            .put("encrypted",true).put("autoExport",true).put("initialReimportBlocked",true)
+            .put("atMs",EpochMillis.now()).put("app",args.getString("appRevision"))
+            .put("common",args.getString("commonRevision")).toString())
+    }
+
+    @Test fun contextualHelpAndNavigationWithoutNetwork() {
+        val guide=SoldiSettings.contextualHelp
+        val overview=requireNotNull(guide.resolve(HelpKey("overview")))
+        assertEquals(4251L,overview.uiId)
+        assertEquals("G100",guide.article(overview.uiId)?.id)
+        assertNull(guide.article(-1))
+        assertTrue(guide.articles.size>=50)
+        assertTrue(guide.articles.values.all{it.url==null || HelpGuide.publicAddress(it.url)})
+        assertFalse(HelpGuide.publicAddress("https://example.invalid/s/guide"))
+        assertFalse(HelpGuide.publicAddress("https://workflowy.com/"))
+        ui.onNodeWithContentDescription("Help for Read Overview").assertIsDisplayed().performClick()
+        waitFor("On-device guide")
+        shot("14-help")
+        ui.onNodeWithText("Choose a month and currency").performScrollTo().performClick()
+        waitFor("Read Overview")
+        ui.onNodeWithText("Close").performClick()
+        scroll("Expense").performClick()
+        ui.onNodeWithContentDescription("Help for Record an expense or income").performClick()
+        waitFor("On-device guide")
+        ui.onNodeWithText("Close").performClick()
+        ui.onNodeWithText("Payment date").performScrollTo().performClick()
+        ui.onNodeWithContentDescription("Help for Choose a date or time").assertIsDisplayed().performClick()
+        waitFor("On-device guide")
+        ui.onNodeWithText("Close").performClick()
+        ui.onNodeWithText("Cancel").performClick()
+        ui.onNodeWithText("Account").performScrollTo().performClick()
+        ui.onNodeWithContentDescription("Help for Choose an option from a list").assertIsDisplayed()
+        device.pressBack()
+        ui.waitForIdle()
+        ui.onNodeWithContentDescription("Back").performClick()
+        scroll("Lunch").performClick()
+        scroll("Delete transaction").performClick()
+        ui.onNodeWithContentDescription("Help for Delete and recover a transaction").assertIsDisplayed()
+        ui.onNodeWithText("Delete").performClick()
+        waitFor("Moved to recently deleted")
+        ui.onNodeWithText("Undo").performClick()
+        waitFor("Restored")
+        equal("3988.36",profiles.ledger().total("EUR",EpochMillis.now()))
+    }
+
+    @Test fun compactSystemTheme() {
+        val config=ui.activity.resources.configuration
+        assertEquals(320,config.screenWidthDp)
+        assertEquals(1.30f,config.fontScale,.01f)
+        assertTrue(config.isNightModeActive)
+        ui.onNodeWithTag("balance").assertIsDisplayed()
+        ui.onNodeWithContentDescription("Help for Read Overview").assertIsDisplayed()
+        shot("15-narrow")
+        select("Accounts")
+        shot("16-compactaccounts")
+        select("Overview")
+        scroll("Expense").performClick()
+        ui.onNodeWithTag("amount").performClick().performTextReplacement("1,23")
+        ui.onNodeWithTag("amount").performImeAction()
+        scroll("Save payment").assertIsDisplayed()
+        shot("22-compactform")
+    }
+
+    @Test fun bankMatchingAttachmentsInstalmentsAndStaleWriters() {
+        val start=profiles.ledger()
+        val pending=start.banking.current.single{it.title=="Bistro"}
+        val metro=start.banking.current.single{it.title=="Metro pass"}
+        val newItem=start.banking.current.single{it.title=="Stationery"}
+        check(!pending.booked && start.needsReview(metro) && newItem.booked)
+        assertThrows(Exception::class.java){profiles.edit(start,"Reject pending"){match(start,pending,null,true)}}
+        assertThrows(Exception::class.java){profiles.edit(start,"Review needed"){match(start,metro,null)}}
+        val existing=start.candidates(metro).single()
+        profiles.edit(start,"Confirm local match"){match(start,metro,existing.id)}
+        val linked=profiles.ledger()
+        assertEquals(start.entries,linked.entries)
+        assertThrows(Exception::class.java){profiles.edit(start,"Out of date"){deleted(existing.id,true)}}
+        profiles.edit(linked,"Import booked movement"){match(linked,newItem,null)}
+        val once=profiles.ledger()
+        profiles.edit(once,"Second attempt"){match(once,newItem,null)}
+        val twice=profiles.ledger()
+        assertEquals(start.entries.size+1,twice.entries.size)
+        assertEquals(once.entries,twice.entries)
+        equal("3983.35",twice.total("EUR",EpochMillis.now()))
+        val paid=twice.entries.single{it.title=="Groceries"}
+        val dir=File(app.cacheDir,"captures").apply{mkdirs()}
+        val image=File(dir,"synthetic.png")
+        ui.activity.wallet.original(twice,paid.attachments.first().document){it.copyTo(image,overwrite=true)}
+        val uri=FileProvider.getUriForFile(app,app.packageName+".captures",image)
+        profiles.edit(twice,"Add photo without scanning"){photo(app,uri,paid.id,paid.lines.first().id)}
+        val withPhoto=profiles.ledger()
+        val originals=withPhoto.byId.getValue(paid.id).attachments
+        assertEquals(3,originals.size)
+        assertTrue(originals.single{it.id !in paid.attachments.map{a->a.id}}.indexedText.isBlank())
+        assertEquals(twice.entries.size,withPhoto.entries.size)
+        equal("3983.35",withPhoto.total("EUR",EpochMillis.now()))
+        val transfer=withPhoto.transfers.single()
+        profiles.edit(withPhoto,"Undo pair"){deleted(transfer.target,true)}
+        val deletedPair=profiles.ledger()
+        equal("4083.35",deletedPair.total("EUR",EpochMillis.now()))
+        equal("62.35",deletedPair.total("DKK",EpochMillis.now()))
+        profiles.edit(deletedPair,"Restore pair"){deleted(transfer.source,false)}
+        val pair=profiles.ledger()
+        equal("3983.35",pair.total("EUR",EpochMillis.now()))
+        equal("803.57",pair.total("DKK",EpochMillis.now()))
+        val order=Entry(account=paid.account,title="Three parts",amount=BigDecimal("-10"),currency="EUR",atMs=EpochMillis.now())
+        profiles.edit(pair,"Split exactly"){payment(order,3)}
+        val split=profiles.ledger().entries.filter{it.title=="Three parts"}
+        assertEquals(3,split.size)
+        equal("-10",split.fold(BigDecimal.ZERO){total,row->total+row.amount})
+        assertEquals(listOf(1,2,3),split.mapNotNull{it.instalment}.sorted())
+        println("One booked import, pending rejected, one manual match, original photo and transfer pair verified")
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+class RevisionTest {
+    @get:Rule val ui=createAndroidComposeRule<SettingsActivity>()
+    @Test fun diagnosticsDisplayBothGitIdentities() {
+        guard()
+        val product=requireNotNull(args.getString("appRevision"))
+        val shared=requireNotNull(args.getString("commonRevision"))
+        assertNotEquals(product,shared)
+        ui.waitUntil(15000){ui.onAllNodesWithText("Diagnostics").fetchSemanticsNodes().isNotEmpty()}
+        ui.onNodeWithText("Diagnostics").performScrollTo().performClick()
+        ui.onNodeWithText(product,substring=true).performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText(shared,substring=true).assertIsDisplayed()
+        ui.onNodeWithContentDescription("Help for Check the installed version and backup state").assertIsDisplayed()
+        capture("23-revisions")
+        ui.onNodeWithContentDescription("Back").performClick()
+        ui.onNodeWithText("Database & backup").performScrollTo().performClick()
+        ui.onNodeWithContentDescription("Help for Protect backups with a recovery key").performScrollTo().assertIsDisplayed()
+        capture("24-backup")
+    }
+}
