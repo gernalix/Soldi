@@ -90,7 +90,8 @@
       "pattern": "@Composable\\s+(?:(?:override|internal|private|public|protected)\\s+)*fun (?:<T> )?(\\w+)",
       "names": [
         "BankingPages",
-        "BalanceRows"
+        "BalanceRows",
+        "AlertPreferences"
       ]
     },
     {
@@ -312,7 +313,8 @@
         "RECEIPT",
         "EVIDENCE",
         "PRICE",
-        "GALLERY"
+        "GALLERY",
+        "CHECKS"
       ]
     },
     {
@@ -777,7 +779,7 @@
         "apps/soldi/src/main/kotlin/com/gernalix/soldi/ClipBpeTokenizer.kt"
       ],
       "topics": [
-        "G192",
+        "G194",
         "G193",
         "G350"
       ],
@@ -785,6 +787,21 @@
         "soldi.visual.query",
         "soldi.visual.download",
         "soldi.visual.search"
+      ]
+    },
+    {
+      "paths": [
+        "apps/soldi/src/main/kotlin/com/gernalix/soldi/BalanceAlerts.kt",
+        "apps/soldi/src/main/kotlin/com/gernalix/soldi/BankCoordinator.kt"
+      ],
+      "topics": [
+        "G246",
+        "G242",
+        "G350"
+      ],
+      "contexts": [
+        "soldi.bank.difference",
+        "soldi.bank.difference.permission"
       ]
     }
   ]

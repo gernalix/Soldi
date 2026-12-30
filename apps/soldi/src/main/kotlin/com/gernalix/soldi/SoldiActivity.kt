@@ -69,7 +69,7 @@ internal enum class Page(val help: HelpKey,val label: String,val icon: String="l
     CAMERA(help_CAMERA,"Scan and review","camera"), IMAGE(help_IMAGE,"Original image"), SETTINGS(help_SETTINGS,"Display options","gear"),
     SUBSCRIPTIONS(help_SUBSCRIPTIONS,"Subscriptions","repeat"), SUBSCRIPTION(help_SUBSCRIPTION,"Subscription"), MAIL(help_MAIL,"Email receipts","mail"),
     RECEIPT(help_RECEIPT,"Receipt"), EVIDENCE(help_EVIDENCE,"Documents","file"), PRICE(help_PRICE,"Price history"),
-    GALLERY(help_GALLERY,"Photo gallery","camera")
+    GALLERY(help_GALLERY,"Photo gallery","camera"), CHECKS(help_CHECKS,"Balance alerts","notifications")
 }
 internal val homeTabs=Page.entries.take(5)
 
@@ -330,7 +330,7 @@ class SoldiActivity : ComponentActivity() {
         Page.BUDGET,Page.REPORTS -> SpendingPages(m,d,r)
         Page.CATALOGUE,Page.PRODUCTS,Page.RENAME,Page.OWNED,Page.PRICE -> Catalogue(m,d,r)
         Page.SEARCH,Page.BIN,Page.HISTORY,Page.SETTINGS -> FindPages(m,d,r)
-        Page.BANKS,Page.ASSOCIATION,Page.STATEMENT,Page.BALANCES -> BankingPages(m,d,r)
+        Page.BANKS,Page.ASSOCIATION,Page.STATEMENT,Page.BALANCES,Page.CHECKS -> BankingPages(m,d,r)
         Page.PHOTOS,Page.CAMERA,Page.IMAGE,Page.DOCUMENT,Page.EVIDENCE -> PhotoPages(m,d,r)
         Page.SUBSCRIPTIONS,Page.SUBSCRIPTION,Page.MAIL,Page.RECEIPT -> EvidencePages(m,d,r)
     }

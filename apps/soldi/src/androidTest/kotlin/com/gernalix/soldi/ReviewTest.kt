@@ -335,16 +335,17 @@ class ReviewTest {
         assertTrue(config.isNightModeActive)
         ui.onNodeWithTag("balance").assertIsDisplayed()
         ui.onNodeWithContentDescription("Help for Read Overview").assertIsDisplayed()
+        shot("15-narrow")
         for(label in listOf("EUR","Overview","Accounts","Recurring","Spending","More")) {
             val lines=mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
             ui.onNodeWithText(label,useUnmergedTree=true).performSemanticsAction(
                 androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult
-            ) { action-> action(lines) }
-            assertTrue("Clipped or wrapped: "+label,lines.single().let {
+            ) { action-> assertTrue(action(lines)) }
+            val result=lines.single()
+            assertTrue("Clipped or wrapped: $label ${result.size} w=${result.didOverflowWidth} h=${result.didOverflowHeight}",result.let {
                 it.lineCount==1 && !it.isLineEllipsized(0) && !it.hasVisualOverflow
             })
         }
-        shot("15-narrow")
         select("Accounts")
         shot("16-compactaccounts")
         select("Overview")
@@ -357,6 +358,19 @@ class ReviewTest {
 
     @Test fun bankMatchingAttachmentsInstalmentsAndStaleWriters() {
         val start=profiles.ledger()
+        assertNull(BalanceAlerts.threshold(app,profiles.serviceScope()))
+        val observed=EpochMillis.now()
+        val movementAccount=start.banking.current.single{it.title=="Metro pass"}
+        val local=start.byAccount.getValue(start.banking.mapping(movementAccount)!!.account)
+        val booked=HistoricBalance(movementAccount.external,movementAccount.bank,observed,"EUR","ITBD",
+            start.balance(local,observed)-BigDecimal("10.50"),observed.local().toLocalDate())
+        fun exampleReading(vararg rows:HistoricBalance)=start.copy(banking=start.banking.copy(
+            fetchedAtMs=observed,balances=rows.toList()))
+        assertEquals(1,exampleReading(booked).differences(BigDecimal("10.50")).size)
+        assertTrue(exampleReading(booked).differences(BigDecimal("10.51")).isEmpty())
+        assertTrue(exampleReading(booked,booked).differences(BigDecimal.ZERO).isEmpty())
+        assertTrue(exampleReading(booked.copy(seenMs=observed-1)).differences(BigDecimal.ZERO).isEmpty())
+        assertTrue(exampleReading(booked.copy(kind="ITAV")).differences(BigDecimal.ZERO).isEmpty())
         val pending=start.banking.current.single{it.title=="Bistro"}
         val metro=start.banking.current.single{it.title=="Metro pass"}
         val newItem=start.banking.current.single{it.title=="Stationery"}

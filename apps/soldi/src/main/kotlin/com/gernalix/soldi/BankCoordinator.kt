@@ -75,6 +75,7 @@ internal class BankCoordinator(
         check(scope == profiles.serviceScope())
         check(scope != access.scope || access.session == null)
         profiles.removeBanks(profile, context.getString(R.string.bank_removed_event))
+        BalanceAlerts.configure(context,scope,null)
         signal()
     }
 
@@ -133,6 +134,10 @@ internal class BankCoordinator(
                     if (!stillAllowed()) return BankResult.CANCELLED
                     val result = profiles.acceptBanks(profile, context.getString(R.string.bank_read_event), reading)
                     access.record(result, reading.pulledAtMs)
+                    if(result==BankResult.SAVED) {
+                        // A disabled or unavailable notification service cannot invalidate an accepted reading.
+                        try { BalanceAlerts.accept(context,profiles,scope) } catch (_:Exception) { /* optional */ }
+                    }
                     result
                 }
             }

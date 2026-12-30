@@ -1,7 +1,7 @@
 {
   "version": "1",
   "reviewer": "Codex",
-  "scope": "Galleries and opt-in local matching, profile-bound derived vectors, recovery of the original receipt and schedule edits. At 320 dp and 130% type, shorten month text, reserve currency width and separate navigation labels.",
+  "scope": "Keep the original display preferences G192 and assign G194 to the gallery. Add the separate balance alerts G246, keep their consent independent, require two complete readings, and give the currency label its own space. The pinned library also checks the first reservation in history.",
   "topics": {
     "G100": {
       "decision": "new",
@@ -9,7 +9,7 @@
     },
     "G101": {
       "decision": "verified",
-      "reason": "Review the month picker and the abbreviated date on large-type displays. The label still indicates one month and currency."
+      "reason": "The currency and month still represent the same filters. Both receive separate space and fit accessible text sizes on narrow screens."
     },
     "G102": {
       "decision": "new",
@@ -128,8 +128,8 @@
       "reason": "Traced absolute amount comparison, month constraint and replacement by search name."
     },
     "G192": {
-      "decision": "new",
-      "reason": "Read all five switches and verified device-controlled theme."
+      "decision": "updated",
+      "reason": "Restored the original display-options key and all five switches. No photo search uses this ID."
     },
     "G200": {
       "decision": "verified",
@@ -140,16 +140,16 @@
       "reason": "Checked manual entry without mailbox access, matching amount, currency and exclusion recovery."
     },
     "G240": {
-      "decision": "new",
-      "reason": "Compared the Overview, Accounts and Settings routes, read-only status and offline filters."
+      "decision": "updated",
+      "reason": "Link to the new opt-in. The saved bank page still distinguishes statements from local accounts."
     },
     "G241": {
       "decision": "new",
       "reason": "Verified both consent paths, unavailable service in review builds and revocation behavior."
     },
     "G242": {
-      "decision": "new",
-      "reason": "Reviewed same-currency associations, optional card selection and time-aligned comparison."
+      "decision": "updated",
+      "reason": "Describe the difference check and point to controlled alerts. Only the current complete snapshot supplies the displayed balance."
     },
     "G243": {
       "decision": "new",
@@ -160,8 +160,8 @@
       "reason": "Traced historical archive and version views as well as disconnected-only removal."
     },
     "G245": {
-      "decision": "new",
-      "reason": "Checked rolling quota, failures and stricter provider restrictions against the coordinator."
+      "decision": "verified",
+      "reason": "Checked explicit partial account responses, absent balance kinds and retention of the last complete copy."
     },
     "G300": {
       "decision": "new",
@@ -217,7 +217,7 @@
     },
     "G350": {
       "decision": "updated",
-      "reason": "Disclose the voluntary model request, local photo processing and private backup impact."
+      "reason": "Include balance alerts among the independent local opt-ins. No bank minimum or permission moves between installations."
     },
     "G351": {
       "decision": "new",
@@ -232,8 +232,16 @@
       "reason": "Reviewed recovery visibility after a failed profile read, including retry and the backup shortcut."
     },
     "G193": {
+      "decision": "updated",
+      "reason": "Verified links point to the separately numbered gallery chapter and on-device search still requires an explicit action."
+    },
+    "G194": {
       "decision": "new",
-      "reason": "Checked explicit consent, model verification, local indexing, stop, temporary queries, limits, and ordinary search fallback."
+      "reason": "Checked payment thumbnails, item ownership, gallery tiles and navigation to the saved transaction."
+    },
+    "G246": {
+      "decision": "new",
+      "reason": "Checked opt-in, permission denial, equal consecutive complete readings, independent currencies, deduplication and reset."
     }
   }
 }

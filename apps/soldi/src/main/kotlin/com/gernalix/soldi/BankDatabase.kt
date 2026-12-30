@@ -83,9 +83,11 @@ internal fun ProfileStore.acceptBanks(profile: String, description: String, read
                     val candidate = incoming[str(0)]
                     candidate == null || candidate.bank!=str(1) ||
                         !candidate.currencies.containsAll(str(2).split(",").filter { it.isNotBlank() })
-                }.any { it } || rows("SELECT DISTINCT account,currency FROM bank_balance") {
-                    str(0) to str(1)
-                }.any { key -> reading.balances.none { it.account==key.first && it.currency==key.second } }
+                }.any { it } || rows("SELECT DISTINCT account,currency,kind FROM bank_balance") {
+                    Triple(str(0),str(1),str(2))
+                }.any { key -> reading.balances.none {
+                    it.account==key.first && it.currency==key.second && it.kind==key.third
+                } }
             }
             if (partial) throw BankFailure(BankResult.INCOMPLETE)
         }

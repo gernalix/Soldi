@@ -248,13 +248,13 @@ Give the search a name and tap Save filters. Reusing the name replaces its crite
 
 The bin icon beside a saved search removes the filter only. If the results look too narrow, turn off the month limit and clear individual selections.
 
-## G192 · Browse payment and item photos
+## G192 · Adjust transaction lists
 
-Open Search and choose Photo gallery. You can also choose Gallery in Receipt photos. All photos shows the images on saved payments in this profile. A purchase with a receipt and two item photos has three separate tiles.
+Open More, then Display options. Group by day adds date headings. Daily balance also groups rows and shows the closing total for that day in the selected currency. Show account currency helps distinguish accounts in a mixed list.
 
-Tap a tile to open the payment that owns it. In Receipt photos, open the relevant image to zoom in or save the original. The square preview crops the picture for display. The original does not change.
+Hide future payments limits period views to entries through the current time. Hide transfers on overview removes the two transfer rows from that list. Transfers still affect their own accounts and are excluded from income and expense totals.
 
-An image linked to a deleted transaction returns when you recover that transaction. If a thumbnail is missing, check the original file from the payment. You can browse the gallery without downloading a model.
+These options stay with the profile. For a light or dark appearance, change your Android theme. Text size also follows Android.
 
 ## G200 · Review subscriptions and forecasts
 
@@ -428,7 +428,7 @@ Replace active database requires the same profile identity and replaces only the
 
 Profiles, images and history live in this app's private storage. Android cloud backup is disabled. A previous set of profiles can stay locally for undo. Avoid clearing app data or uninstalling while you depend on it.
 
-Manual entry works offline. Optional connections start off. Read each consent before enabling it. Service availability depends on the build. Bank access, automatic reading, reminders and backup monitoring have separate controls. A copied database does not grant those permissions on a new device.
+Manual entry works offline. Optional connections start off. Read each consent before enabling it. Service availability depends on the build. Bank access, automatic reading, balance alerts, reminders and backup monitoring have separate controls. A copied database does not grant those permissions on a new device.
 
 A file provider may sync chosen exports online. The public guide opens through your browser or a compatible app, which may keep browsing history. No account login is required for help. Keep screenshots, recovery keys, access details and financial records private.
 
@@ -467,3 +467,21 @@ On first use, Soldi asks whether to get a model and vocabulary from Hugging Face
 Allow time for the first search. Soldi prepares a local index for this profile, including new images the next time you search. The index is included in backups. You can stop a search. If the device cannot load the model or the download fails, use All photos or search your records by name.
 
 Results are possible matches. A percentage measures similarity. It cannot prove an object's identity. Up to 10 photo matches or 40 description matches can appear. Open a result to check the payment, merchant and date.
+
+## G194 · Browse payment and item photos
+
+Open Search and choose Photo gallery. You can also choose Gallery in Receipt photos. All photos shows the images on saved payments in this profile. A purchase with a receipt and two item photos has three separate tiles.
+
+Tap a tile to open the payment that owns it. In Receipt photos, open the relevant image to zoom in or save the original. The square preview crops the picture for display. The original does not change.
+
+An image linked to a deleted transaction returns when you recover that transaction. If a thumbnail is missing, check the original file from the payment. You can browse the gallery without downloading a model.
+
+## G246 · Get a private balance alert
+
+Choose Balance alerts in Home banking. The setting starts off. Link a local account to each bank account and currency you want to check. Enter Minimum difference, tap Enable alerts and allow notifications if Android asks. The same number applies separately in each currency. Zero includes any non-zero difference.
+
+A notification requires two successive complete readings that show the same booked and local balances with a difference at least as large as your minimum. Soldi compares a single suitable booked balance with your recorded balance at the reading time. If the dates disagree, that comparison is skipped. Checking never starts another bank request. An unchanged copy is not a new reading.
+
+An alert omits account names and amounts. Open Home banking, select the linked account and compare the statement with existing payments. An unchanged difference is announced only once. Use Save minimum to start a new comparison or Turn off alerts to clear the setting.
+
+This choice stays on this device for this profile. Removing saved bank data clears it. A review build without a live service cannot receive new readings.

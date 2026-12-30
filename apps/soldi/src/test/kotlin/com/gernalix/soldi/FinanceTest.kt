@@ -85,4 +85,21 @@ class FinanceTest {
         assertEquals(listOf(31,29,31),row.renewalDates(LocalDate.parse("2028-01-01"),LocalDate.parse("2028-03-31"),
             ZoneId.of("UTC")).map{it.dayOfMonth})
     }
+
+    @Test fun alertRequiresTwoMatchingObservationsAndAvoidsRepeats() {
+        val first=setOf("one")
+        val second=setOf("two")
+        val empty=DifferenceState()
+        assertTrue(empty.pending(first).isEmpty())
+        val pending=empty.after(first,false)
+        assertTrue(pending.pending(second).isEmpty())
+        assertEquals(first,pending.pending(first))
+        val denied=pending.after(first,false)
+        assertEquals(first,denied.pending(first))
+        val notified=denied.after(first,true)
+        assertTrue(notified.pending(first).isEmpty())
+        assertEquals(empty,notified.after(emptySet(),false))
+        val next=notified.after(first+second,false)
+        assertEquals(second,next.pending(first+second))
+    }
 }

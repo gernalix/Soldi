@@ -83,6 +83,8 @@ internal class BankPull(
         require(remainingChars >= 0)
         val root = JSONObject(reply.json)
         val cache = root.getJSONObject("cache")
+        if (listOf(root,cache).any { it.has("partial_accounts") && it.optJSONArray("partial_accounts")?.length()!=0 })
+            throw BankFailure(BankResult.INCOMPLETE)
         val next = cache.instant("next_refresh_eligible_at")?.let { deadline ->
             eligibleMs = maxOf(eligibleMs ?: 0L, deadline)
             serverDeadline(deadline, reply.serverDateMs, time).also(hold)
@@ -111,10 +113,17 @@ internal class BankPull(
         check(requestCount == 0)
         val index = read(BankQuery.Accounts)
         val history = index.opt("transaction_history") == true
+        val promised = mutableMapOf<String,Set<String>>()
         val accounts = index.rows("accounts", 512).map { row ->
             val list = row.getJSONArray("currencies")
             require(list.length() <= 128)
-            BankAccount(BankQuery.accountKey(row.text("account_id")), row.text("bank"),
+            val key = BankQuery.accountKey(row.text("account_id"))
+            if(row.has("balance_types")) {
+                val kinds=row.getJSONArray("balance_types")
+                require(kinds.length()<=128)
+                promised[key]=List(kinds.length()){bankKind(kinds.get(it) as String)}.toSet()
+            }
+            BankAccount(key, row.text("bank"),
                 List(list.length()) { bankCurrency(list.get(it) as String) }.distinct())
         }
         require(accounts.distinctBy { it.id }.size == accounts.size)
@@ -130,6 +139,8 @@ internal class BankPull(
                     bankCurrency(row.text("currency")), row.optText("reference_date")?.let(LocalDate::parse),
                     row.instant("last_changed_at"))
             }
+            if (!balances.filter { it.account==id }.map { it.kind }.containsAll(promised[id].orEmpty()))
+                throw BankFailure(BankResult.INCOMPLETE)
             val seen = hashSetOf<String>()
             var expectedTotal: Int? = null
             var page = 1

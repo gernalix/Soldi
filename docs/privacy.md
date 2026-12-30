@@ -8,7 +8,7 @@ Visual search only builds its index on an explicit search. Its one-time optional
 
 Automatic backup requires a folder grant. Keep encryption on and store recovery keys separately. Folder providers may upload files. Plain exports, exported originals and earlier copies can remain readable outside the app. A complete copy includes all current profiles and their data, including downloaded financial data. It does not transfer service credentials, authorizations, device-local backup settings or secret keys. One previous local set can be available for undo.
 
-Live bank access requires a configured service and explicit read-only authorization for this profile. Background reading requires a second choice. Disconnect to stop it. Deleting the downloaded copy is a separate action. A voluntary push monitor can receive a success message after verified backup. No profile contents are sent with it. Treat its URL as private.
+Live bank access requires a configured service and explicit read-only authorization for this profile. Background reading requires a second choice. An independent opt-in for balance alerts stores the minimum and fingerprints of differences privately on this device. These checks use only successful readings. The notification omits account names and amounts. Disconnect to stop it. Deleting the downloaded copy is a separate action. A voluntary push monitor can receive a success message after verified backup. No profile contents are sent with it. Treat its URL as private.
 
 Public documentation uses the chapter URL alone. No profile, balance, key, search term or record ID is added. A browser or handler and the hosting service can observe ordinary web requests. Return to the app for the included text. No private Workflowy integration is required.
 

@@ -75,8 +75,9 @@ internal fun Entry.icon(): String {
             if(showUnit && d.currencies.size>1) {
                 Spacer(Modifier.width(7.dp))
                 Surface(color=colors.primaryContainer,shape=CircleShape) {
-                    Text(m.unit,Modifier.padding(horizontal=9.dp,vertical=4.dp),fontSize=12.sp,lineHeight=14.sp,
-                        fontWeight=FontWeight.SemiBold,color=colors.onPrimaryContainer,maxLines=1,softWrap=false)
+                    FitAmount(m.unit,12,colors.onPrimaryContainer,
+                        Modifier.width(if(compact) 56.dp else 46.dp).padding(horizontal=5.dp,vertical=4.dp),
+                        minimum=10,align=TextAlign.Center)
                 }
             }
         }

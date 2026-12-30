@@ -85,6 +85,20 @@ class BankingTest {
         assertEquals(now + SIX_HOURS_MS, holds.maxOrNull())
     }
 
+    @Test fun incompleteAccountFlagsAndMissingAdvertisedBalanceNeverSucceed() {
+        for(i in replies().indices) {
+            val partial=replies().also { it[i]=it[i].replaceFirst("{","{\"partial_accounts\":[\"a1\"],") }
+            val failure=assertThrows(BankFailure::class.java){pull(partial)}
+            assertEquals(BankResult.INCOMPLETE,failure.result)
+            assertEquals(i+1,paths.size)
+        }
+        val missing=replies().also {
+            it[0]=it[0].replace("\"currencies\":[\"EUR\"]","\"currencies\":[\"EUR\"],\"balance_types\":[\"ITBD\",\"ITAV\"]")
+        }
+        assertEquals(BankResult.INCOMPLETE,assertThrows(BankFailure::class.java){pull(missing)}.result)
+        assertEquals(2,paths.size)
+    }
+
     @Test fun noHistoryUnlessAdvertised() {
         val response = replies().also { it[0] = it[0].replace("history\":true", "history\":false") }
         assertFalse(pull(response).history)

@@ -44,6 +44,7 @@ import kotlinx.coroutines.*
     val data=d.banking
     val settings=settingsAction("PRODUCT_SETTINGS")
     when(r.page) {
+        Page.CHECKS -> AlertPreferences(m,d)
         Page.ASSOCIATION -> {
             val bank=data.banks.firstOrNull{it.id==r.id} ?: return
             val mapping=data.mappings[r.id to r.extra]
@@ -90,7 +91,7 @@ import kotlinx.coroutines.*
                 Text(item.title.ifBlank{item.bank},fontWeight=FontWeight.Bold,fontSize=20.sp)
                 FitAmount(item.amount.money(item.currency,true),30,modifier=Modifier.fillMaxWidth())
                 PairLine("Bank",item.bank)
-                PairLine("Status",item.status)
+                PairLine("Status",item.status.statusName())
                 PairLine("Booking date",item.day?.display() ?: "Unknown")
                 PairLine("First observed",item.seenMs.displayTime())
                 if(mapping!=null) PairLine("Local",d.accountLabel(mapping.account))
@@ -147,7 +148,7 @@ import kotlinx.coroutines.*
             }
             Heading("Observed versions")
             Collection(data.history.filter{it.key==item.key},"No versions."){version,split->
-                Cell("history",version.status,version.seenMs.displayTime(),version.amount.money(version.currency,true),split=split)
+                Cell("history",version.status.statusName(),version.seenMs.displayTime(),version.amount.money(version.currency,true),split=split)
             }
         }
         Page.BALANCES -> {
@@ -167,6 +168,7 @@ import kotlinx.coroutines.*
                 Hint(data.fetchedAtMs?.let{"Last complete reading · "+it.displayTime()}
                     ?: "No offline statements yet. Access and automatic refresh are optional.")
                 ActionButton("Access and refresh","gear",primary=true,action=settings)
+                TextButton(onClick={m.go(Page.CHECKS)}) { Glyph("notifications",18);Spacer(Modifier.width(6.dp));Text("Balance alerts") }
             }
             Heading("Linked banks","History"){m.go(Page.BALANCES)}
             if(data.banks.isEmpty()) {
@@ -179,11 +181,11 @@ import kotlinx.coroutines.*
                     if(units.isEmpty()) Cell("bank",bank.bank,"No reported currency",split=index++>0)
                     units.forEach { unit->
                         val mapping=data.mappings[bank.id to unit]
-                        val balance=data.balances.firstOrNull { it.external==bank.id && it.currency==unit && it.kind=="ITBD" }
-                            ?: data.balances.firstOrNull{it.external==bank.id && it.currency==unit}
+                        val current=data.balances.filter { it.external==bank.id && it.currency==unit && it.seenMs==data.fetchedAtMs }
+                        val balance=current.firstOrNull { it.kind=="ITBD" } ?: current.firstOrNull()
                         val local=mapping?.account?.let{d.byAccount[it]?.name} ?: "Link account"
                         val card=mapping?.card?.let{id->d.cards.find{it.id==id}?.lastFour}
-                        val sub=listOfNotNull("Account ${n+1}",local,card?.let{"•• $it"},balance?.kind).joinToString(" · ")
+                        val sub=listOfNotNull("Account ${n+1}",local,card?.let{"•• $it"},balance?.kind?.balanceName()).joinToString(" · ")
                         Cell("bank",bank.bank,sub,balance?.value?.money(unit) ?: unit,split=index++>0){m.go(Page.ASSOCIATION,bank.id,unit)}
                     }
                 }
@@ -202,7 +204,7 @@ import kotlinx.coroutines.*
                     when(kind){"Booked"->item.booked;"Pending"->item.status=="PDNG";"Unlinked"->item.key !in data.matches;else->true}
                 }
                 Collection(filtered,"No matching bank movements."){ item,split->
-                    val status=when { item.key in data.matches->"Linked";item.booked->"Review";item.status=="PDNG"->"Pending";else->item.status }
+                    val status=when { item.key in data.matches->"Linked";item.booked->"Review";item.status=="PDNG"->"Pending";else->item.status.statusName() }
                     val label=listOfNotNull(item.bank,item.day?.display(),status).joinToString(" · ")
                     Cell("card",item.title.ifBlank{item.bank},label,item.amount.money(item.currency,true),item.amount.signum()>0,
                         neutral=true,split=split){m.go(Route(Page.STATEMENT,statement=item))}
@@ -214,7 +216,7 @@ import kotlinx.coroutines.*
 
 @Composable private fun BalanceRows(rows:List<HistoricBalance>) {
     Collection(rows,"No balance history."){item,split->
-        Cell("bank",item.bank+" · "+item.kind,item.seenMs.displayTime(),item.value.money(item.currency),split=split)
+        Cell("bank",item.bank+" · "+item.kind.balanceName(),item.seenMs.displayTime(),item.value.money(item.currency),split=split)
     }
 }
 
@@ -223,3 +225,61 @@ internal val help_BANKS = HelpKey("bank.home")
 internal val help_ASSOCIATION = HelpKey("bank.account")
 internal val help_STATEMENT = HelpKey("bank.review")
 internal val help_BALANCES = HelpKey("bank.history")
+
+internal val help_CHECKS=HelpKey("bank.difference")
+
+private fun String.statusName()=when(this){
+    "BOOK"->"Booked"
+    "PDNG"->"Pending"
+    "RJCT"->"Rejected"
+    "CNCL"->"Cancelled"
+    "HOLD"->"On hold"
+    "SCHD"->"Scheduled"
+    "OTHR"->"Other"
+    else->this
+}
+
+private fun String.balanceName()=when(this){
+    "ITBD"->"Booked"
+    "ITAV"->"Available"
+    "CLBD"->"Closing booked"
+    "CLAV"->"Closing available"
+    "OPBD"->"Opening booked"
+    else->this
+}
+
+@Composable private fun AlertPreferences(m:WalletModel,d:Ledger) {
+    val context=LocalContext.current
+    val scope=remember(d.profile,d.revision){m.store.serviceScope()}
+    var enabled by remember(scope){mutableStateOf(BalanceAlerts.threshold(context,scope))}
+    var text by remember(scope){mutableStateOf(enabled?.editText() ?: "10")}
+    var pending by remember { mutableStateOf<BigDecimal?>(null) }
+    fun set(value:BigDecimal?) {
+        if(scope!=m.store.serviceScope()) { m.invalid("The active profile has changed. Reopen this page.");return }
+        BalanceAlerts.configure(context,scope,value)
+        enabled=value
+        m.notice=if(value==null) "Alerts off" else "Balance alerts saved"
+    }
+    val request=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){granted->
+        if(granted) pending?.let(::set) else m.invalid("Allow notifications in Android to receive balance alerts.")
+        pending=null
+    }
+    Pane(true) {
+        HelpRow("Notification permission",HelpKey("bank.difference.permission"))
+        Text(if(enabled==null) "Off" else if(ReminderOptions.allowed(context)) "On for this profile" else "Notifications blocked",
+            fontWeight=FontWeight.Bold)
+        Hint("Two successive complete readings must show the same difference between a linked booked balance and your records. Alerts never request a reading or change your payments.")
+    }
+    Field("Minimum difference",text,numeric=true){text=it}
+    Hint("This number applies separately in each account's currency. Zero includes any non-zero difference.")
+    ActionButton(if(enabled==null) "Enable alerts" else "Save minimum","notifications",primary=true){
+        m.validate("Enter a non-negative number."){
+            val value=decimal(text).also { require(it.signum()>=0) }
+            if(android.os.Build.VERSION.SDK_INT>=33 && !ReminderOptions.allowed(context)){
+                pending=value;request.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            } else set(value)
+        }
+    }
+    if(enabled!=null) ActionButton("Turn off alerts","close"){set(null)}
+    Hint("Notifications omit account names and amounts. Open Home banking to review differences before reconciling.")
+}

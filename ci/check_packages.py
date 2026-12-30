@@ -5,6 +5,7 @@ import re
 import sqlite3
 import struct
 import subprocess
+import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from zipfile import ZipFile
@@ -106,6 +107,40 @@ def dex_strings(data):
         yield data[index:data.index(0,index)].decode("utf-8","replace")
 
 
+def inspect_pool(part):
+    """Use the declaring class to distinguish third-party country codes and short member names."""
+    suspects={literal for literal in dex_strings(part) if OLD.search(literal)}
+    if not suspects:
+        return
+    need(all(len(value)==2 for value in suspects),"Obsolete product reference in packaged bytecode")
+    # String pools coalesce constants. Require a known external owner and inspect every use,
+    # including const-string/jumbo, static field values and field/method names.
+    with tempfile.NamedTemporaryFile(suffix=".dex", dir=os.environ["RUNNER_TEMP"]) as f:
+        f.write(part)
+        f.flush()
+        command=Path(os.environ["ANDROID_HOME"])/"build-tools/36.0.0/dexdump"
+        owners=set()
+        found=set()
+        quoted=re.compile(rb"""["']([Pp][Hh])["']""")
+        owner=None
+        with subprocess.Popen([command,"-d",f.name],stdout=subprocess.PIPE) as process:
+            for line in process.stdout:
+                if b"Class descriptor" in line:
+                    owner=line.strip().partition(b"'")[2].partition(b"'")[0].decode("utf-8","replace")
+                elif b'"' in line or b"'" in line:
+                    for symbol in quoted.findall(line):
+                        need(owner and not owner.startswith("Lcom/gernalix/"),"Forbidden initials in a product class")
+                        owners.add(owner)
+                        found.add(symbol.decode())
+            need(process.wait()==0,"Unable to verify compiled constant owners")
+        for owner in sorted(owners):
+            parts=owner.removeprefix("L").split("/")
+            print("Two-letter constant in external bytecode namespace","/".join(parts[:min(5,len(parts)-1)]))
+        need(found==suspects,"Unaccounted two-letter string in bytecode")
+        approved=("Lcom/google/", "Landroidx/", "Lorg/bouncycastle/", "Lcom/android/", "Lkotlin/", "Lj$/")
+        need(all(owner.startswith(approved) for owner in owners),"Review the external owner of a short identifier")
+
+
 def package(pattern,personal):
     paths=list((BUILD/"outputs").glob(pattern))
     need(len(paths)==1,"Expected one "+pattern)
@@ -124,9 +159,7 @@ def package(pattern,personal):
         dex=[z.read(n) for n in names if n.endswith(".dex")]
         need(dex,"Missing bytecode")
         for part in dex:
-            for literal in dex_strings(part):
-                if OLD.search(literal):
-                    raise SystemExit("Obsolete product in DEX string, length "+str(len(literal)))
+            inspect_pool(part)
         for clazz in ("soldi/SoldiActivity","soldi/BankWorker","soldi/ReminderWorker","common/settings/HelpGuide",
                       "common/settings/SettingsActivity","common/backup/BackupEngine","common/storage/ProfileStore"):
             need(any(("Lcom/gernalix/"+clazz+";").encode() in part for part in dex),"Missing "+clazz)
