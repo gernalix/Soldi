@@ -115,7 +115,7 @@ internal val thin @Composable get() = colors.outline.copy(alpha=.20f)
 
 @Composable internal fun Cell(
     icon: String, title: String, subtitle: String="", amount: String?=null, gain: Boolean=false,
-    neutral: Boolean=false, split: Boolean=false, onClick: (() -> Unit)?=null,
+    neutral: Boolean=false, split: Boolean=false, leading: (@Composable ()->Unit)?=null, onClick: (() -> Unit)?=null,
 ) {
     if(split) HorizontalDivider(Modifier.padding(start=67.dp,end=12.dp),thickness=.75.dp,color=thin)
     BoxWithConstraints(Modifier.fillMaxWidth().then(if(onClick==null) Modifier else
@@ -123,7 +123,7 @@ internal val thin @Composable get() = colors.outline.copy(alpha=.20f)
         val stack = amount!=null && (maxWidth<342.dp || LocalDensity.current.fontScale>1.16f || amount.length>15)
         Row(Modifier.fillMaxWidth().heightIn(min=68.dp).padding(horizontal=14.dp,vertical=11.dp),
             verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Stamp(icon,neutral,gain)
+            if(leading==null) Stamp(icon,neutral,gain) else leading()
             Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
                 Text(title,fontSize=16.sp,letterSpacing=(-.17).sp,fontWeight=FontWeight.SemiBold,
                     lineHeight=20.sp,maxLines=3,overflow=TextOverflow.Ellipsis)

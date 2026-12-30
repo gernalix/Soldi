@@ -124,3 +124,7 @@ CREATE TABLE subscription_matches(
 CREATE TABLE bank_card_links(
  account TEXT NOT NULL, card_id TEXT NOT NULL REFERENCES finance_cards(id) ON DELETE CASCADE,
  PRIMARY KEY(account,card_id));
+CREATE TABLE visual_vectors(
+ attachment_id TEXT PRIMARY KEY NOT NULL REFERENCES finance_attachments(id) ON DELETE CASCADE,
+ model_version TEXT NOT NULL, source_digest BLOB NOT NULL CHECK(length(source_digest)=32),
+ embedding BLOB NOT NULL CHECK(length(embedding)=2048), indexed_at_ms INTEGER NOT NULL);

@@ -124,6 +124,8 @@ If there are items, choose Entire payment or the item the photo belongs to. Tap 
 
 Open a thumbnail to inspect the image. Pinch to zoom and drag to move around. Open payment takes you back to its record. If the camera is unavailable, choose an existing image. A missing preview is a reason to check the original before removing any other copy.
 
+Where there is a payment photo, its thumbnail can replace the symbol in the transaction list. In Receipt photos, Gallery shows the full set of payment and item photos.
+
 ## G151 · Scan and check a receipt
 
 Start from Expense, then Scan receipt, or use Receipt photos in More. Choose Scan an image or Take photo. Text recognition runs on the device. It can miss a line, confuse a decimal mark or mistake a subtotal for the amount paid.
@@ -236,6 +238,8 @@ Use several words to narrow the results. Each word must appear somewhere in the 
 
 If a record is missing, clear the filters, check the active profile and look in Recently deleted. Bank movements have their own search in Home banking.
 
+Photo gallery lets you browse images independently. Use Find an object there for a separate, optional visual search.
+
 ## G191 · Save and reuse search filters
 
 In Search, open Filters and saved searches. Choose an account, category or tag. Min amount and Max amount compare the size of a payment without its sign. For amounts in one currency, restrict the account. Turn on Limit to one month to use the period picker.
@@ -244,13 +248,13 @@ Give the search a name and tap Save filters. Reusing the name replaces its crite
 
 The bin icon beside a saved search removes the filter only. If the results look too narrow, turn off the month limit and clear individual selections.
 
-## G192 · Adjust transaction lists
+## G192 · Browse payment and item photos
 
-Open More, then Display options. Group by day adds date headings. Daily balance also groups rows and shows the closing total for that day in the selected currency. Show account currency helps distinguish accounts in a mixed list.
+Open Search and choose Photo gallery. You can also choose Gallery in Receipt photos. All photos shows the images on saved payments in this profile. A purchase with a receipt and two item photos has three separate tiles.
 
-Hide future payments limits period views to entries through the current time. Hide transfers on overview removes the two transfer rows from that list. Transfers still affect their own accounts and are excluded from income and expense totals.
+Tap a tile to open the payment that owns it. In Receipt photos, open the relevant image to zoom in or save the original. The square preview crops the picture for display. The original does not change.
 
-These options stay with the profile. For a light or dark appearance, change your Android theme. Text size also follows Android.
+An image linked to a deleted transaction returns when you recover that transaction. If a thumbnail is missing, check the original file from the payment. You can browse the gallery without downloading a model.
 
 ## G200 · Review subscriptions and forecasts
 
@@ -428,6 +432,8 @@ Manual entry works offline. Optional connections start off. Read each consent be
 
 A file provider may sync chosen exports online. The public guide opens through your browser or a compatible app, which may keep browsing history. No account login is required for help. Keep screenshots, recovery keys, access details and financial records private.
 
+Optional visual search offers a separate model download. It processes photos on this device. The profile stores a comparison index. Keep backups private.
+
 ## G351 · Pin a settings or backup shortcut
 
 Open Settings, then Home screen shortcuts. Choose Pin settings to open the settings list or Pin backups to go directly to Database & backup. Approve the request in your Android launcher.
@@ -451,3 +457,13 @@ If a save fails, check required fields, amount, dates, currency and linked recor
 If the profile cannot open, choose Try again. Check available storage. Avoid clearing the app, deleting files or entering the same data in another profile while you investigate.
 
 For a backup problem, check the public recipient, folder access, free space and last verified copy. Select the folder again if permission was revoked. If a restore fails, check the app edition, profile, file and matching secret key. Keep every original and stop before replacing more data. Use Diagnostics to record the status without exposing the file.
+
+## G193 · Find an object by description or photo
+
+In Photo gallery, select Find an object. Type a short description and tap Find by description, or choose a comparison image with Choose comparison photo or Take photo. For example, try “red mug”. A comparison picture does not become an attachment.
+
+On first use, Soldi asks whether to get a model and vocabulary from Hugging Face. The download uses about 27 MB. The host can see the request. Cancel to stay with ordinary search. After a successful download, comparisons can run offline. Your pictures and words stay on the device.
+
+Allow time for the first search. Soldi prepares a local index for this profile, including new images the next time you search. The index is included in backups. You can stop a search. If the device cannot load the model or the download fails, use All photos or search your records by name.
+
+Results are possible matches. A percentage measures similarity. It cannot prove an object's identity. Up to 10 photo matches or 40 description matches can appear. Open a result to check the payment, merchant and date.

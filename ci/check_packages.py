@@ -2,6 +2,8 @@
 import json
 import os
 import re
+import sqlite3
+import struct
 import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -21,6 +23,25 @@ def need(test, message):
         raise SystemExit(message)
 
 
+def timestamps():
+    """Inspect declared types including hidden columns. An index sort order is not a column type."""
+    db=sqlite3.connect(":memory:")
+    try:
+        ddl=APP/"src/main/resources/soldi"
+        scripts=[PIN/"storage/src/main/resources/common/profile.sql",ddl/"banking.sql",ddl/"ledger.sql"]
+        need(set(ddl.glob("*.sql"))==set(scripts[1:]),"Unreviewed product schema")
+        for path in scripts:
+            db.executescript(path.read_text())
+        columns=list(db.execute("""SELECT m.name,c.name,c.type FROM sqlite_master m,pragma_table_xinfo(m.name) c
+                   WHERE m.type='table' AND substr(lower(c.name),-3)='_ms'"""))
+        need(len(columns)>=26,"Time contract is incomplete")
+        for table,name,kind in columns:
+            need(kind=="INTEGER","Invalid epoch column "+table+"."+name)
+        print("Verified",len(columns),"integer time columns in the compiled schema")
+    finally:
+        db.close()
+
+
 def sources():
     files=subprocess.check_output(["git","ls-files","-z"]).decode().strip("\0").split("\0")
     for name in files:
@@ -35,8 +56,7 @@ def sources():
                                r"MODE_NIGHT_|setDefaultNightMode|:qa\b|:apps:(?!soldi)|file://",text),
                  "Foreign product or unsupported UI surface in "+name)
             need("tools/migration" not in text,"Converter has leaked into the application")
-        if p.suffix==".sql":
-            need(not re.search(r"\b\w+_ms\s+(?!INTEGER)",text,re.I),"Invalid timestamp type")
+    timestamps()
     need(list(Path("apps").glob("*/product.properties"))==[APP/"product.properties"],"Extra product")
     need(all(OLD.search(item) for item in ("personal"+"Hub","P"+"H","hub"+"Context")),"Invalid namespace tests")
     index=json.loads((APP/"src/main/resources/guide/index.json").read_text())
@@ -69,6 +89,23 @@ def manifest(variant, app_id):
         need(not OLD.search(path.read_text()),"Foreign manifest identity")
 
 
+def dex_strings(data):
+    """Read the actual DEX string pool, never arbitrary compressed data or instructions."""
+    need(data.startswith(b"dex\n"),"Unknown bytecode container")
+    count,offset=struct.unpack_from("<II",data,56)
+    need(count and offset+4*count<=len(data),"Incomplete DEX strings")
+    for pos in range(offset,offset+4*count,4):
+        index=struct.unpack_from("<I",data,pos)[0]
+        for _ in range(5):
+            byte=data[index]
+            index+=1
+            if byte<128:
+                break
+        else:
+            raise SystemExit("Invalid string length")
+        yield data[index:data.index(0,index)].decode("utf-8","replace")
+
+
 def package(pattern,personal):
     paths=list((BUILD/"outputs").glob(pattern))
     need(len(paths)==1,"Expected one "+pattern)
@@ -85,7 +122,11 @@ def package(pattern,personal):
         binaries=[z.read(n) for n in names if n.endswith("AndroidManifest.xml")]
         need(binaries and any(product.encode() in p or product.encode("utf-16le") in p for p in binaries),"Wrong packaged identity")
         dex=[z.read(n) for n in names if n.endswith(".dex")]
-        need(dex and all(not OLD.search(part.decode("latin1")) for part in dex),"Missing bytecode or obsolete product")
+        need(dex,"Missing bytecode")
+        for part in dex:
+            for literal in dex_strings(part):
+                if OLD.search(literal):
+                    raise SystemExit("Obsolete product in DEX string, length "+str(len(literal)))
         for clazz in ("soldi/SoldiActivity","soldi/BankWorker","soldi/ReminderWorker","common/settings/HelpGuide",
                       "common/settings/SettingsActivity","common/backup/BackupEngine","common/storage/ProfileStore"):
             need(any(("Lcom/gernalix/"+clazz+";").encode() in part for part in dex),"Missing "+clazz)

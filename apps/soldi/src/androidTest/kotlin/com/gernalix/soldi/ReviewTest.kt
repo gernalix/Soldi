@@ -309,6 +309,23 @@ class ReviewTest {
         ui.onNodeWithText("Undo").performClick()
         waitFor("Restored")
         equal("3988.36",profiles.ledger().total("EUR",EpochMillis.now()))
+        ui.onNodeWithContentDescription("Search").performClick()
+        scroll("Photo gallery").performClick()
+        waitFor("Find an object")
+        val revision=profiles.revision()
+        ui.waitUntil(15000){ui.onAllNodesWithContentDescription("Open Groceries",substring=true)
+            .fetchSemanticsNodes().size>=2}
+        shot("25-gallery")
+        select("Find an object")
+        ui.onNodeWithTag("Describe an object").performTextReplacement("Green basket")
+        scroll("Find by description").performClick()
+        waitFor("Download for photo search?")
+        ui.onNode(hasContentDescription("Help for Find an object by description or photo") and
+            hasAnyAncestor(isDialog())).assertIsDisplayed()
+        shot("26-model")
+        ui.onNodeWithText("Cancel").performClick()
+        assertEquals(revision,profiles.revision())
+        assertTrue(profiles.visualVectors(profiles.ledger()).isEmpty())
     }
 
     @Test fun compactSystemTheme() {
@@ -318,6 +335,15 @@ class ReviewTest {
         assertTrue(config.isNightModeActive)
         ui.onNodeWithTag("balance").assertIsDisplayed()
         ui.onNodeWithContentDescription("Help for Read Overview").assertIsDisplayed()
+        for(label in listOf("EUR","Overview","Accounts","Recurring","Spending","More")) {
+            val lines=mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+            ui.onNodeWithText(label,useUnmergedTree=true).performSemanticsAction(
+                androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult
+            ) { action-> action(lines) }
+            assertTrue("Clipped or wrapped: "+label,lines.single().let {
+                it.lineCount==1 && !it.isLineEllipsized(0) && !it.hasVisualOverflow
+            })
+        }
         shot("15-narrow")
         select("Accounts")
         shot("16-compactaccounts")
@@ -383,6 +409,39 @@ class ReviewTest {
         assertEquals(3,split.size)
         equal("-10",split.fold(BigDecimal.ZERO){total,row->total+row.amount})
         assertEquals(listOf(1,2,3),split.mapNotNull{it.instalment}.sorted())
+        val beforeVectors=profiles.ledger()
+        val vector=FloatArray(512){ if(it==0) 1f else 0f }
+        val example=paid.attachments.first().id
+        assertTrue(profiles.visualVectors(beforeVectors).isEmpty())
+        profiles.edit(beforeVectors,"Synthetic index"){ cacheVectors(mapOf(example to vector)) }
+        val indexed=profiles.ledger()
+        assertArrayEquals(vector,profiles.visualVectors(indexed).getValue(example),0f)
+        assertEquals(beforeVectors.entries,indexed.entries)
+        assertEquals(beforeVectors.owned,indexed.owned)
+        val store=FinanceSemanticAssetStore(app)
+        val small=File(dir,"integrity").apply{writeText("abc")}
+        val hash="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        assertTrue(store.isCurrent(small,hash))
+        small.writeText("modified")
+        assertFalse(store.isCurrent(small,hash))
+        val today=EpochMillis.now().local().toLocalDate()
+        val monthly=Rule(title="Monthly groceries",account=paid.account,amount=BigDecimal("-10"),
+            currency=paid.currency,start=today,tags=setOf("Household"))
+        profiles.edit(indexed,"First occurrence override"){
+            rule(monthly)
+            exception(monthly,today,BigDecimal("-11"),null,false)
+        }
+        val exceptionDay=profiles.ledger()
+        equal("-11",exceptionDay.due(today,today).single{it.rule.id==monthly.id}.amount)
+        profiles.edit(exceptionDay,"All remaining occurrences"){ exception(monthly,today,BigDecimal("-12"),null,false,true) }
+        val changed=profiles.ledger()
+        val due=changed.due(today,today).single{it.rule.id==monthly.id}
+        equal("-12",due.amount)
+        profiles.edit(changed,"Post a scheduled payment"){ post(due) }
+        val scheduled=profiles.ledger()
+        assertTrue(scheduled.due(today,today).none{it.rule.id==monthly.id})
+        assertThrows(IllegalArgumentException::class.java){profiles.edit(scheduled,"No double post"){post(due)}}
+        assertEquals(scheduled.revision,profiles.revision())
         println("One booked import, pending rejected, one manual match, original photo and transfer pair verified")
     }
 }

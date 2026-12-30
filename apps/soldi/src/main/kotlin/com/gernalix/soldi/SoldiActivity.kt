@@ -68,7 +68,8 @@ internal enum class Page(val help: HelpKey,val label: String,val icon: String="l
     BALANCES(help_BALANCES,"Bank history"), DOCUMENT(help_DOCUMENT,"Original document"), PHOTOS(help_PHOTOS,"Receipt photos","camera"),
     CAMERA(help_CAMERA,"Scan and review","camera"), IMAGE(help_IMAGE,"Original image"), SETTINGS(help_SETTINGS,"Display options","gear"),
     SUBSCRIPTIONS(help_SUBSCRIPTIONS,"Subscriptions","repeat"), SUBSCRIPTION(help_SUBSCRIPTION,"Subscription"), MAIL(help_MAIL,"Email receipts","mail"),
-    RECEIPT(help_RECEIPT,"Receipt"), EVIDENCE(help_EVIDENCE,"Documents","file"), PRICE(help_PRICE,"Price history")
+    RECEIPT(help_RECEIPT,"Receipt"), EVIDENCE(help_EVIDENCE,"Documents","file"), PRICE(help_PRICE,"Price history"),
+    GALLERY(help_GALLERY,"Photo gallery","camera")
 }
 internal val homeTabs=Page.entries.take(5)
 
@@ -239,7 +240,7 @@ class SoldiActivity : ComponentActivity() {
                         Box(Modifier.widthIn(max=62.dp).fillMaxWidth(.90f).height(32.dp).clip(CircleShape)
                             .background(if(active) colors.primaryContainer else Color.Transparent),
                             contentAlignment=Alignment.Center) { Glyph(tab.icon,22,ink) }
-                        FitAmount(tab.label,12,ink,Modifier.fillMaxWidth(),minimum=9,align=TextAlign.Center)
+                        FitAmount(tab.label,12,ink,Modifier.fillMaxWidth().padding(horizontal=3.dp),minimum=9,align=TextAlign.Center)
                     }
                 }
             }
@@ -320,6 +321,7 @@ class SoldiActivity : ComponentActivity() {
         Page.NEW_EXPENSE,Page.NEW_INCOME,Page.EDIT -> PaymentForm(m,d,r)
         Page.PAYMENT -> DetailPayment(m,d,r.id)
         Page.ACCOUNT,Page.NEW_ACCOUNT,Page.EDIT_ACCOUNT,Page.ADJUST -> AccountPages(m,d,r)
+        Page.GALLERY -> Gallery(m,d)
         Page.CARDS,Page.CARD -> CardPages(m,d,r)
         Page.TRANSFER,Page.EXCHANGE -> TransferForm(m,d,r)
         Page.RULE,Page.OCCURRENCE -> RulePages(m,d,r)

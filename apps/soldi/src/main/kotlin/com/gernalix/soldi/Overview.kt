@@ -68,12 +68,15 @@ internal fun Entry.icon(): String {
         Tool("backArrow","Previous month"){m.period=m.period.minusMonths(1)}
         Row(Modifier.weight(1f).clip(CircleShape).clickable(role=Role.Button){open=true}.heightIn(min=44.dp),
             horizontalArrangement=Arrangement.Center,verticalAlignment=Alignment.CenterVertically) {
-            Text(m.period.display(),fontWeight=FontWeight.SemiBold,fontSize=16.sp,textAlign=TextAlign.Center)
+            val locale=LocalConfiguration.current.locales[0]
+            val compact=LocalDensity.current.fontScale>1.12f
+            val period=if(compact) m.period.format(DateTimeFormatter.ofPattern("MMM uuuu",locale)) else m.period.display()
+            FitAmount(period,16,modifier=Modifier.weight(1f,fill=false),minimum=12,align=TextAlign.Center)
             if(showUnit && d.currencies.size>1) {
                 Spacer(Modifier.width(7.dp))
                 Surface(color=colors.primaryContainer,shape=CircleShape) {
                     Text(m.unit,Modifier.padding(horizontal=9.dp,vertical=4.dp),fontSize=12.sp,lineHeight=14.sp,
-                        fontWeight=FontWeight.SemiBold,color=colors.onPrimaryContainer)
+                        fontWeight=FontWeight.SemiBold,color=colors.onPrimaryContainer,maxLines=1,softWrap=false)
                 }
             }
         }
@@ -163,7 +166,10 @@ private fun Modifier.clipToBoundsForCard() = this.clip(RoundedCornerShape(26.dp)
     val details=listOfNotNull(kind.nonempty(),account,part,if(showDate) e.day.display() else null,
         if(e.atMs>m.nowMs) "Scheduled" else null).joinToString(" · ")
     Cell(if(transfer!=null) "repeat" else e.icon(),e.label,details,e.amount.money(e.currency,true),
-        gain=e.amount.signum()>0,neutral=true,split=split){m.openTransaction(e.id)}
+        gain=e.amount.signum()>0,neutral=true,split=split,leading=e.attachments.firstOrNull{
+            it.line==null && it.mime.startsWith("image/")
+        }?.let { photo -> @Composable { Box(Modifier.size(42.dp).clip(smallPaper)){ Preview(m,d,photo,tile=true) } } }
+    ){m.openTransaction(e.id)}
 }
 
 @Composable internal fun Transactions(

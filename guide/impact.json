@@ -1,7 +1,7 @@
 {
   "version": "1",
   "reviewer": "Codex",
-  "scope": "Review live locale changes in month controls and the calendar on all affected screens. Failed profile reads retain the recovery actions. Photo checks use the same stream as capture. The publication adapter change is confined to CI.",
+  "scope": "Galleries and opt-in local matching, profile-bound derived vectors, recovery of the original receipt and schedule edits. At 320 dp and 130% type, shorten month text, reserve currency width and separate navigation labels.",
   "topics": {
     "G100": {
       "decision": "new",
@@ -9,7 +9,7 @@
     },
     "G101": {
       "decision": "verified",
-      "reason": "Checked that month names and weekday order follow the current Android configuration without changing the saved month."
+      "reason": "Review the month picker and the abbreviated date on large-type displays. The label still indicates one month and currency."
     },
     "G102": {
       "decision": "new",
@@ -64,8 +64,8 @@
       "reason": "Checked rate direction and treatment of an already included fee."
     },
     "G150": {
-      "decision": "verified",
-      "reason": "Checked attachment, validation, image size and extraction. A failed image does not save a transaction or trigger recognition."
+      "decision": "updated",
+      "reason": "Describe ledger thumbnails and the gallery entry. No attachment starts a recognition or indexing operation."
     },
     "G151": {
       "decision": "new",
@@ -84,8 +84,8 @@
       "reason": "Read recurrence generation, calendar boundaries, optional reminders and pause behavior."
     },
     "G161": {
-      "decision": "new",
-      "reason": "Checked occurrence overrides, blocked changes to posted dates and grouped posting."
+      "decision": "verified",
+      "reason": "This and following now honors the replacement even on a previously overridden first date. Posted dates remain protected."
     },
     "G162": {
       "decision": "new",
@@ -120,8 +120,8 @@
       "reason": "Checked ownership, image selector, status transitions and preservation of payment."
     },
     "G190": {
-      "decision": "new",
-      "reason": "Verified all-word matching over posted rows, item text, account, card and retained photo index."
+      "decision": "updated",
+      "reason": "Point to photo browsing and visual comparison as distinct user actions in Search."
     },
     "G191": {
       "decision": "new",
@@ -216,8 +216,8 @@
       "reason": "Checked raw database import identities, inactive-only new profile and plain export."
     },
     "G350": {
-      "decision": "new",
-      "reason": "Checked private database, independent opt-ins and browser boundary."
+      "decision": "updated",
+      "reason": "Disclose the voluntary model request, local photo processing and private backup impact."
     },
     "G351": {
       "decision": "new",
@@ -230,6 +230,10 @@
     "G360": {
       "decision": "verified",
       "reason": "Reviewed recovery visibility after a failed profile read, including retry and the backup shortcut."
+    },
+    "G193": {
+      "decision": "new",
+      "reason": "Checked explicit consent, model verification, local indexing, stop, temporary queries, limits, and ordinary search fallback."
     }
   }
 }

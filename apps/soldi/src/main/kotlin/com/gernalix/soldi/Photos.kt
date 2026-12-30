@@ -50,7 +50,7 @@ import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import java.io.File
 
-@Composable private fun PhotoActions(m:WalletModel,scan:Boolean=false,chosen:(Uri)->Unit) {
+@Composable internal fun PhotoActions(m:WalletModel,scan:Boolean=false,visual:Boolean=false,chosen:(Uri)->Unit) {
     val context=LocalContext.current
     var captured by rememberSaveable { mutableStateOf<String?>(null) }
     val gallery=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri-> if(uri!=null) chosen(uri)}
@@ -62,8 +62,9 @@ import java.io.File
         }
         captured=null
     }
-    HelpRow(if(scan) "Image for scanning" else "Add an original",if(scan) HelpKey("photo.scan") else HelpKey("photo.attach"))
-    ActionButton(if(scan) "Scan an image" else "Attach image","camera",primary=true) {
+    if(visual) HelpRow("Find by photo",HelpKey("visual.query"))
+    else HelpRow(if(scan) "Image for scanning" else "Add an original",if(scan) HelpKey("photo.scan") else HelpKey("photo.attach"))
+    ActionButton(if(visual) "Choose comparison photo" else if(scan) "Scan an image" else "Attach image","camera",primary=!visual) {
         gallery.launch(arrayOf("image/*"))
     }
     ActionButton("Take photo","camera"){
@@ -76,7 +77,7 @@ import java.io.File
     }
 }
 
-@Composable private fun Preview(m:WalletModel,d:Ledger,a:Attachment,large:Boolean=false) {
+@Composable internal fun Preview(m:WalletModel,d:Ledger,a:Attachment,large:Boolean=false,tile:Boolean=false) {
     var failed by remember(a.document){mutableStateOf(false)}
     val bitmap by produceState<Bitmap?>(null,a.document,large,d.profile) {
         try {value=withContext(Dispatchers.IO){m.decode(d,a.document,if(large) 2048 else 220)}}
@@ -93,7 +94,7 @@ import java.io.File
                 offset=Offset((offset.x+pan.x).coerceIn(-size.width*range,size.width*range),
                     (offset.y+pan.y).coerceIn(-size.height*range,size.height*range))
             }
-        } else Modifier.size(72.dp).clip(smallPaper)
+        } else if(tile) Modifier.fillMaxSize() else Modifier.size(72.dp).clip(smallPaper)
     Box(surface.background(colors.surfaceContainerHigh),contentAlignment=Alignment.Center) {
         val picture=bitmap
         when {
@@ -277,7 +278,7 @@ import java.io.File
                 }){selected=it}
                 d.byId[selected]?.let{AttachTo(m,d,it)}
             }
-            Heading("All images")
+            Heading("All images","Gallery"){m.go(Page.GALLERY)}
             PhotoList(m,d,d.posted.flatMap{it.attachments})
         }
     }

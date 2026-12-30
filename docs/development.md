@@ -41,3 +41,7 @@ Il file di destinazione deve essere nuovo. Il formato tar.gz ha tempi e ordiname
 ## Prove
 
 I workflow conservano sette giorni solo XML, rapporti sintetici, analisi di impatto e catture Android. Il bundle Play è senza firma. Nessun APK o AAB è un artefatto da distribuire. I risultati contano soltanto se tutti i job e gli step sono riusciti per la revisione in esame. Le credenziali fittizie di prova sono effimere. Le prove private successive e il passaggio a un servizio bancario reale richiedono un ambiente di distribuzione dedicato.
+
+## Optional image comparison
+
+The on-demand quantized TinyCLIP model and vocabulary come from onnx-community/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M-ONNX at revision `9463a9c508a344c837ffefe9d724f3827bf2dc79`. VisualIndex.kt binds the file digests and contains the MIT notice, copyright Microsoft Corporation. It writes the notice alongside the verified files. No weights are distributed in the app. The runtime dependency is ONNX Runtime for Android 1.32.0 under the MIT license. The separate on-device text reader uses ML Kit. The public emulator stays offline and cancels the optional model prompt. Test ranking, tokenization, digest rejection, synthetic vector persistence and gallery routing separately from live model acquisition.

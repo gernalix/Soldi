@@ -170,8 +170,10 @@ internal class LedgerWriter(val db: SQLiteDatabase, val nowMs: Long = EpochMilli
         if (following) {
             require(value!=null && !skip)
             require(db.one("SELECT 1 FROM finance_transactions WHERE recurrence_id=? AND occurrence_day>=? LIMIT 1",r.id,key)==null)
-            if (date == r.start) rule(r.copy(amount=value,received=received))
-            else {
+            if (date == r.start) {
+                rule(r.copy(amount=value,received=received))
+                sql("DELETE FROM finance_recurrence_overrides WHERE recurrence_id=? AND occurrence_day=?",r.id,key)
+            } else {
                 val next = r.copy(id=newId(),start=date,amount=value,received=received)
                 rule(r.copy(end=date.minusDays(1)))
                 rule(next)

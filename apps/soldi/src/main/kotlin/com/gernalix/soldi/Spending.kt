@@ -194,6 +194,7 @@ private fun BigDecimal.part(total: BigDecimal) =
     var minimum by remember {mutableStateOf("")}
     var maximum by remember {mutableStateOf("")}
     var name by remember {mutableStateOf("")}
+    Heading("Search records","Photo gallery"){m.go(Page.GALLERY)}
     Field("Search transactions and items",query){query=it}
     ChoiceBar(listOf("All","Expense","Income","Transfer"),kind){kind=it}
     TextButton(onClick={extra=!extra}) { Glyph("filter",18);Spacer(Modifier.width(6.dp));Text(if(extra) "Hide filters" else "Filters and saved searches") }

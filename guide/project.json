@@ -311,7 +311,8 @@
         "MAIL",
         "RECEIPT",
         "EVIDENCE",
-        "PRICE"
+        "PRICE",
+        "GALLERY"
       ]
     },
     {
@@ -358,6 +359,14 @@
         "HISTORY",
         "NEW",
         "REPLACE"
+      ]
+    },
+    {
+      "source": "apps/soldi/src/main/kotlin/com/gernalix/soldi/VisualSearch.kt",
+      "pattern": "@Composable\\s+(?:(?:override|internal|private|public|protected)\\s+)*fun (?:<T> )?(\\w+)",
+      "names": [
+        "Gallery",
+        "VisualSearch"
       ]
     }
   ],
@@ -760,6 +769,23 @@
         "shared/android-common/tools/workflowy-guide-sync/*"
       ],
       "internal": "Library checks, fixtures, maintainer tools or repository metadata outside the application. Runtime dependencies are checked independently."
+    },
+    {
+      "paths": [
+        "apps/soldi/src/main/kotlin/com/gernalix/soldi/VisualIndex.kt",
+        "apps/soldi/src/main/kotlin/com/gernalix/soldi/FinanceSemanticMath.kt",
+        "apps/soldi/src/main/kotlin/com/gernalix/soldi/ClipBpeTokenizer.kt"
+      ],
+      "topics": [
+        "G192",
+        "G193",
+        "G350"
+      ],
+      "contexts": [
+        "soldi.visual.query",
+        "soldi.visual.download",
+        "soldi.visual.search"
+      ]
     }
   ]
 }

@@ -419,6 +419,21 @@
       "state": "active"
     },
     {
+      "uiId": 2808,
+      "key": "soldi.visual.download",
+      "type": "prompt",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/VisualSearch.kt#VisualSearch",
+      "topics": [
+        "G193",
+        "G350"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
       "uiId": 2876,
       "key": "soldi.settings.backup.key",
       "type": "prompt",
@@ -1074,6 +1089,20 @@
       "state": "active"
     },
     {
+      "uiId": 5643,
+      "key": "soldi.visual.query",
+      "type": "picker",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Photos.kt#PhotoActions",
+      "topics": [
+        "G193"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
       "uiId": 5719,
       "key": "soldi.posting.automatic",
       "type": "dialog",
@@ -1237,6 +1266,22 @@
       "state": "active"
     },
     {
+      "uiId": 6734,
+      "key": "soldi.photo.gallery",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/VisualSearch.kt#Gallery",
+      "topics": [
+        "G192",
+        "G193",
+        "G150"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
       "uiId": 6758,
       "key": "soldi.reminders",
       "type": "screen",
@@ -1358,6 +1403,21 @@
       "component": "shared/android-common/settings-ui/src/main/kotlin/com/gernalix/common/settings/SettingsActivity.kt#Shortcuts",
       "topics": [
         "G351"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 7249,
+      "key": "soldi.visual.search",
+      "type": "panel",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/VisualSearch.kt#VisualSearch",
+      "topics": [
+        "G193",
+        "G192"
       ],
       "since": "1",
       "versions": [
@@ -1979,7 +2039,8 @@
       "related": [
         "G151",
         "G153",
-        "G113"
+        "G113",
+        "G192"
       ],
       "dependsOn": [],
       "nodeId": null,
@@ -2169,7 +2230,8 @@
       "order": 190,
       "related": [
         "G191",
-        "G112"
+        "G112",
+        "G192"
       ],
       "dependsOn": [],
       "nodeId": null,
@@ -2190,12 +2252,13 @@
       "state": "active"
     },
     "G192": {
-      "key": "guide.display",
+      "key": "guide.gallery",
       "parent": "G190",
       "order": 192,
       "related": [
-        "G100",
-        "G170"
+        "G150",
+        "G193",
+        "G112"
       ],
       "dependsOn": [],
       "nodeId": null,
@@ -2499,7 +2562,8 @@
       "related": [
         "G241",
         "G331",
-        "G332"
+        "G332",
+        "G193"
       ],
       "dependsOn": [],
       "nodeId": null,
@@ -2540,6 +2604,20 @@
         "G322",
         "G330",
         "G352"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active"
+    },
+    "G193": {
+      "key": "guide.similarity",
+      "parent": "G190",
+      "order": 193,
+      "related": [
+        "G192",
+        "G150",
+        "G350"
       ],
       "dependsOn": [],
       "nodeId": null,

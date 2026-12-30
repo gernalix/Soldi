@@ -12,6 +12,14 @@ sample="$RUNNER_TEMP/sample"
 mkdir -p "$review"
 package=com.gernalix.soldi.qa
 base=com.gernalix.soldi
+capture_failure_evidence() {
+  local name
+  while read -r name; do
+    [[ "$name" =~ ^[0-9][0-9]-[a-z]+\.png$ ]] || continue
+    adb exec-out run-as "$package" cat "cache/review/$name" > "$review/$name" || true
+  done < <(adb shell run-as "$package" ls cache/review 2>/dev/null | tr -d '\r' || true)
+}
+trap 'if [[ $? != 0 ]]; then capture_failure_evidence; fi' EXIT
 run_suite() {
   local name="$1" count="$2" result
   echo "Android 15 · $name"
@@ -83,7 +91,7 @@ adb exec-out run-as "$package" cat cache/review/device.json > "$review/device.js
 jq -e --arg app "$GITHUB_SHA" --arg common "$COMMON_SHA" \
   '.app==$app and .common==$common and .profiles==2 and .originalsVerified==2 and .encrypted and .autoExport and .initialReimportBlocked' \
   "$review/device.json"
-for number in {00..24}; do
+for number in {00..26}; do
   [[ "$(find "$review" -type f -name "$number-*.png" -size +4k | wc -l)" == 1 ]]
 done
-echo '12 instrumentation tests and 25 Android captures with synthetic profiles'
+echo '12 instrumentation tests and 27 Android captures with synthetic profiles'
