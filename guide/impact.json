@@ -1,7 +1,7 @@
 {
   "version": "1",
   "reviewer": "Codex",
-  "scope": "Stage the dedicated view-only share for signed-out navigation. The temporary manifest contains one approved public link and fingerprints of the 62 guide chapters and their own root. No app destination changes until the reader proof is available. Startup capture is diagnostic only.",
+  "scope": "Bind the presentation-only root after proof of the complete public outline, protect every chapter ID and keep previously downloaded guides unchanged.",
   "topics": {
     "G100": {
       "decision": "new",
