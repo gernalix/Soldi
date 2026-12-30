@@ -48,6 +48,11 @@ for item in hybrid.key hybrid.pub originals; do
 done
 resolved=$(adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$package" | tr -d '\r')
 [[ "$resolved" == *"SoldiActivity"* ]]
+# Boot completion may precede the last keyguard transition on a new Android 15 image.
+# Wake before the only cold start. Keep requiring the native package, tab and balance.
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell wm dismiss-keyguard
+adb shell svc power stayon true
 adb shell am start -W -n "$package/$base.SoldiActivity"
 visible=false
 for attempt in {1..15}; do
@@ -63,6 +68,12 @@ for attempt in {1..15}; do
 done
 if [[ "$visible" != true ]]; then
   echo "Missing Overview after clean installation"
+  adb exec-out screencap -p > "$review/startup-failure.png" || true
+  if grep -Fq "package=\"$package\"" "$RUNNER_TEMP/launch.xml"; then echo "Package visible"; fi
+  if grep -Fq 'text="Overview"' "$RUNNER_TEMP/launch.xml"; then echo "Tab visible"; fi
+  if grep -Fq 'text="Available balance"' "$RUNNER_TEMP/launch.xml"; then echo "Balance visible"; fi
+  if grep -Fq 'text="Could not read the active profile.' "$RUNNER_TEMP/launch.xml"; then echo "Profile unavailable"; fi
+  if grep -Fq 'com.android.systemui' "$RUNNER_TEMP/launch.xml"; then echo "System UI visible"; fi
   adb logcat -d -s AndroidRuntime:E | grep -E 'Exception|at com.gernalix|Caused by' | tail -40 || true
   exit 1
 fi
