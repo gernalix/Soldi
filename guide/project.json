@@ -629,6 +629,7 @@
     {
       "paths": [
         "apps/soldi/src/main/AndroidManifest.xml",
+        "apps/soldi/src/personalDebug/AndroidManifest.xml",
         "apps/soldi/src/main/res/*",
         "apps/soldi/src/personal/*",
         "apps/soldi/src/play/*"

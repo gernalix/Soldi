@@ -44,7 +44,7 @@ I workflow conservano sette giorni solo XML, rapporti sintetici, analisi di impa
 
 ## Isolated App Links acceptance branch
 
-The temporary `task/soldi-app-links-smoke-20261231` branch adds a review-only HTTPS intent filter for `https://soldi.danielegalati.com/soldi/v1/overview`; the unsigned Play variant is unchanged. The hosted Android runner reports only the ephemeral QA certificate's public SHA-256 fingerprint, waits a bounded time for the matching public Digital Asset Links statement, then uses Android's actual domain verifier and an unqualified VIEW intent to open Overview. No forced verification state, distributor signing key, APK artifact or real records are used. Remove the QA public association after the test. This is intentionally a proof of routing to the native product, not an implementation of record-level links or a release candidate.
+The temporary `task/soldi-app-links-smoke-20261231` branch adds a review-only HTTPS intent filter for `https://soldi.danielegalati.com/soldi/v1/overview`; the unsigned Play variant is unchanged. The hosted Android runner reports only the ephemeral QA certificate's public SHA-256 fingerprint, waits a bounded time for the matching public Digital Asset Links statement, then uses Android's actual domain verifier and an unqualified VIEW intent to open Overview. It distinguishes a direct fresh-install launch from a launch after ordinary first use, and never modifies link defaults. No forced verification state, distributor signing key, APK artifact or real records are used. Remove the QA public association after the test. This is intentionally a proof of routing to the native product, not an implementation of record-level links or a release candidate.
 
 ## Optional image comparison
 

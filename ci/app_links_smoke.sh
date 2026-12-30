@@ -28,14 +28,35 @@ cat "$review/app-links-state.txt"
 [[ "$verified" == true ]] || { echo 'Android did not verify the public domain'; exit 1; }
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
-adb shell am force-stop "$package"
-resolved=$(adb shell cmd package resolve-activity --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "$url" | tr -d '\r')
-printf 'Implicit resolver: %s\n' "$resolved"
-grep -Fq "$package/com.gernalix.soldi.SoldiActivity" <<< "$resolved"
-launch=$(adb shell am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "$url" | tr -d '\r')
-printf '%s\n' "$launch"
-grep -Fq 'Status: ok' <<< "$launch"
-grep -Fq "$package/com.gernalix.soldi.SoldiActivity" <<< "$launch"
+# Inspect the actual per-user state and default-only resolution, but exercise
+# the real launch rather than treating an advisory resolver query as final.
+adb shell pm get-app-links --user 0 "$package" | tr -d '\r' | tee "$review/app-links-user-state.txt"
+adb shell cmd package query-activities --brief --user 0 --query-flags 65536 -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "$url" | tr -d '\r' || true
+resolved=$(adb shell cmd package resolve-activity --brief --user 0 --query-flags 65536 -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "$url" | tr -d '\r')
+printf 'Default-only resolver: %s\n' "$resolved"
+launch_https() {
+  adb shell am start -W --user 0 -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "$url" | tr -d '\r'
+}
+opened_soldi() {
+  grep -Fq 'Status: ok' <<< "$1" && grep -Fq "$package/com.gernalix.soldi.SoldiActivity" <<< "$1"
+}
+fresh=true
+launch=$(launch_https)
+printf 'Fresh install HTTPS launch:\n%s\n' "$launch"
+if ! opened_soldi "$launch"; then
+  fresh=false
+  echo 'Fresh link did not open Soldi directly; testing a normal first launcher open, without altering Android link defaults.'
+  adb shell input keyevent KEYCODE_HOME
+  adb shell am start -W --user 0 -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$package"
+  adb shell input keyevent KEYCODE_HOME
+  sleep 2
+  launch=$(launch_https)
+  printf 'HTTPS launch after ordinary first launcher open:\n%s\n' "$launch"
+fi
+opened_soldi "$launch" || { echo 'Implicit HTTPS launch did not open Soldi directly'; exit 1; }
+adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | tee "$review/app-links-foreground.txt" || true
+grep -Fq "$package/com.gernalix.soldi.SoldiActivity" "$review/app-links-foreground.txt" || { echo 'Soldi is not the resumed activity'; exit 1; }
+export APP_LINK_FRESH="$fresh"
 visible=false
 for attempt in {1..20}; do
   if adb exec-out uiautomator dump /dev/tty > "$RUNNER_TEMP/app-links-overview.xml" && grep -Fq 'text="Overview"' "$RUNNER_TEMP/app-links-overview.xml" && grep -Fq "package=\"$package\"" "$RUNNER_TEMP/app-links-overview.xml"; then visible=true; break; fi
@@ -43,5 +64,5 @@ for attempt in {1..20}; do
 done
 [[ "$visible" == true ]] || { echo 'Overview did not appear after implicit launch'; exit 1; }
 adb exec-out screencap -p > "$review/app-links-overview.png"
-python3 -B -c 'import json,os; from pathlib import Path; p=Path(os.environ["RUNNER_TEMP"])/"soldi-review"; association=json.loads((p/"app-links-certificate.json").read_text()); (p/"device.json").write_text(json.dumps({"app":os.environ["GITHUB_SHA"],"package":association[0]["target"]["package_name"],"certificate":association[0]["target"]["sha256_cert_fingerprints"][0],"host":"soldi.danielegalati.com","androidApi":35,"androidVerified":True,"implicitResolver":True,"overviewVisible":True},indent=2)+"\n")'
-echo 'PASS: Android verified the real domain and an unqualified HTTPS intent opened the native Overview.'
+python3 -B -c 'import json,os; from pathlib import Path; p=Path(os.environ["RUNNER_TEMP"])/"soldi-review"; association=json.loads((p/"app-links-certificate.json").read_text()); (p/"device.json").write_text(json.dumps({"app":os.environ["GITHUB_SHA"],"package":association[0]["target"]["package_name"],"certificate":association[0]["target"]["sha256_cert_fingerprints"][0],"host":"soldi.danielegalati.com","androidApi":35,"androidVerified":True,"implicitLaunch":True,"freshInstallDirect":os.environ["APP_LINK_FRESH"]=="true","overviewVisible":True},indent=2)+"\n")'
+echo "PASS: Android verified the real domain and an unqualified HTTPS intent opened the native Overview (fresh-install direct: $fresh)."

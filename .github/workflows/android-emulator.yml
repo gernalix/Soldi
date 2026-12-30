@@ -83,5 +83,7 @@ jobs:
             ${{ runner.temp }}/soldi-review/device.json
             ${{ runner.temp }}/soldi-review/app-links-certificate.json
             ${{ runner.temp }}/soldi-review/app-links-state.txt
+            ${{ runner.temp }}/soldi-review/app-links-user-state.txt
+            ${{ runner.temp }}/soldi-review/app-links-foreground.txt
           retention-days: 7
           if-no-files-found: error
