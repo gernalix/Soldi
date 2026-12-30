@@ -38,12 +38,20 @@ jobs:
       - name: Install missing Android SDK components and check the wrapper
         run: bash ci/sdk.sh
       - name: Install pinned age tools for synthetic fixtures
+        if: github.ref_name != 'task/soldi-app-links-smoke-20261231'
         run: bash ci/age.sh
       - name: Assemble from the pinned sources for a synthetic installation
         run: |
           ./gradlew --no-daemon --max-workers=2 --console=plain -PcommonRevision="$COMMON_SHA" :apps:soldi:assemblePersonalDebug :apps:soldi:assemblePersonalDebugAndroidTest
           bash ci/pin.sh
+      - name: Report ephemeral public QA signing fingerprint
+        if: github.ref_name == 'task/soldi-app-links-smoke-20261231'
+        run: python3 -B ci/app_links_certificate.py
+      - name: Await the real public association (bounded, no forced domain state)
+        if: github.ref_name == 'task/soldi-app-links-smoke-20261231'
+        run: python3 -B ci/app_links_certificate.py --wait
       - name: Prepare a fresh two-profile encrypted conversion
+        if: github.ref_name != 'task/soldi-app-links-smoke-20261231'
         run: python3 -B tools/migration/synthetic.py "$RUNNER_TEMP/sample"
       - name: Enable KVM on this ephemeral runner
         run: |
@@ -54,7 +62,7 @@ jobs:
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         with:
           api-level: 35
-          target: default
+          target: ${{ github.ref_name == 'task/soldi-app-links-smoke-20261231' && 'google_apis' || 'default' }}
           arch: x86_64
           profile: pixel_6
           cores: 4
@@ -62,7 +70,7 @@ jobs:
           disk-size: 6144M
           disable-animations: true
           pre-emulator-launch-script: python3 shared/android-common/ci/display.py
-          script: timeout --signal=TERM --kill-after=1m 25m bash ci/emulator.sh
+          script: timeout --signal=TERM --kill-after=1m 25m bash ${{ github.ref_name == 'task/soldi-app-links-smoke-20261231' && 'ci/app_links_smoke.sh' || 'ci/emulator.sh' }}
       - name: Confirm unchanged submodule
         run: bash ci/pin.sh
       - name: Keep synthetic evidence for seven days
@@ -73,5 +81,7 @@ jobs:
           path: |
             ${{ runner.temp }}/soldi-review/*.png
             ${{ runner.temp }}/soldi-review/device.json
+            ${{ runner.temp }}/soldi-review/app-links-certificate.json
+            ${{ runner.temp }}/soldi-review/app-links-state.txt
           retention-days: 7
           if-no-files-found: error
