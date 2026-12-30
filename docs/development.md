@@ -40,7 +40,7 @@ Il file di destinazione deve essere nuovo. Il formato tar.gz ha tempi e ordiname
 
 ## Prove
 
-I workflow conservano sette giorni solo XML, rapporti sintetici, analisi di impatto e catture Android. Il bundle Play è senza firma. Nessun APK o AAB è un artefatto da distribuire. I risultati contano soltanto se tutti i job e gli step sono riusciti per la revisione in esame. Le credenziali fittizie di prova sono effimere. Le prove private successive e il passaggio a un servizio bancario reale richiedono un ambiente di distribuzione dedicato.
+I workflow conservano sette giorni solo XML, rapporti sintetici, analisi di impatto e catture Android. Per ogni prova di conversione completa l’emulatore e il job di parità usano copie sintetiche indipendenti. Il primo usa date relative al giorno della prova e il secondo una data fissa. Il test strumentale legge tutte le tabelle utente nei due profili ripristinati e ne confronta conteggi e impronte con la proiezione della propria simulazione. Dopo la modifica del pagamento ripete il confronto tra il contenuto salvato e il ripristino dal backup automatico. Il rapporto device.json conserva i risultati dei confronti e le impronte delle due fasi. Il bundle Play è senza firma. Nessun APK o AAB è un artefatto da distribuire. I risultati contano soltanto se tutti i job e gli step sono riusciti per la revisione in esame. Le credenziali fittizie di prova sono effimere. Le prove private successive e il passaggio a un servizio bancario reale richiedono un ambiente di distribuzione dedicato.
 
 ## Optional image comparison
 

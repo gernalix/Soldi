@@ -37,12 +37,30 @@ adb shell cmd uimode night no
 adb shell cmd connectivity airplane-mode enable
 adb shell svc wifi disable
 adb shell svc data disable
-adb shell mkdir -p /sdcard/Documents/SoldiProof
-adb push "$sample/ready/Soldi.bundle.age" /sdcard/Documents/SoldiProof/migration.bundle.age
+# sys.boot_completed can precede user unlock and the Documents FUSE mount.
+# Retry only this synthetic input transfer, before installation and without touching app data.
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell wm dismiss-keyguard
+adb shell svc power stayon true
+input="$sample/ready/Soldi.bundle.age"
+copy=/sdcard/Documents/SoldiProof/migration.bundle.age
+expected=$(sha256sum "$input" | cut -d' ' -f1)
+ready=false
+for attempt in {1..30}; do
+  if adb shell mkdir -p /sdcard/Documents/SoldiProof && adb push "$input" "$copy" &&
+     [[ "$(adb shell sha256sum "$copy" | cut -d' ' -f1)" == "$expected" ]]; then
+    ready=true
+    break
+  fi
+  echo "Waiting for writable emulator storage ($attempt)"
+  sleep 2
+done
+[[ "$ready" == true ]] || { echo "Synthetic input transfer failed verification" >&2; exit 1; }
+echo "Encrypted synthetic input verified on Android storage"
 adb install apps/soldi/build/outputs/apk/personal/debug/*.apk
 adb install apps/soldi/build/outputs/apk/androidTest/personal/debug/*.apk
 adb shell run-as "$package" mkdir -p files
-for item in hybrid.key hybrid.pub originals; do
+for item in hybrid.key hybrid.pub originals projection.json; do
   adb shell -T "run-as $package sh -c 'umask 077; cat > files/$item'" < "$sample/$item"
   adb shell run-as "$package" test -s "files/$item"
 done
@@ -100,7 +118,8 @@ for name in $(adb shell run-as "$package" ls cache/review | tr -d '\r'); do
 done
 adb exec-out run-as "$package" cat cache/review/device.json > "$review/device.json"
 jq -e --arg app "$GITHUB_SHA" --arg common "$COMMON_SHA" \
-  '.app==$app and .common==$common and .profiles==2 and .originalsVerified==2 and .encrypted and .autoExport and .initialReimportBlocked' \
+  '.app==$app and .common==$common and .profiles==2 and .originalsVerified==2 and .encrypted and .autoExport and .initialReimportBlocked
+   and .tablesPerProfile>=18 and .projectionChecks==2 and .automaticRestoreChecks==2 and .integrityVerified' \
   "$review/device.json"
 for number in {00..28}; do
   [[ "$(find "$review" -type f -name "$number-*.png" -size +4k | wc -l)" == 1 ]]

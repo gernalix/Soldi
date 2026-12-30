@@ -242,7 +242,12 @@ def for_emulator(path):
     key = new_key(path)
     minute = time.time_ns() // 1000000
     source = fixture(path / "frozen", at=minute)
-    convert(source, path / "ready", key, synthetic=True)
+    preview = convert(source, path / "preview", key, synthetic=True, dry_run=True)
+    report = convert(source, path / "ready", key, synthetic=True,
+                     verified_dry_run=path / "preview/parity.json")
+    need(report["matchedDryRun"] and report["profiles"] == preview["profiles"], "Simulation mismatch")
+    (path / "projection.json").write_text(wire({profile: data["sourceProjection"]["tables"]
+                                                for profile, data in report["profiles"].items()}))
     with (path / "hybrid.pub").open("xb") as out:
         subprocess.run(["age-keygen", "-y", str(key)], check=True, stdout=out, stderr=subprocess.DEVNULL)
 

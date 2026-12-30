@@ -29,14 +29,21 @@ stage=Path("guide/pilot.json")
 if guide["share"] or stage.exists():
     from anonymous import verify_public
     from spec import Refused
-    require(not (guide["share"] and stage.exists()),"Remove the initial staging manifest")
+    require(not (guide["share"] and stage.exists() and not app.staged()),"Remove the staging manifest")
     try:
         report.update(verify_public(app,read(stage) if stage.exists() else None))
     except Refused as e:
         sys.exit("Public guide verification stopped. "+str(e))
     except Exception as e:
         sys.exit("Public guide verification incomplete. "+type(e).__name__)
-    require(report["success"] and report["verified"]==len(app.topics),"Public reader proof missing")
+    if app.staged():
+        expected=set(app.topics) if stage.exists() else set(app.topics)-app.staged()
+        require(guide["channel"]=="preview" and not report["success"] and not report["contentMatches"] and
+                report["pending"]==sorted(app.staged()) and report["verified"]==len(expected)
+                and set(report["topics"])==expected,"Incomplete preview preflight")
+        print("Reservation preflight only. Pending chapters cannot be released.")
+    else:
+        require(report["success"] and report["verified"]==len(app.topics),"Public reader proof missing")
 else:
     require(guide["channel"]=="preview" and all(not x["url"] for x in app.topics.values()),"Missing public destinations")
     print("Pre-publication preview. All routes have on-device text. No anonymous or release claim.")

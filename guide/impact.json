@@ -1,7 +1,7 @@
 {
   "version": "1",
   "reviewer": "Codex",
-  "scope": "Bind the presentation-only root after proof of the complete public outline, protect every chapter ID and keep previously downloaded guides unchanged.",
+  "scope": "Verify canonical public link resolution and safe chapter reservations. The emulator now compares every restored table with its synthetic source projection and repeats the check after automatic backup.",
   "topics": {
     "G100": {
       "decision": "new",
@@ -16,8 +16,8 @@
       "reason": "Traced the three groups of menu routes and both settings shortcuts."
     },
     "G103": {
-      "decision": "new",
-      "reason": "Verified empty state actions and the clean-install restriction on a converted archive."
+      "decision": "verified",
+      "reason": "The simulated first import now checks its dry run. Empty-profile requirements and the first screen remain unchanged."
     },
     "G110": {
       "decision": "updated",
@@ -156,8 +156,8 @@
       "reason": "Reviewed navigation and separation of statement references from local payments. Scroll to Related records for saved documents, receipts and plans when available. They are separate from recording a payment."
     },
     "G244": {
-      "decision": "updated",
-      "reason": "Reviewed navigation and separation of statement references from local payments. Deleting bank data also removes its references to cards, plans and receipts. Local cards, plans, saved receipts and their direct payment links remain."
+      "decision": "verified",
+      "reason": "The new device assertion compares every statement and its document parts without changing history retention or deletion."
     },
     "G245": {
       "decision": "verified",
@@ -208,12 +208,12 @@
       "reason": "Checked opt-in HTTPS endpoint validation and success-only messages."
     },
     "G333": {
-      "decision": "new",
-      "reason": "Verified full replacement, initial import guard, revision checks and recovery key usage."
+      "decision": "verified",
+      "reason": "Both restored profiles must match the reviewed projection. The command still performs a single all-profile replacement and refuses a used destination."
     },
     "G334": {
-      "decision": "new",
-      "reason": "Checked raw database import identities, inactive-only new profile and plain export."
+      "decision": "verified",
+      "reason": "The test exercises the complete encrypted backup path. Individual SQLite profile transfer still uses its separate settings action."
     },
     "G350": {
       "decision": "updated",

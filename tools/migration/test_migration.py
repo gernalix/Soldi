@@ -58,7 +58,11 @@ class Migration(unittest.TestCase):
     def test_roundtrip_every_table_and_original_byte(self):
         source = fixture(self.root / "data")
         original = fingerprint(source)
-        report = self.run_copy(source)
+        simulation = self.root / "simulation"
+        check = self.run_copy(source, simulation, dry_run=True)
+        report = self.run_copy(source, verified_dry_run=simulation / "parity.json")
+        self.assertTrue(report["matchedDryRun"])
+        self.assertEqual(check["profiles"], report["profiles"])
         self.verify(report)
         self.assertEqual(original, fingerprint(source))
         self.assertTrue((self.out / "READY").is_file())
