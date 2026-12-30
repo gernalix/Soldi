@@ -270,7 +270,7 @@ class SoldiActivity : ComponentActivity() {
                             Text(message,Modifier.weight(1f).padding(12.dp).semantics{liveRegion=LiveRegionMode.Assertive},
                                 style=MaterialTheme.typography.bodyMedium,color=colors.onErrorContainer)
                             HelpButton(HelpKey("wallet.error"))
-                            Tool("close","Dismiss error"){model.error=null}
+                            if(ledger!=null) Tool("close","Dismiss error"){model.error=null}
                         }
                     }
                 }

@@ -13,11 +13,14 @@ internal fun LedgerWriter.photo(context: Context, source: Uri, entry: String, li
     require(source.scheme=="content")
     val resolver=context.contentResolver
     val opts=BitmapFactory.Options().apply {inJustDecodeBounds=true}
-    requireNotNull(resolver.openInputStream(source)).use { BitmapFactory.decodeStream(it,null,opts) }
-    require(opts.outWidth>0 && opts.outHeight>0 && opts.outMimeType?.startsWith("image/")==true)
     val title=if(line==null) "Payment photo" else "Item photo"
-    val doc=requireNotNull(resolver.openInputStream(source)).use {
-        ProfileDocuments.add(db,title,requireNotNull(opts.outMimeType),it)
+    val doc=requireNotNull(resolver.openInputStream(source)).buffered().use { input ->
+        // Validate the captured bytes themselves. A provider can change between two opens.
+        input.mark(4 * 1024 * 1024)
+        BitmapFactory.decodeStream(input,null,opts)
+        require(opts.outWidth>0 && opts.outHeight>0 && opts.outMimeType?.startsWith("image/")==true)
+        input.reset()
+        ProfileDocuments.add(db,title,requireNotNull(opts.outMimeType),input)
     }
     val id=newId()
     require(doc.bytes>0)
@@ -44,6 +47,8 @@ internal fun <T> WalletModel.original(d:Ledger,id:String,action:(File)->T): T {
 internal fun WalletModel.decode(d:Ledger,id:String,width:Int): Bitmap = original(d,id) { file->
     ImageDecoder.decodeBitmap(ImageDecoder.createSource(file)) { decoder,info,_->
         val max=maxOf(info.size.width,info.size.height)
-        decoder.setTargetSampleSize(maxOf(1,(max+width-1)/width))
+        require(max>0 && width>0)
+        decoder.setTargetSampleSize(1+(max-1)/width)
+        decoder.allocator=ImageDecoder.ALLOCATOR_SOFTWARE
     }
 }

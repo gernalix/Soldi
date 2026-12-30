@@ -37,7 +37,7 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 import java.time.*
 import java.time.format.DateTimeFormatter
-import java.util.Locale
+import androidx.compose.ui.platform.LocalConfiguration
 import kotlinx.coroutines.*
 
 private fun BigDecimal.part(total: BigDecimal) =
@@ -48,7 +48,7 @@ private fun BigDecimal.part(total: BigDecimal) =
     val entries=d.flows(m.period,m.unit,m.cutoff(d))
     val spent=entries.expenses()
     val limit=d.budgets.find { it.month==m.period && it.currency==m.unit }?.amount
-    Heading(m.period.month.getDisplayName(java.time.format.TextStyle.FULL,Locale.getDefault()),
+    Heading(m.period.month.getDisplayName(java.time.format.TextStyle.FULL,LocalConfiguration.current.locales[0]),
         if(limit==null) "Set budget" else "Edit budget"){m.go(Page.BUDGET)}
     Pane(true) {
         FitAmount(spent.money(m.unit),34,modifier=Modifier.fillMaxWidth())
@@ -128,7 +128,7 @@ private fun BigDecimal.part(total: BigDecimal) =
             }
         }
         Row { months.forEach { month->
-            Text(month.month.getDisplayName(java.time.format.TextStyle.SHORT,Locale.getDefault()),
+            Text(month.month.getDisplayName(java.time.format.TextStyle.SHORT,LocalConfiguration.current.locales[0]),
                 Modifier.weight(1f),fontSize=12.sp,textAlign=TextAlign.Center,maxLines=1)
         } }
     }

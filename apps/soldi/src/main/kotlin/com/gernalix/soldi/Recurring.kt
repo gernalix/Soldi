@@ -37,7 +37,7 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 import java.time.*
 import java.time.format.DateTimeFormatter
-import java.util.Locale
+import androidx.compose.ui.platform.LocalConfiguration
 import kotlinx.coroutines.*
 
 private fun Cadence.label()=name.lowercase().replaceFirstChar(Char::uppercase)
@@ -223,12 +223,12 @@ private fun Cadence.label()=name.lowercase().replaceFirstChar(Char::uppercase)
     var selected by remember(m.period) {mutableStateOf(if(YearMonth.from(today)==m.period) today else first)}
     val posted=d.month(m.period,m.unit,m.cutoff(d)).groupBy {it.day}
     val due=d.due(first,m.period.atEndOfMonth()).filter{it.rule.currency==m.unit || d.byAccount[it.rule.target]?.currency==m.unit}
-    val start=java.time.temporal.WeekFields.of(Locale.getDefault()).firstDayOfWeek
+    val start=java.time.temporal.WeekFields.of(LocalConfiguration.current.locales[0]).firstDayOfWeek
     val offset=Math.floorMod(first.dayOfWeek.value-start.value,7)
     Pane {
         Row {
             (0..6).forEach { index->
-                Text(start.plus(index.toLong()).getDisplayName(java.time.format.TextStyle.NARROW,Locale.getDefault()),
+                Text(start.plus(index.toLong()).getDisplayName(java.time.format.TextStyle.NARROW,LocalConfiguration.current.locales[0]),
                     Modifier.weight(1f),textAlign=TextAlign.Center,color=colors.onSurfaceVariant)
             }
         }

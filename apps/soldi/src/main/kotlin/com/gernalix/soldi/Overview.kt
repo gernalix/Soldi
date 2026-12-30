@@ -37,7 +37,7 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 import java.time.*
 import java.time.format.DateTimeFormatter
-import java.util.Locale
+import androidx.compose.ui.platform.LocalConfiguration
 import kotlinx.coroutines.*
 
 import androidx.compose.ui.geometry.CornerRadius
@@ -95,7 +95,7 @@ internal fun Entry.icon(): String {
                         TextButton(onClick={month=index},modifier=Modifier.weight(1f).clip(CircleShape)
                             .background(if(index==month) colors.primaryContainer else Color.Transparent),
                             contentPadding=PaddingValues(2.dp)) {
-                            Text(Month.of(index).getDisplayName(java.time.format.TextStyle.SHORT,Locale.getDefault()))
+                            Text(Month.of(index).getDisplayName(java.time.format.TextStyle.SHORT,LocalConfiguration.current.locales[0]))
                         }
                     } }
                 }

@@ -1,15 +1,15 @@
 {
   "version": "1",
   "reviewer": "Codex",
-  "scope": "Isolate optional plan fields from mandatory bank fields. Test each distribution on Android's debug JVM test target and also run every available application test task. Keep Play release packaging and lint.",
+  "scope": "Review live locale changes in month controls and the calendar on all affected screens. Failed profile reads retain the recovery actions. Photo checks use the same stream as capture. The publication adapter change is confined to CI.",
   "topics": {
     "G100": {
       "decision": "new",
       "reason": "Checked the balance cutoff, included accounts and independent monthly flows."
     },
     "G101": {
-      "decision": "new",
-      "reason": "Read period controls and per-currency filtering in all month views."
+      "decision": "verified",
+      "reason": "Checked that month names and weekday order follow the current Android configuration without changing the saved month."
     },
     "G102": {
       "decision": "new",
@@ -64,8 +64,8 @@
       "reason": "Checked rate direction and treatment of an already included fee."
     },
     "G150": {
-      "decision": "new",
-      "reason": "Separated original attachment from the OCR entry point and checked line ownership."
+      "decision": "verified",
+      "reason": "Checked attachment, validation, image size and extraction. A failed image does not save a transaction or trigger recognition."
     },
     "G151": {
       "decision": "new",
@@ -76,8 +76,8 @@
       "reason": "Checked required debit and credit, transfer preview and manual fallback."
     },
     "G153": {
-      "decision": "new",
-      "reason": "Checked MIME choices, provider permissions, original extraction and archive preview limit."
+      "decision": "verified",
+      "reason": "Verified the original document export still operates on validated private bytes."
     },
     "G160": {
       "decision": "new",
@@ -96,8 +96,8 @@
       "reason": "Checked local first weekday, daily closing balance and currency-specific schedule marks."
     },
     "G170": {
-      "decision": "new",
-      "reason": "Verified outflow selection, overlapping tag totals and store fallback."
+      "decision": "verified",
+      "reason": "The monthly budget heading and chart labels follow the device locale. Per-currency totals and budget calculations stay the same."
     },
     "G171": {
       "decision": "new",
@@ -228,8 +228,8 @@
       "reason": "Verified distinct app and common revisions and allowlisted status fields."
     },
     "G360": {
-      "decision": "new",
-      "reason": "Reviewed validation errors, profile revision conflicts, read failures, storage and provider errors."
+      "decision": "verified",
+      "reason": "Reviewed recovery visibility after a failed profile read, including retry and the backup shortcut."
     }
   }
 }

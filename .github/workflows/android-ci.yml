@@ -75,6 +75,10 @@ jobs:
       - name: Verify typed UI inventory, version, history, topic impact and runtime guide
         run: |
           python3 -B shared/android-common/tools/workflowy-guide-sync/guide.py check --output "$RUNNER_TEMP/impact.json"
+          if test -f guide/pilot.json || jq -e '.share != null' guide/registry.json >/dev/null; then
+            python3 -m pip install --disable-pip-version-check 'playwright==1.55.0'
+            google-chrome --version
+          fi
           python3 -B ci/guide.py
           bash ci/pin.sh
       - name: Keep synthetic evidence for seven days

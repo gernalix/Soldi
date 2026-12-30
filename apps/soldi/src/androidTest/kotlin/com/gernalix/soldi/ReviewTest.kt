@@ -278,7 +278,7 @@ class ReviewTest {
         assertEquals("G100",guide.article(overview.uiId)?.id)
         assertNull(guide.article(-1))
         assertTrue(guide.articles.size>=50)
-        assertTrue(guide.articles.values.all{it.url==null || HelpGuide.publicAddress(it.url)})
+        assertTrue(guide.articles.values.all{it.url?.let { url -> HelpGuide.publicAddress(url) } ?: true})
         assertFalse(HelpGuide.publicAddress("https://example.invalid/s/guide"))
         assertFalse(HelpGuide.publicAddress("https://workflowy.com/"))
         ui.onNodeWithContentDescription("Help for Read Overview").assertIsDisplayed().performClick()
@@ -351,6 +351,13 @@ class ReviewTest {
         equal("3983.35",twice.total("EUR",EpochMillis.now()))
         val paid=twice.entries.single{it.title=="Groceries"}
         val dir=File(app.cacheDir,"captures").apply{mkdirs()}
+        val invalidImage=File(dir,"renamed.png").apply { writeText("%PDF-1.6 synthetic") }
+        val invalidUri=FileProvider.getUriForFile(app,app.packageName+".captures",invalidImage)
+        assertThrows(IllegalArgumentException::class.java){
+            profiles.edit(twice,"Reject mislabeled image"){ photo(app,invalidUri,paid.id,null) }
+        }
+        assertEquals(twice.revision,profiles.revision())
+        assertEquals(paid,profiles.ledger().byId.getValue(paid.id))
         val image=File(dir,"synthetic.png")
         ui.activity.wallet.original(twice,paid.attachments.first().document){it.copyTo(image,overwrite=true)}
         val uri=FileProvider.getUriForFile(app,app.packageName+".captures",image)

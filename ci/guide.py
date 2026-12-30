@@ -23,10 +23,19 @@ for entry in guide["contexts"]:
     require(local["id"]==entry["uiId"] and entry["topics"][0]==topic,"Incorrect UI mapping")
     require(runtime["topics"][topic]["url"]==app.topics[topic]["url"],"Unexpected route")
 report={"revision":os.environ["GITHUB_SHA"],"registry":digest(guide),"run":int(os.environ["GITHUB_RUN_ID"]),
-        "atMs":time.time_ns()//1000000,"success":False,"verified":0,"contentMatches":False}
-if guide["share"]:
+        "version":guide["version"],"attempt":int(os.environ["GITHUB_RUN_ATTEMPT"]),
+        "startedAtMs":time.time_ns()//1000000,"atMs":time.time_ns()//1000000,"success":False,"verified":0,"contentMatches":False}
+stage=Path("guide/pilot.json")
+if guide["share"] or stage.exists():
     from anonymous import verify_public
-    report.update(verify_public(app))
+    from spec import Refused
+    require(not (guide["share"] and stage.exists()),"Remove the initial staging manifest")
+    try:
+        report.update(verify_public(app,read(stage) if stage.exists() else None))
+    except Refused as e:
+        sys.exit("Public guide verification stopped. "+str(e))
+    except Exception as e:
+        sys.exit("Public guide verification incomplete. "+type(e).__name__)
     require(report["success"] and report["verified"]==len(app.topics),"Public reader proof missing")
 else:
     require(guide["channel"]=="preview" and all(not x["url"] for x in app.topics.values()),"Missing public destinations")
