@@ -80,11 +80,18 @@ import kotlinx.coroutines.*
                     }
                 } else Hint("The dates differ. Check the original statement before adjusting your ledger.")
             }
+            val observed=d.cards.filter{it.id in data.observedCards[r.id].orEmpty()}
+            if(observed.isNotEmpty()){
+                Heading("Cards in saved statements")
+                Hint("A matching bank and last four digits are clues. Check the original before choosing a default card.")
+                observed.forEach { card -> Cell("card",card.label,"Card details"){m.go(Page.CARD,card.id)} }
+            }
             Heading("History")
             BalanceRows(data.balances.filter{it.external==r.id && it.currency==r.extra})
         }
         Page.STATEMENT -> {
-            val item=r.statement ?: return
+            val item=data.current.singleOrNull { it.key==r.statement?.key }
+                ?: return Empty("bank","This movement is no longer available.")
             val mapping=data.mapping(item)
             val linked=data.matches[item.key]?.let{d.byId[it]}
             Pane(true) {
@@ -146,6 +153,7 @@ import kotlinx.coroutines.*
                     }
                 }
             }
+            StatementEvidence(m,d,item)
             Heading("Observed versions")
             Collection(data.history.filter{it.key==item.key},"No versions."){version,split->
                 Cell("history",version.status.statusName(),version.seenMs.displayTime(),version.amount.money(version.currency,true),split=split)
@@ -282,4 +290,44 @@ private fun String.balanceName()=when(this){
     }
     if(enabled!=null) ActionButton("Turn off alerts","close"){set(null)}
     Hint("Notifications omit account names and amounts. Open Home banking to review differences before reconciling.")
+}
+
+@Composable private fun StatementEvidence(m:WalletModel,d:Ledger,item:Statement) {
+    val source=d.banking.sources[item.key].orEmpty()
+    val receipts=d.receiptOptions(item)
+    val existing=receipts.filter{it.bankReference==item.receiptKey}
+    val plans=d.planOptions(item)
+    val active=d.banking.plans[item.key]
+    if(source.isEmpty() && receipts.isEmpty() && plans.isEmpty()) return
+    HelpRow("Related records",HelpKey("bank.evidence"))
+    if(source.isNotEmpty()) {
+        if(source.mapNotNull{it.card}.distinct().size>1) Hint("Different cards appear in the saved versions. Check each original.")
+        Group {
+            source.forEachIndexed { index,row->
+                val name=d.cards.find{it.id==row.card}?.label ?: "Statement document"
+                Cell("file",name,row.dateMs.displayTime()+" · Row "+(row.position+1),split=index>0){
+                    m.go(Page.DOCUMENT,row.document)
+                }
+            }
+        }
+    }
+    existing.forEach { record->Cell("mail",record.title,"Linked receipt"){m.go(Page.RECEIPT,record.id)} }
+    plans.find{it.id==active}?.let { plan->Cell("repeat",plan.title,"Linked plan"){m.go(Page.SUBSCRIPTION,plan.id)} }
+    if(existing.size>1) return Hint("Several receipts refer to this movement. Existing links have been kept.")
+    if(receipts.isEmpty() && plans.isEmpty()) return
+    var receipt by remember(item,d.revision) { mutableStateOf(existing.singleOrNull()?.id.orEmpty()) }
+    var plan by remember(item,d.revision) { mutableStateOf(active.orEmpty()) }
+    Pane {
+        Hint("Check the amount and purchase before linking. These references do not post a payment.")
+        if(receipts.isNotEmpty()) Choose("Email receipt",receipt,listOf("")+receipts.map{it.id},{id->
+            receipts.firstOrNull{it.id==id}?.let{it.title+" · "+it.day.display()} ?: "Unlinked"
+        }){receipt=it}
+        if(plans.isNotEmpty()) Choose("Subscription",plan,listOf("")+plans.map{it.id},{id->
+            plans.firstOrNull{it.id==id}?.title ?: "Unlinked"
+        }){plan=it}
+        val changed=receipt.nonempty()!=existing.singleOrNull()?.id || plan.nonempty()!=active
+        ActionButton("Save references","check",enabled=changed){
+            m.save(d,"Statement references changed",stay=true){linkEvidence(d,item,receipt.nonempty(),plan.nonempty())}
+        }
+    }
 }

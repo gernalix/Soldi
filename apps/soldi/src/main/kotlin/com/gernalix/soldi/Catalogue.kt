@@ -180,6 +180,14 @@ import kotlinx.coroutines.*
             var linked by remember {mutableStateOf(old?.entry.orEmpty())}
             Field("Receipt title",title){title=it}
             Field("Merchant",merchant){merchant=it}
+            old?.orderNumber?.let{PairLine("Order",it)}
+            old?.bankReference?.let{reference->
+                d.banking.current.firstOrNull{it.receiptKey==reference}?.let{item->
+                    Cell("bank",item.title.ifBlank{item.bank},"Bank movement · "+item.bank,item.amount.money(item.currency)){
+                        m.go(Route(Page.STATEMENT,statement=item))
+                    }
+                }
+            }
             DateField("Purchase date",date){date=it}
             Field("Amount",amount,numeric=true){amount=it}
             Field("Currency",currency){currency=it.uppercase(Locale.ROOT).take(3)}
@@ -258,6 +266,17 @@ import kotlinx.coroutines.*
                 renewal?.let{EpochMillis.instant(it)},old?.expiryMs?.let{EpochMillis.instant(it)},price.positive(),currency,Period.parse(term),"")}.getOrNull()
             projection?.annualCost()?.let{PairLine("Annual estimate",it.setScale(2,RoundingMode.HALF_UP).money(currency))}
             projection?.renewalDates(LocalDate.now(),LocalDate.now().plusMonths(3))?.take(6)?.forEach{PairLine("Forecast",it.display())}
+            if(old!=null) {
+                val matches=d.banking.current.filter{d.banking.plans[it.key]==old.id}
+                if(matches.isNotEmpty()) {
+                    Heading("Linked bank movements")
+                    matches.forEach { item->
+                        Cell("bank",item.title.ifBlank{item.bank},item.day?.display() ?: item.bank,item.amount.money(item.currency)){
+                            m.go(Route(Page.STATEMENT,statement=item))
+                        }
+                    }
+                }
+            }
             ActionButton("Save plan","check",primary=true){
                 m.validate {
                     require(name.isNotBlank() && currency.matches(Regex("[A-Z]{3}")))

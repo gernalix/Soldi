@@ -117,11 +117,56 @@ class Migration(unittest.TestCase):
             self.run_copy(b)
         self.assertEqual(digest, fingerprint(self.out))
 
+    def test_masked_card_is_reused_and_never_promoted_to_a_payment_default(self):
+        def without_cards(db):
+            db.execute("DELETE FROM finance_cards")
+        report = self.run_copy(fixture(self.root / "no_cards", modify=without_cards))
+        self.verify(report)
+        main = report["profiles"][report["active"]]
+        self.assertEqual(main["sourceCounts"]["finance_cards"], 0)
+        self.assertEqual(main["transformations"]["maskedCardFromStatement"], 1)
+        self.assertEqual(main["restored"]["tables"]["finance_cards"]["rows"], 1)
+        self.assertEqual(main["restored"]["tables"]["bank_card_links"]["rows"], 1)
+        plain = self.root / "inspect.zip"
+        decrypt(self.out / "Soldi.bundle.age", plain, self.key)
+        path = self.root / "observed.sqlite"
+        with zipfile.ZipFile(plain) as archive:
+            path.write_bytes(archive.read("profiles/" + report["active"] + ".sqlite"))
+        with closing(read_only(path)) as db:
+            row = db.execute("SELECT bank,last_four,account_id,number,manual_status,expiry FROM finance_cards").fetchone()
+            self.assertEqual(tuple(row), ("North Bank", "4826", None, None, "", ""))
+            self.assertEqual(db.execute("SELECT count(*) FROM bank_mapping WHERE card_id IS NOT NULL").fetchone()[0], 0)
+            self.assertEqual(db.execute("SELECT count(DISTINCT card_id) FROM bank_archive_entries").fetchone()[0], 1)
+
     def test_simulation_leaves_report_only(self):
         result = self.run_copy(fixture(self.root / "data"), dry_run=True)
         self.verify(result)
         self.assertEqual(result["result"], "simulation")
         self.assertEqual({p.name for p in self.out.iterdir()}, {"READY", "parity.json"})
+
+    def test_require_the_reviewed_simulation_and_recheck_while_publishing(self):
+        old = fixture(self.root / "old")
+        updated = fixture(self.root / "latest", at=TEST_MS+60000, update=True)
+        preview = self.root / "preview"
+        self.run_copy(old, preview, dry_run=True)
+        path = preview / "parity.json"
+        with self.assertRaisesRegex(Blocked, "changed since simulation"):
+            self.run_copy(updated, verified_dry_run=path)
+        self.assertFalse(self.out.exists())
+        self.assertTrue(self.run_copy(old, self.root / "match", verified_dry_run=path)["matchedDryRun"])
+        data = parse(path.read_bytes())
+        data["profiles"][data["active"]]["restored"]["balances"].clear()
+        path.write_text(wire(data))
+        with self.assertRaisesRegex(Blocked, "Projection changed"):
+            self.run_copy(old, verified_dry_run=path)
+        self.assertFalse(self.out.exists())
+        def change(stage):
+            if stage == "publishing":
+                with old.open("ab") as stream:
+                    stream.write(b"changed")
+        with self.assertRaisesRegex(Blocked, "changed"):
+            self.run_copy(old, checkpoint=change)
+        self.assertFalse(self.out.exists())
 
     def test_wal_replays_uncheckpointed_rows_and_does_not_change_source(self):
         source = fixture(self.root / "copy", wal=True, update=True)

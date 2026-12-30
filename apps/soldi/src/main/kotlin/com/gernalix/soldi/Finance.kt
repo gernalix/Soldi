@@ -141,7 +141,8 @@ internal data class Budget(val month: YearMonth, val currency: String, val amoun
 internal data class Subscription(val id: String, val title: String, val amount: BigDecimal?, val currency: String?,
     val renewalMs: Long?, val expiryMs: Long?, val period: String?, val status: String, val confirmed: Boolean)
 internal data class MailReceipt(val id: String, val title: String, val merchant: String?, val amount: BigDecimal?,
-    val currency: String?, val day: LocalDate, val entry: String?, val excluded: Boolean)
+    val currency: String?, val day: LocalDate, val entry: String?, val excluded: Boolean,
+    val bankReference: String?=null, val orderNumber:String?=null)
 internal data class Owned(val id: String, val name: String, val transaction: String, val photo: String?,
     val archivedMs: Long?, val disposedMs: Long?)
 internal data class RecordFile(val title: String, val document: String, val dateMs: Long)
@@ -201,4 +202,19 @@ internal fun splitAmount(total: BigDecimal, currency: String, count: Int): List<
     val remaining = (total - part * count.toBigDecimal()).movePointRight(scale).intValueExact()
     val extra = BigDecimal.valueOf(remaining.compareTo(0).toLong(), scale)
     return List(count) { index -> if (index < kotlin.math.abs(remaining)) part + extra else part }
+}
+
+/** A title is only a suggestion. The new record owns its time, identity, lines, reminders and files. */
+internal fun List<Entry>.latestPaymentTemplate(label:String,income:Boolean,transferIds:Set<String>):Entry? =
+    asSequence().filter { it.deletedMs==null && it.label==label && it.id !in transferIds &&
+        (it.amount.signum()>0)==income }.maxWithOrNull(compareBy<Entry> { it.atMs }.thenBy { it.id })
+
+internal fun Entry.scheduleAfter(today:LocalDate,transfer:Transfer?=null,other:Entry?=null):Rule {
+    require((transfer==null && other==null) || (transfer!=null && other!=null &&
+        transfer.source==id && transfer.target==other.id && amount.signum()<0 && other.amount.signum()>0))
+    val month=YearMonth.from(maxOf(day,today)).plusMonths(1)
+    return Rule(title=label,account=account,amount=amount,currency=currency,
+        start=month.atDay(minOf(day.dayOfMonth,month.lengthOfMonth())),day=day.dayOfMonth,
+        target=other?.account,received=other?.amount,quote=transfer?.quote,fee=transfer?.fee,feeCurrency=transfer?.feeCurrency,
+        category=category,merchant=merchant,counterparty=counterparty,store=store,notes=notes,tags=tags)
 }

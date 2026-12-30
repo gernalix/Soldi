@@ -1,7 +1,7 @@
 {
   "version": "1",
   "reviewer": "Codex",
-  "scope": "Keep the original display preferences G192 and assign G194 to the gallery. Add the separate balance alerts G246, keep their consent independent, require two complete readings, and give the currency label its own space. The pinned library also checks the first reservation in history.",
+  "scope": "G247 and G130 document archived references and card observations. G115 covers the latest matching title. G160 and G111 describe converting a payment into an independent schedule. Reviewed partial deadlines and the dry-run comparison on private conversion.",
   "topics": {
     "G100": {
       "decision": "new",
@@ -20,12 +20,12 @@
       "reason": "Verified empty state actions and the clean-install restriction on a converted archive."
     },
     "G110": {
-      "decision": "new",
-      "reason": "Matched the two payment forms, account constraint, validation and confirmation."
+      "decision": "updated",
+      "reason": "Explain title templates in G115 and link them to the two payment forms."
     },
     "G111": {
-      "decision": "new",
-      "reason": "Reviewed copy semantics, repeat exclusions, saved message and statement-linked restrictions."
+      "decision": "updated",
+      "reason": "Added schedule creation and saved bank movement links."
     },
     "G112": {
       "decision": "new",
@@ -52,8 +52,8 @@
       "reason": "Checked exact difference calculation and one adjustment without opening balance mutation."
     },
     "G130": {
-      "decision": "new",
-      "reason": "Reviewed card validation, unlinking on deletion and limitations of manual status labels."
+      "decision": "updated",
+      "reason": "Describe observed cards, unassigned by default. Keep incomplete details visible for manual correction."
     },
     "G140": {
       "decision": "new",
@@ -80,8 +80,8 @@
       "reason": "Verified the original document export still operates on validated private bytes."
     },
     "G160": {
-      "decision": "new",
-      "reason": "Read recurrence generation, calendar boundaries, optional reminders and pause behavior."
+      "decision": "updated",
+      "reason": "Check future date defaults, monthly day anchoring and both transfer legs."
     },
     "G161": {
       "decision": "verified",
@@ -132,12 +132,12 @@
       "reason": "Restored the original display-options key and all five switches. No photo search uses this ID."
     },
     "G200": {
-      "decision": "verified",
-      "reason": "Verified subscription export parsing still accepts missing optional fields. Strict bank responses keep the separate required-field parser."
+      "decision": "updated",
+      "reason": "Reviewed navigation and separation of statement references from local payments. When a plan is linked to a bank movement, open it under Linked bank movements. Set or remove these links from the movement in Home banking."
     },
     "G201": {
-      "decision": "new",
-      "reason": "Checked manual entry without mailbox access, matching amount, currency and exclusion recovery."
+      "decision": "updated",
+      "reason": "Reviewed navigation and separation of statement references from local payments. For a saved bank reference, tap the linked movement to inspect the statement. Set or remove that reference from the movement in Home banking."
     },
     "G240": {
       "decision": "updated",
@@ -149,19 +149,19 @@
     },
     "G242": {
       "decision": "updated",
-      "reason": "Describe the difference check and point to controlled alerts. Only the current complete snapshot supplies the displayed balance."
+      "reason": "Reviewed navigation and separation of statement references from local payments. Cards in saved statements lists earlier observations. A bank and the last four digits may match more than one card. Check the original before selecting a default."
     },
     "G243": {
-      "decision": "new",
-      "reason": "Checked pending rejection, signed three-day match window, review requirement and persistent import identity."
+      "decision": "updated",
+      "reason": "Reviewed navigation and separation of statement references from local payments. Scroll to Related records for saved documents, receipts and plans when available. They are separate from recording a payment."
     },
     "G244": {
-      "decision": "new",
-      "reason": "Traced historical archive and version views as well as disconnected-only removal."
+      "decision": "updated",
+      "reason": "Reviewed navigation and separation of statement references from local payments. Deleting bank data also removes its references to cards, plans and receipts. Local cards, plans, saved receipts and their direct payment links remain."
     },
     "G245": {
       "decision": "verified",
-      "reason": "Checked explicit partial account responses, absent balance kinds and retention of the last complete copy."
+      "reason": "Server deadlines are recorded before validation of partial flags. Incomplete pages never update account data or reduce waiting times."
     },
     "G300": {
       "decision": "new",
@@ -242,6 +242,14 @@
     "G246": {
       "decision": "new",
       "reason": "Checked opt-in, permission denial, equal consecutive complete readings, independent currencies, deduplication and reset."
+    },
+    "G247": {
+      "decision": "new",
+      "reason": "Checked manual reference selection, unlinked state, preserved historical matches and multiple card versions."
+    },
+    "G115": {
+      "decision": "new",
+      "reason": "Verified selection rather than typing, amount direction, exclusions and independent payment identity."
     }
   }
 }

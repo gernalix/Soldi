@@ -125,10 +125,13 @@ def archive(w, namespace, envelope, references, card_links):
             candidates = [x[0] for x in w.db.execute(
                 "SELECT id FROM finance_cards WHERE lower(bank)=lower(?) AND last_four=?", (bank, match))]
             card = unique(candidates, "Ambiguous bank card")
-            if card:
-                card_links.add((external, card))
-            else:
-                w.changes["unassignedMaskedCardInDocument"] += 1
+            if not card:
+                # A bank and suffix identify an observation, never a full number or a default charge route.
+                card = w.key("observedCard", wire([bank.lower(), match]))
+                w.put("finance_cards", card, "Observed card", "", bank, None, match, "", "", None)
+                w.changes["added.finance_cards"] += 1
+                w.changes["maskedCardFromStatement"] += 1
+            card_links.add((external, card))
         w.put("bank_archive_entries", key, pos, movement, card)
 
 

@@ -77,6 +77,7 @@ internal fun String.addTag(value: String) = (tagSet()+value).joinToString(", ")
     var notes by remember { mutableStateOf(seed?.notes.orEmpty()) }
     var tags by remember { mutableStateOf(seed?.tags?.joinToString(", ").orEmpty()) }
     var card by remember { mutableStateOf(seed?.card.orEmpty()) }
+    var fromReceipt by remember { mutableStateOf(seed?.receipt==true || receipt!=null) }
     var count by remember { mutableStateOf("1") }
     var reminder by remember { mutableStateOf(seed?.reminderMs) }
     var options by remember { mutableStateOf(editing || receipt!=null || seed!=null) }
@@ -104,7 +105,23 @@ internal fun String.addTag(value: String) = (tagSet()+value).joinToString(", ")
     }
     Field(if(income) "Amount received ($unit)" else "Total paid ($unit)",value,numeric=true,tag="amount"){value=it}
     Field("Title",name,tag="payment-title"){name=it}
-    if(name.isNotEmpty()) Suggestions(d.posted.map{it.label},name){name=it}
+    if(name.isNotEmpty()) {
+        val template= !editing && seed==null && receipt==null
+        val titles=remember(d.revision,template,income){ d.posted.filter { !template ||
+            (it.id !in d.transferByEntry && (it.amount.signum()>0)==income) }.map{it.label} }
+        if(template && titles.any{it!=name && it.contains(name,true)}) {
+            HelpRow("Reuse last payment details",HelpKey("transaction.template"))
+        }
+        Suggestions(titles,name){selected->
+            name=selected
+            if(template) d.posted.latestPaymentTemplate(selected,income,d.transferByEntry.keys)?.let{example->
+                account=example.account;value=example.amount.abs().editText();category=example.category
+                merchant=example.merchant;store=example.store;party=example.counterparty
+                notes=example.notes;tags=example.tags.joinToString(", ");fromReceipt=example.receipt
+                card="";options=true
+            }
+        }
+    }
     Choose("Account",account,d.byAccount.keys.toList(),d::accountLabel){account=it;card=""}
     val allowed=d.cards.filter{it.account==null || it.account==account}
     if(allowed.isNotEmpty()) Choose("Card",card,listOf("")+allowed.map{it.id},
@@ -166,7 +183,7 @@ internal fun String.addTag(value: String) = (tagSet()+value).joinToString(", ")
             val base=seed ?: Entry(account=account,title=name,amount=total,currency=unit,atMs=at)
             val payment=base.copy(account=account,title=name.trim(),amount=if(income) total else -total,currency=unit,atMs=at,
                 category=category.trim(),merchant=merchant.trim(),store=store.trim(),counterparty=party.trim(),notes=notes,
-                tags=tags.tagSet(),card=card.nonempty(),reminderMs=reminder,receipt=base.receipt || receipt!=null,
+                tags=tags.tagSet(),card=card.nonempty(),reminderMs=reminder,receipt=fromReceipt,
                 lines=lines.map{it.parse()})
             val times=count.toInt()
             splitAmount(total,unit,times)
@@ -234,6 +251,11 @@ internal fun String.addTag(value: String) = (tagSet()+value).joinToString(", ")
                 m.go(Route(if(e.amount.signum()>0) Page.NEW_INCOME else Page.NEW_EXPENSE,seed=e.repeated(EpochMillis.now())))
         }
     }
+    if(e.rule!=null && d.rules.any{it.id==e.rule}) {
+        ActionButton("View schedule","calendar"){m.go(Page.RULE,e.rule)}
+    } else {
+        ActionButton("Create schedule","calendar"){m.go(Route(Page.RULE,seed=e))}
+    }
     if(e.lines.isNotEmpty()) {
         Heading("Purchased items")
         Pane {
@@ -243,6 +265,12 @@ internal fun String.addTag(value: String) = (tagSet()+value).joinToString(", ")
             PairLine("Confirmed total",e.amount.abs().money(e.currency))
             if(e.linesTotal.compareTo(e.amount.abs())!=0) Hint("Only the confirmed total is posted.")
         }
+    }
+    d.banking.current.firstOrNull{d.banking.matches[it.key]==e.id}?.let{movement->
+        ActionButton("View bank movement","bank"){m.go(Route(Page.STATEMENT,statement=movement))}
+    }
+    d.receipts.filter{it.entry==e.id && !it.excluded}.forEach { receipt->
+        Cell("mail",receipt.title,"Email receipt"){m.go(Page.RECEIPT,receipt.id)}
     }
     PaymentPhotos(m,d,e)
     ActionButton("Save as purchased item","shop"){m.go(Page.OWNED,e.id)}

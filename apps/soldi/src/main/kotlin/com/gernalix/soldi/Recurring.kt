@@ -139,7 +139,16 @@ private fun Cadence.label()=name.lowercase().replaceFirstChar(Char::uppercase)
         return
     }
     if(d.accounts.isEmpty()) {NeedAccount(m);return}
-    val old=d.rules.find{it.id==r.id}
+    val existing=d.rules.find{it.id==r.id}
+    val old=remember(r) { existing ?: r.seed?.let{entry->
+        val pair=d.transferByEntry[entry.id]
+        val source=pair?.let{d.byId.getValue(it.source)} ?: entry
+        source.scheduleAfter(LocalDate.now(),pair,pair?.let{d.byId.getValue(it.target)})
+    } }
+    if(r.seed!=null) {
+        HelpRow("Schedule from payment",HelpKey("recurring.template"))
+        Hint("Check the first date and amounts. Saving keeps the original payment unchanged.")
+    }
     var title by remember {mutableStateOf(old?.title.orEmpty())}
     var kind by remember {mutableStateOf(old?.kind ?: "EXPENSE")}
     var account by remember {mutableStateOf(old?.account ?: d.defaultAccount(m))}
@@ -177,7 +186,7 @@ private fun Cadence.label()=name.lowercase().replaceFirstChar(Char::uppercase)
         Field("Included fee (optional)",fee,numeric=true){fee=it}
     }
     Choose("Repeat",cadence,Cadence.entries.toList(),{it.label()}){cadence=it}
-    DateField("First day",start){start=it;if(old==null) day=it.dayOfMonth.toString()}
+    DateField("First day",start){start=it;if(existing==null) day=it.dayOfMonth.toString()}
     if(cadence==Cadence.MONTHLY) {
         SwitchRow("Last weekday of each month",last){last=it}
         if(!last) Field("Day of month (1–31)",day,numeric=true){day=it}
@@ -207,7 +216,7 @@ private fun Cadence.label()=name.lowercase().replaceFirstChar(Char::uppercase)
             m.save(initial,"Recurring payment saved"){rule(item)}
         }
     }
-    if(old!=null) {
+    if(existing!=null && old!=null) {
         ActionButton(if(old.enabled) "Pause schedule" else "Resume schedule",if(old.enabled) "pause" else "play"){
             m.save(initial,"Recurring payment status changed"){rule(old.copy(enabled=!old.enabled))}
         }

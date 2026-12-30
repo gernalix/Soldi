@@ -137,7 +137,7 @@ def inspect_pool(part):
             parts=owner.removeprefix("L").split("/")
             print("Two-letter constant in external bytecode namespace","/".join(parts[:min(5,len(parts)-1)]))
         need(found==suspects,"Unaccounted two-letter string in bytecode")
-        approved=("Lcom/google/", "Landroidx/", "Lorg/bouncycastle/", "Lcom/android/", "Lkotlin/", "Lj$/")
+        approved=("Lorg/bouncycastle/math/ec/rfc8032/",)
         need(all(owner.startswith(approved) for owner in owners),"Review the external owner of a short identifier")
 
 

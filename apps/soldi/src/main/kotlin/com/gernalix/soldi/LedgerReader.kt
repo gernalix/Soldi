@@ -122,10 +122,10 @@ internal fun ProfileStore.ledger(): Ledger = synchronized(this) {
                 FROM subscriptions ORDER BY renewal_at_ms""") {
                 Subscription(str(0),str(1),dec(2),optional(3),ms(4),ms(5),optional(6),str(7),getInt(8)==1)
             },
-            rows("""SELECT id,title,merchant,amount,currency,purchase_day,received_at_ms,transaction_id,excluded
+            rows("""SELECT id,title,merchant,amount,currency,purchase_day,received_at_ms,transaction_id,excluded,bank_reference,order_number
                 FROM mail_receipts ORDER BY received_at_ms DESC""") {
                 MailReceipt(str(0),str(1),optional(2),dec(3),optional(4),optional(5)?.let(LocalDate::parse)
-                    ?: getLong(6).local().toLocalDate(),optional(7),getInt(8)==1)
+                    ?: getLong(6).local().toLocalDate(),optional(7),getInt(8)==1,optional(9),optional(10))
             },
             rows("SELECT id,name,transaction_id,primary_attachment,archived_at_ms,disposed_at_ms FROM finance_owned_items ORDER BY name") {
                 Owned(str(0),str(1),str(2),optional(3),ms(4),ms(5))

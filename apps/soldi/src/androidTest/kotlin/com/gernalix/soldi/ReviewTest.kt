@@ -201,6 +201,12 @@ class ReviewTest {
         scroll("Metro pass").performClick()
         waitFor("Review possible duplicates")
         shot("07-review")
+        scroll("Linked plan").assertIsDisplayed()
+        ui.onNodeWithContentDescription("Back").performClick()
+        scroll("Green Basket").performClick()
+        ui.onNodeWithText("Related records").performScrollTo().assertIsDisplayed()
+        scroll("Linked receipt").assertIsDisplayed()
+        shot("27-statement")
         ui.onNodeWithContentDescription("Back").performClick()
         ui.onNodeWithContentDescription("Back").performClick()
         scroll("Groceries").performClick()
@@ -209,7 +215,18 @@ class ReviewTest {
         ui.onNodeWithText("Receipt photos").performScrollTo().assertIsDisplayed()
         ui.onNodeWithText("Attach image").performScrollTo()
         shot("09-photos")
+        scroll("Create schedule").performClick()
+        waitFor("Schedule from payment")
+        shot("28-schedule")
         ui.onNodeWithContentDescription("Back").performClick()
+        assertEquals(active.revision,profiles.revision())
+        ui.onNodeWithContentDescription("Back").performClick()
+        scroll("Expense").performClick()
+        ui.onNodeWithTag("payment-title").performTextReplacement("Groce")
+        scroll("Groceries").performClick()
+        ui.onNodeWithTag("amount").assertTextContains("42.8")
+        ui.onNodeWithContentDescription("Back").performClick()
+        assertEquals(active.revision,profiles.revision())
         scroll("Expense").performClick()
         scroll("Save payment").performClick()
         waitFor("Enter a positive amount and a title. Check each item and the instalment count.")
@@ -374,6 +391,18 @@ class ReviewTest {
         val pending=start.banking.current.single{it.title=="Bistro"}
         val metro=start.banking.current.single{it.title=="Metro pass"}
         val newItem=start.banking.current.single{it.title=="Stationery"}
+        val basket=start.banking.current.single{it.title=="Green Basket"}
+        assertEquals(2,start.banking.sources.getValue(basket.key).size)
+        val observedCard=start.banking.observedCards.getValue(basket.external).single()
+        assertTrue(start.banking.sources.getValue(basket.key).all{it.card==observedCard})
+        assertEquals("4826",start.cards.single{it.id==observedCard}.lastFour)
+        val mail=start.receiptOptions(basket).single()
+        assertEquals(basket.receiptKey,mail.bankReference)
+        val monthlyPlan=start.planOptions(metro).single()
+        assertEquals(monthlyPlan.id,start.banking.plans[metro.key])
+        assertThrows(IllegalArgumentException::class.java){
+            profiles.edit(start,"Reject unrelated reference"){linkEvidence(start,newItem,mail.id,monthlyPlan.id)}
+        }
         check(!pending.booked && start.needsReview(metro) && newItem.booked)
         assertThrows(Exception::class.java){profiles.edit(start,"Reject pending"){match(start,pending,null,true)}}
         assertThrows(Exception::class.java){profiles.edit(start,"Review needed"){match(start,metro,null)}}
@@ -382,7 +411,16 @@ class ReviewTest {
         val linked=profiles.ledger()
         assertEquals(start.entries,linked.entries)
         assertThrows(Exception::class.java){profiles.edit(start,"Out of date"){deleted(existing.id,true)}}
-        profiles.edit(linked,"Import booked movement"){match(linked,newItem,null)}
+        profiles.edit(linked,"Unlink receipt only"){linkEvidence(linked,basket,null,null)}
+        val unlinked=profiles.ledger()
+        assertEquals(linked.entries,unlinked.entries)
+        assertNull(unlinked.receipts.single().bankReference)
+        assertEquals(mail.entry,unlinked.receipts.single().entry)
+        profiles.edit(unlinked,"Restore receipt link"){linkEvidence(unlinked,basket,mail.id,null)}
+        val restored=profiles.ledger()
+        assertEquals(start.receipts,restored.receipts)
+        assertEquals(start.banking.plans,restored.banking.plans)
+        profiles.edit(restored,"Import booked movement"){match(restored,newItem,null)}
         val once=profiles.ledger()
         profiles.edit(once,"Second attempt"){match(once,newItem,null)}
         val twice=profiles.ledger()

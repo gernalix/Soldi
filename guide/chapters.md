@@ -44,6 +44,10 @@ Tap Edit to correct the selected payment, then save. A payment matched to a stat
 
 Repeat starts a new entry with a fresh date and independent items. Review every field. It does not carry over photos, reminders, a recurring link or an instalment schedule. For a transfer, Repeat prepares a new pair. Check the saved message and the new entry before recording it again.
 
+For a matched payment, choose View bank movement to check the statement. Tap a linked email receipt to review its details.
+
+Choose Create schedule for future dates or View schedule on payments already linked to a rule.
+
 ## G112 · Delete and recover a transaction
 
 Open the transaction, scroll to Delete transaction and read the confirmation. Delete moves it to Recently deleted and removes it from the balance. Both sides of a transfer move together. The original images stay attached.
@@ -99,6 +103,8 @@ Open Cards from Accounts or More. Tap Add card, give it a name and optionally ch
 The last four digits are enough. Avoid recording the full number. If provided it must have 12 to 19 digits and match any last four entered. Never enter a security code, PIN or password. A plain database export may expose the number.
 
 Tap a card to review its payments or edit its details. The status is a personal label. Changing it does not freeze a real card. Check any bank links before changing accounts. Remove card asks for confirmation. Existing payments remain on their accounts.
+
+An Observed card can come from an older statement. The bank name and last four digits may be the only known details. Verify them before assigning a card to an account.
 
 ## G140 · Move money between accounts
 
@@ -157,6 +163,8 @@ Open Recurring and tap Add recurring payment. Choose expense, income or, with tw
 Choose daily, weekly, monthly or yearly and set First day. For monthly payments, choose a day from 1 to 31 or the last weekday. A short month uses its last valid day when needed. Last weekday skips Saturday and Sunday. It does not check public holidays.
 
 Set an optional last day or a reminder from 0 to 365 days before the payment. Add any details, then save. A schedule creates due dates. Recording the payment is a separate step. Open an existing rule to review posted payments, pause it or resume it.
+
+To start from an existing payment or transfer, open it and choose Create schedule. The suggested first date is in the month after today or after the payment, whichever comes later. Check the day and both transfer amounts if applicable. This keeps the original payment unchanged.
 
 ## G161 · Change, skip or record a due payment
 
@@ -264,6 +272,8 @@ Import JSON or ZIP accepts a compatible local Google Play subscriptions export. 
 
 A known price, period and next renewal can produce an annual estimate and upcoming dates. These are forecasts. They do not charge your account or create posted payments. Changing Active here cannot cancel a subscription with the provider.
 
+When a plan is linked to a bank movement, open it under Linked bank movements. Set or remove these links from the movement in Home banking.
+
 ## G201 · Match an email receipt
 
 In More choose Email receipts. This list uses records in the profile. It does not sign in to a mailbox.
@@ -271,6 +281,8 @@ In More choose Email receipts. This list uses records in the profile. It does no
 Tap Add receipt, enter the receipt title and check the merchant, purchase date, amount and currency. Choose Matching payment to link it to an existing payment in the same currency for the same amount. Check the date and title, especially when amounts repeat. If you are unsure, leave it Unlinked and save.
 
 A receipt link does not change your balance. To hide a receipt open it and choose Exclude receipt. Turn on Show excluded receipts to find it again, then choose Restore receipt.
+
+For a saved bank reference, tap the linked movement to inspect the statement. Set or remove that reference from the movement in Home banking.
 
 ## G240 · Use Home banking offline
 
@@ -296,6 +308,8 @@ Where the bank supplies a suitable booked balance, compare Booked with Local at 
 
 A link selects where to compare entries. It does not copy transactions, merge balances or set an opening amount. Review pending payments and already recorded transactions before reconciling.
 
+Cards in saved statements lists earlier observations. A bank and the last four digits may match more than one card. Check the original before selecting a default.
+
 ## G243 · Link or import one bank movement
 
 Open a bank movement. Check the date, currency, amount and account. Only a dated, booked movement with a nonzero amount is eligible for import. Pending amounts can change. If needed, choose Link account first.
@@ -304,6 +318,8 @@ Look at Existing payments. Soldi looks for the same signed amount and currency o
 
 Use Import as new payment only when the movement is missing. If there are possible duplicates, compare the statement, pending entries and deleted items before selecting This is a separate purchase. Confirming adds one payment. View linked payment opens a previous match. A match is a safeguard, so check the details even when there are no suggestions.
 
+Scroll to Related records for saved documents, receipts and plans when available. They are separate from recording a payment.
+
 ## G244 · Inspect statement history or remove saved data
 
 In Home banking choose History for original statements and balance history. Open a movement to inspect Observed versions. An observation date tells you when information was seen. It can differ from the booking date.
@@ -311,6 +327,8 @@ In Home banking choose History for original statements and balance history. Open
 In Settings, Home banking shows the saved reading and its retrieval time. Use Show this account, Search, status filters and the page controls to review the saved rows without making another bank request. Available and booked balances can differ while payments are pending.
 
 To remove downloaded bank data, disconnect first. Make a protected copy if you may need these statements again. Read the Delete saved bank data prompt and confirm only for the intended profile. Earlier exports remain in their folders. Removing bank data cannot undo a payment already recorded in your local accounts.
+
+Deleting bank data also removes its references to cards, plans and receipts. Local cards, plans, saved receipts and their direct payment links remain.
 
 ## G245 · Resolve a failed or delayed bank reading
 
@@ -485,3 +503,19 @@ A notification requires two successive complete readings that show the same book
 An alert omits account names and amounts. Open Home banking, select the linked account and compare the statement with existing payments. An unchanged difference is announced only once. Use Save minimum to start a new comparison or Turn off alerts to clear the setting.
 
 This choice stays on this device for this profile. Removing saved bank data clears it. A review build without a live service cannot receive new readings.
+
+## G247 · Connect receipts, plans and bank statements
+
+Open a movement in Home banking. Look under Related records when saved documents, receipts or plans are available. Tap a dated row to inspect the saved statement. The row number counts from the beginning of that document. A card label is a clue. Different versions can identify different cards.
+
+Soldi suggests receipts or plans for a booked expense with the same amount and currency. Check the merchant, date and description yourself. A receipt linked to another payment or statement is unavailable. Existing references can appear even if a price has changed.
+
+Choose an Email receipt or Subscription and tap Save references. Select Unlinked to remove that reference. This does not record a payment or remove a direct link between the receipt and a local payment. If several older receipts point to the same movement, you can inspect them individually and the existing links stay in place.
+
+## G115 · Reuse details from a suggested title
+
+Start a new Expense or Income and type part of the title. Typing alone leaves the other fields as they are. Tap a suggested title to use details from your latest payment with that title and direction.
+
+Check the amount, account, currency, category, merchant, store, counterparty, notes and tags. They can replace draft values. The chosen date stays the same. Pick a card if needed. No original files or purchased items are imported from the previous payment.
+
+Tap Save payment to create a new entry or go back to cancel. A deleted entry or a transfer is not used as a suggestion here. Choose Repeat on a payment if you want to copy its purchased items too.

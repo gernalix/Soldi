@@ -83,8 +83,6 @@ internal class BankPull(
         require(remainingChars >= 0)
         val root = JSONObject(reply.json)
         val cache = root.getJSONObject("cache")
-        if (listOf(root,cache).any { it.has("partial_accounts") && it.optJSONArray("partial_accounts")?.length()!=0 })
-            throw BankFailure(BankResult.INCOMPLETE)
         val next = cache.instant("next_refresh_eligible_at")?.let { deadline ->
             eligibleMs = maxOf(eligibleMs ?: 0L, deadline)
             serverDeadline(deadline, reply.serverDateMs, time).also(hold)
@@ -93,6 +91,8 @@ internal class BankPull(
             if (next == null || next <= time) hold(Math.addExact(time, DAY_MS))
             throw BankFailure(BankResult.LIMITED)
         }
+        if (listOf(root,cache).any { it.has("partial_accounts") && it.optJSONArray("partial_accounts")?.length()!=0 })
+            throw BankFailure(BankResult.INCOMPLETE)
         val stamp = cache.instant("fetched_at")
         if (stamp == null || cache.opt("complete") != true || cache.opt("stale") != false ||
             !cache.isNull("last_error") || (referenceMs != null && referenceMs != stamp)) {

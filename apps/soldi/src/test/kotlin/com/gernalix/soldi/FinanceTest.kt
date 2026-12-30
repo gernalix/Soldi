@@ -8,6 +8,37 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class FinanceTest {
+    @Test fun chooseLatestOccurrenceOfTheRightSignWithoutTakingATransferOrDeletedRow(){
+        val e=Entry(id="recent",account="one",title="Cafe",amount=decimal("-1.50"),currency="EUR",atMs=37L,
+            receipt=true,notes="Checked",tags=setOf("Breakfast"))
+        val earlier=e.copy(id="older",atMs=21,account="two")
+        val incoming=e.copy(id="income",atMs=41,amount=decimal("1.50"))
+        val list=listOf(e,incoming,e.copy(id="deleted",atMs=40,deletedMs=45L),e.copy(id="moved",atMs=38),earlier)
+        assertSame(e,list.latestPaymentTemplate("Cafe",false,setOf("moved")))
+        assertSame(incoming,list.latestPaymentTemplate("Cafe",true,setOf("moved")))
+        assertNull(list.latestPaymentTemplate("Cafe bar",false,setOf("moved")))
+        val tied=e.copy(id="winner",account="other")
+        assertSame(tied,listOf(tied,e).latestPaymentTemplate("Cafe",false,emptySet()))
+        assertSame(tied,listOf(e,tied).latestPaymentTemplate("Cafe",false,emptySet()))
+    }
+
+    @Test fun scheduleFromTransferKeepsAmountsAndRestoresTheLongMonthDay() {
+        val today=LocalDate.of(2026,1,31)
+        val sent=Entry(id="a",account="source",title="Exchange",amount=decimal("-10"),currency="EUR",
+            atMs=today.midnight(),tags=setOf("Trip"),notes="Travel")
+        val received=sent.copy(id="b",account="target",currency="DKK",amount=decimal("73.5"))
+        val pair=Transfer(source="a",target="b",quote=decimal("7.5"),fee=decimal("0.2"),feeCurrency="EUR")
+        val next=sent.scheduleAfter(today,pair,received)
+        assertEquals("target",next.target)
+        assertEquals(received.amount,next.received)
+        assertEquals(pair.fee,next.fee)
+        assertEquals(sent.notes,next.notes)
+        assertEquals(sent.tags,next.tags)
+        assertEquals(listOf(LocalDate.of(2026,2,28),LocalDate.of(2026,3,31)),next.dates(today,today.plusMonths(2)))
+        assertNull(sent.scheduleAfter(today).received)
+        assertThrows(IllegalArgumentException::class.java){received.scheduleAfter(today,pair,sent)}
+    }
+
     @Test fun exactDecimalInputAndSplitIncludeRemainders() {
         assertEquals("123.456789012345",decimal("123,456789012345").exact())
         for(bad in listOf("1,234.56","NaN","2E8",".","1.0000000000001","--2")) {

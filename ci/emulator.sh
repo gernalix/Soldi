@@ -91,7 +91,7 @@ adb exec-out run-as "$package" cat cache/review/device.json > "$review/device.js
 jq -e --arg app "$GITHUB_SHA" --arg common "$COMMON_SHA" \
   '.app==$app and .common==$common and .profiles==2 and .originalsVerified==2 and .encrypted and .autoExport and .initialReimportBlocked' \
   "$review/device.json"
-for number in {00..26}; do
+for number in {00..28}; do
   [[ "$(find "$review" -type f -name "$number-*.png" -size +4k | wc -l)" == 1 ]]
 done
-echo '12 instrumentation tests and 27 Android captures with synthetic profiles'
+echo '12 instrumentation tests and 29 Android captures with synthetic profiles'

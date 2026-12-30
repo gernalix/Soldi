@@ -13,14 +13,19 @@ internal data class Statement(
     val amount: BigDecimal, val currency: String, val status: String, val day: LocalDate?, val title: String,
 ) {
     val key get() = external to reference
+    val receiptKey get() = "$external:$reference"
     val booked get() = status == "BOOK" && day != null && amount.signum()!=0
 }
 internal data class HistoricBalance(val external: String, val bank: String, val seenMs: Long, val currency: String,
     val kind: String, val value: BigDecimal, val day: LocalDate?)
+internal data class SourceRow(val document: String, val dateMs: Long, val card: String?, val position: Int)
 internal data class Statements(
     val banks: List<BankAccount>, val history: List<Statement>, val balances: List<HistoricBalance>,
     val mappings: Map<Pair<String,String>,Mapping>, val matches: Map<Pair<String,String>,String>,
     val archives: List<RecordFile>, val fetchedAtMs: Long?,
+    val sources: Map<Pair<String,String>, List<SourceRow>> = emptyMap(),
+    val observedCards: Map<String,List<String>> = emptyMap(),
+    val plans: Map<Pair<String,String>,String> = emptyMap(),
 ) {
     val current = history.distinctBy { it.key }.sortedByDescending { it.day }
     fun mapping(item: Statement) = mappings[item.external to item.currency]
@@ -49,6 +54,15 @@ internal fun SQLiteDatabase.statements() = Statements(
         RecordFile(str(0)+" · "+str(1),str(2),getLong(3))
     },
     one("SELECT fetched_at_ms FROM bank_reading")?.toLong(),
+    rows("""SELECT a.account,e.movement,a.document_id,a.observed_at_ms,e.card_id,e.position
+        FROM bank_archive_entries e JOIN bank_archive a ON e.archive_id=a.id
+        WHERE e.movement IS NOT NULL ORDER BY a.observed_at_ms DESC,e.position""") {
+        (str(0) to str(1)) to SourceRow(str(2),getLong(3),optional(4),getInt(5))
+    }.groupBy({it.first},{it.second}),
+    rows("SELECT account,card_id FROM bank_card_links") { str(0) to str(1) }.groupBy({it.first},{it.second}),
+    rows("SELECT account,movement,subscription_id FROM subscription_matches") {
+        (str(0) to str(1)) to str(2)
+    }.toMap(),
 )
 
 /** Store changes, including pending to booked transitions. No ledger writes in a pull. */
@@ -67,7 +81,10 @@ internal fun SQLiteDatabase.recordBankChanges(atMs: Long) {
 }
 internal fun SQLiteDatabase.eraseBankRecords() {
     val files = rows("SELECT document_id FROM bank_archive") { str(0) }
-    listOf("bank_mapping","bank_matches","statement_history","balance_history","bank_archive").forEach {
+    updateSql("UPDATE mail_receipts SET bank_reference=NULL WHERE bank_reference IS NOT NULL")
+    updateSql("UPDATE subscriptions SET bank_reference=NULL WHERE bank_reference IS NOT NULL")
+    listOf("bank_mapping","bank_matches","statement_history","balance_history","bank_archive",
+        "subscription_matches","bank_card_links").forEach {
         updateSql("DELETE FROM $it")
     }
     files.forEach { ProfileDocuments.remove(this,it) }
@@ -122,4 +139,33 @@ internal fun LedgerWriter.match(snapshot: Ledger, item: Statement, selected: Str
     db.updateSql("INSERT INTO bank_matches VALUES (?,?,?,?)",item.external,item.reference,transaction,
         if (selected==null) "import" else "manual")
     return transaction
+}
+
+internal fun Ledger.receiptOptions(item: Statement) = receipts.filter { record ->
+    record.bankReference==item.receiptKey || (item.booked && item.amount.signum()<0 && !record.excluded &&
+        record.bankReference==null && record.currency==item.currency &&
+        record.amount?.abs()?.compareTo(item.amount.abs())==0 &&
+        (record.entry==null || record.entry==banking.matches[item.key]))
+}
+
+internal fun Ledger.planOptions(item: Statement) = subscriptions.filter { plan ->
+    plan.id==banking.plans[item.key] || (item.booked && item.amount.signum()<0 &&
+        plan.currency==item.currency && plan.amount?.compareTo(item.amount.abs())==0)
+}
+
+/** Replacing a reference never changes the receipt's direct payment or writes to the ledger. */
+internal fun LedgerWriter.linkEvidence(d: Ledger, item: Statement, receipt: String?, plan: String?) {
+    require(d.banking.current.any { it==item })
+    val previous=d.receipts.filter { it.bankReference==item.receiptKey }
+    require(previous.size<=1)
+    if(receipt!=null) require(d.receiptOptions(item).any { it.id==receipt })
+    if(plan!=null) require(d.planOptions(item).any { it.id==plan })
+    if(previous.singleOrNull()?.id!=receipt) {
+        db.updateSql("UPDATE mail_receipts SET bank_reference=NULL WHERE bank_reference=?",item.receiptKey)
+        if(receipt!=null) db.updateSql("UPDATE mail_receipts SET bank_reference=? WHERE id=?",item.receiptKey,receipt)
+    }
+    if(d.banking.plans[item.key]!=plan) {
+        db.updateSql("DELETE FROM subscription_matches WHERE account=? AND movement=?",item.external,item.reference)
+        if(plan!=null) db.updateSql("INSERT INTO subscription_matches VALUES (?,?,?)",plan,item.external,item.reference)
+    }
 }

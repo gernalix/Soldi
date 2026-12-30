@@ -91,6 +91,7 @@ class BankingTest {
             val failure=assertThrows(BankFailure::class.java){pull(partial)}
             assertEquals(BankResult.INCOMPLETE,failure.result)
             assertEquals(i+1,paths.size)
+            assertEquals(now+SIX_HOURS_MS,holds.maxOrNull())
         }
         val missing=replies().also {
             it[0]=it[0].replace("\"currencies\":[\"EUR\"]","\"currencies\":[\"EUR\"],\"balance_types\":[\"ITBD\",\"ITAV\"]")

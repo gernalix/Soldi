@@ -36,10 +36,11 @@ La simulazione esegue anche il ritorno dal backup cifrato in un'area privata tem
 ```sh
 python3 -B tools/migration/convert.py --source "$SOURCE" --source-key "$INPUT_KEY" \
   --identity "$KEY" --out "$PRIVATE/conversione-01" \
+  --verified-dry-run "$PRIVATE/verifica-01/parity.json" \
   --issues "$PRIVATE/problemi-conversione-01.json"
 ```
 
-Verificare codice di uscita zero, READY di backup cifrato, result verified e unresolved vuoto. Confrontare sourceRevisionSha256 con la simulazione e confrontare il digest del file con backupSha256. Se la copia o le scritture sono cambiate, ripetere da una nuova copia in cartelle nuove. Un nuovo cifrato ha casualità e istante propri. A identità e contenuto uguali, le relazioni e i record rimangono stabili.
+Verificare codice di uscita zero, READY di backup cifrato, result verified, matchedDryRun true e unresolved vuoto. Il controllo arresta la conversione prima di READY se la revisione, il prodotto, i profili, le trasformazioni, le esclusioni o i dati verificati differiscono dalla simulazione. Confrontare sourceRevisionSha256 con la simulazione e confrontare il digest del file con backupSha256. Se la copia o le scritture sono cambiate, ripetere da una nuova copia in cartelle nuove. Un nuovo cifrato ha casualità e istante propri. A identità e contenuto uguali, le relazioni e i record rimangono stabili.
 
 ## Confronti e trasformazioni
 
@@ -48,6 +49,7 @@ Verificare codice di uscita zero, READY di backup cifrato, result verified e unr
 * `sourceCounts` elenca le righe originali. `sourceProjection`, `destination` e `restored` confrontano proiezione ammessa, nuova base e lettura dopo decifratura. Confrontano impronte delle righe, saldi decimali per conto e valuta, date, transazioni, gambe, carte, scadenze, tag, ricevute, storico bancario e documenti. Non sommare assieme valute diverse. Le verifiche semantiche personali rimangono indispensabili.
 * Nei database di provenienza gli istanti finanziari sono interi Unix UTC in millisecondi, come createdAtMs nel manifest. Per dati bancari, ricevute e abbonamenti gli istanti ISO richiedono Z o uno scarto esplicito. La precisione oltre il millisecondo viene troncata. Le date civili e le regole restano distinte. Gli istanti operativi nuovi sono interi a 64 bit UTC. I documenti storici mantengono la loro rappresentazione originale quando ammessa.
 * `sourceGeneration` e `backupCreatedAtMs` descrivono la copia. `latestBankReadingMs` descrive la lettura valida per conto e può essere precedente. Il convertitore non aggiorna i conti online. La cache completa, le associazioni e gli archivi `soldi.banking.raw.v1.*` vengono controllati prima della proiezione. Se un originale contiene campi non ammessi, resta nella copia privata e il nuovo documento contiene solo i dati ammessi. Il rapporto distingue conservazione integrale ed esclusioni. Con materiale ambiguo la conversione si interrompe.
+* Per ogni carta riconoscibile nei documenti si riusa la sola corrispondenza tra banca e ultime quattro cifre. Se manca, si registra una sola carta osservata senza numero, conto, stato o scadenza. La voce `maskedCardFromStatement` distingue le aggiunte. Un conflitto di identità blocca il passaggio. Nessuna osservazione imposta una carta predefinita per importare pagamenti.
 * Le immagini di transazioni e righe PHOTO_ITEM sono ricostruite dai BLOB, controllate per byte, ordine e impronta e riscritte a blocchi da 128 KiB. Gli URI originari sono esclusi. Sono portabili opzioni di visualizzazione, alias, dati finanziari delle ricevute e previsioni riconosciute. Consensi, credenziali, sincronizzazione, stato esterno, file non finanziari e archivi generici di altri domini restano fuori. Non viene clonata la cronologia generale di altri domini. Il nuovo profilo registra l'importazione.
 * `transformations`, `exclusions` e i conteggi sono privati, anche quando mancano etichette personali. Il file --issues è scritto esclusivamente in caso di blocco e non sostituisce un file esistente.
 

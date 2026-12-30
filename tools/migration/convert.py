@@ -70,7 +70,7 @@ def write_private(path, data):
         os.fsync(file.fileno())
 
 
-def publish(target, report, backup, checkpoint):
+def publish(target, report, backup, checkpoint, unchanged):
     target.mkdir(mode=0o700, exist_ok=False)
     created = []
     try:
@@ -85,6 +85,7 @@ def publish(target, report, backup, checkpoint):
                 os.fsync(dst.fileno())
             need(digest_file(target / filename) == digest_file(path), "Output verification failed")
             checkpoint("publishing")
+        unchanged()
         with (target / "READY").open("x") as marker:
             created.append(marker.name)
             marker.write("Verified simulation\n" if backup is None else "Verified encrypted backup\n")
@@ -102,13 +103,23 @@ def publish(target, report, backup, checkpoint):
         raise
 
 
-def convert(source, dest, identity, *, source_key=None, dry_run=False, synthetic=False, checkpoint=lambda _: None):
+def convert(source, dest, identity, *, source_key=None, dry_run=False, synthetic=False, checkpoint=lambda _: None,
+            verified_dry_run=None):
     need(sys.version_info >= (3, 11), "Python 3.11 or newer required")
     need(not dest.exists() and not dest.is_symlink() and dest.parent.is_dir(), "A new destination is required")
     need(not dest.resolve().is_relative_to(source.resolve()), "Output must be outside the source")
     need(not identity.is_symlink() and identity.is_file() and identity.stat().st_mode & 0o077 == 0, "Protect the age key with mode 600")
     if source_key:
         need(source_key.is_file() and source_key.stat().st_mode & 0o077 == 0, "Protect the source key with mode 600")
+    baseline = None
+    if verified_dry_run is not None:
+        marker = verified_dry_run.parent / "READY"
+        need(not dry_run and not verified_dry_run.is_symlink() and verified_dry_run.is_file() and
+             not marker.is_symlink() and marker.is_file() and marker.read_text() == "Verified simulation\n",
+             "A complete dry run is required")
+        baseline = parse(verified_dry_run.read_bytes())
+        need(isinstance(baseline, dict) and baseline.get("result") == "simulation" and baseline.get("unresolved") == [],
+             "Invalid dry run")
     product = PRODUCT + (".qa" if synthetic else "")
     public = subprocess.run(["age-keygen", "-y", str(identity.resolve())], stdin=subprocess.DEVNULL,
                             stderr=subprocess.DEVNULL, stdout=subprocess.PIPE, check=False)
@@ -119,6 +130,9 @@ def convert(source, dest, identity, *, source_key=None, dry_run=False, synthetic
         recipient = work / "recipient.txt"
         recipient.write_bytes(public.stdout)
         snapshot = Snapshot(source, work, source_key, synthetic)
+        if baseline is not None:
+            need(baseline.get("sourceRevisionSha256") == snapshot.start and baseline.get("product") == product,
+                 "Source changed since simulation. Start again with a fresh copy")
         checkpoint("snapshot")
         created = time.time_ns() // 1_000_000
         manifest = {"format": int(FORMAT["format"]), "product": product, "createdAtMs": created, "initialImport": True,
@@ -162,13 +176,18 @@ def convert(source, dest, identity, *, source_key=None, dry_run=False, synthetic
                                       "Address books and unrelated data", "External synchronization state"],
                   "transforms": ["Local identifiers", "ISO instants converted to integer UTC milliseconds",
                                  "Civil dates preserved", "128 KiB original file chunks"]}
+        if baseline is not None:
+            def stable(data):
+                return {k:v for k,v in data.items() if k not in ("result", "createdAtMs")}
+            need(stable(baseline) == stable(report), "Projection changed since simulation. Review the new copy")
+            report["matchedDryRun"] = True
         if not dry_run:
             report["backupSha256"] = digest_file(sealed)
         summary = work / "parity.json"
         write_private(summary, report)
         checkpoint("verified")
         snapshot.unchanged()
-        publish(dest, summary, None if dry_run else sealed, checkpoint)
+        publish(dest, summary, None if dry_run else sealed, checkpoint, snapshot.unchanged)
         return report
 
 
@@ -179,6 +198,7 @@ def main():
     parser.add_argument("--identity", required=True, type=Path, help="Hybrid age identity file, never its contents")
     parser.add_argument("--source-key", type=Path, help="Identity file for an encrypted source")
     parser.add_argument("--dry-run", action="store_true", help="Complete the round trip, retain only the private report")
+    parser.add_argument("--verified-dry-run", type=Path, help="Require a matching verified simulation parity.json")
     parser.add_argument("--issues", type=Path, help="Exclusive private file for a blocking diagnostic")
     args = parser.parse_args()
     os.umask(0o077)
@@ -187,7 +207,8 @@ def main():
         raise KeyboardInterrupt
     signal.signal(signal.SIGTERM, interrupted)
     try:
-        convert(args.source, args.out, args.identity, source_key=args.source_key, dry_run=args.dry_run)
+        convert(args.source, args.out, args.identity, source_key=args.source_key, dry_run=args.dry_run,
+                verified_dry_run=args.verified_dry_run)
     except (Exception, KeyboardInterrupt) as error:
         issue = str(error) if isinstance(error, Blocked) else type(error).__name__
         if args.issues and not args.issues.resolve().is_relative_to(args.source.resolve()):
