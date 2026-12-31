@@ -1,12 +1,12 @@
 {
   "version": "1",
   "reviewer": "Codex",
-  "scope": "Resolve only the new Search reservation through the public guide. Preserve the existing reader links and compare the planned field navigation and backup guidance with the last synchronized edition.",
+  "scope": "Bind the four new help targets to the read-only public Search chapter discovered by the anonymous browser. Review the field links, counts, calendar, statement and privacy guidance, and the timing of verified backups against the last synchronized preview.",
   "publicBindingCheck": {
-    "revision": "fc92283eebb1c85c540341ea16c61efeb87e730d",
-    "job": "https://github.com/gernalix/Soldi/actions/runs/52897491471/job/163764028026",
-    "verifiedTopics": 62,
-    "atMs": 1798689531551
+    "revision": "42734dea978f27a54275b818dbc17b5d63ed9652",
+    "job": "https://github.com/gernalix/Soldi/actions/runs/52898882381/job/163768520645",
+    "verifiedTopics": 63,
+    "atMs": 1798690183224
   },
   "topics": {
     "G100": {
@@ -259,7 +259,7 @@
     },
     "G195": {
       "decision": "new",
-      "reason": "Discover the neutral Search reservation in a signed-out browser and prove that its public destination is stable before the app uses it."
+      "reason": "Bind the signed-out destination and review merchant, tag, product and calendar navigation, section counts, profile switching, recent deletions, statement paths and the incomplete coverage warning."
     }
   }
 }

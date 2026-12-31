@@ -364,6 +364,12 @@ class ReviewTest {
         assertEquals(addresses.size,addresses.distinct().size)
         assertTrue(addresses.all { HelpGuide.publicAddress(it) && (it.startsWith(share+"#/") || it.startsWith(share+"/")) })
         assertNotNull(guide.article(overview.uiId)?.url)
+        val fields=guide.articles.getValue("G195")
+        assertTrue(requireNotNull(fields.url) in addresses)
+        for (context in listOf("search.values","search.related","bank.values","transaction.values")) {
+            val action=requireNotNull(guide.resolve(HelpKey(context)))
+            assertEquals(fields.id,guide.article(action.uiId)?.id)
+        }
         assertFalse(HelpGuide.publicAddress("https://example.invalid/s/guide"))
         assertFalse(HelpGuide.publicAddress("https://workflowy.com/"))
         ui.onNodeWithContentDescription("Help for Read Overview").assertIsDisplayed().performClick()
@@ -530,6 +536,7 @@ class ReviewTest {
         assertEquals(tag.key,model.route.values?.selected)
         ui.onNodeWithContentDescription("Help for Find records with the same value").performClick()
         waitFor("On-device guide")
+        ui.onNodeWithText("Open online").assertIsDisplayed()
         shot("31-valuehelp")
         ui.onNodeWithText("Close").performClick()
         assertEquals(added.revision,profiles.revision())

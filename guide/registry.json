@@ -2865,10 +2865,12 @@
         "G247"
       ],
       "dependsOn": [],
-      "nodeId": null,
-      "url": null,
+      "nodeId": "73e74a86-4d6f-45e1-b959-1ff69ccd9762",
+      "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/1ff69ccd9762",
       "state": "active",
-      "staged": true
+      "previousTitles": [
+        "Reserved chapter · G195"
+      ]
     }
   }
 }
