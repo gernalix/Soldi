@@ -315,6 +315,8 @@
         "EVIDENCE",
         "PRICE",
         "GALLERY",
+        "VALUES",
+        "RELATED",
         "CHECKS"
       ]
     },
@@ -370,6 +372,25 @@
       "names": [
         "Gallery",
         "VisualSearch"
+      ]
+    },
+    {
+      "source": "apps/soldi/src/main/kotlin/com/gernalix/soldi/FacetUi.kt",
+      "pattern": "@Composable\\s+(?:(?:override|internal|private|public|protected)\\s+)*fun (?:<T> )?(\\w+)",
+      "names": [
+        "ValueText",
+        "ValueTitle",
+        "ValueSummary",
+        "ValueLine",
+        "ValueTags",
+        "PaymentFields",
+        "PurchaseLine",
+        "OtherValues",
+        "MovementCell",
+        "ValueBrowser",
+        "ResultHeading",
+        "ItemResult",
+        "ValuePages"
       ]
     }
   ],
@@ -812,6 +833,32 @@
       "contexts": [
         "soldi.bank.difference",
         "soldi.bank.difference.permission"
+      ]
+    },
+    {
+      "paths": [
+        "apps/soldi/src/main/kotlin/com/gernalix/soldi/FacetUi.kt",
+        "apps/soldi/src/main/kotlin/com/gernalix/soldi/SoldiFacets.kt",
+        "apps/soldi/src/main/kotlin/com/gernalix/soldi/StatementFields.kt"
+      ],
+      "topics": [
+        "G195",
+        "G100",
+        "G111",
+        "G113",
+        "G180",
+        "G181",
+        "G190",
+        "G240",
+        "G243",
+        "G247",
+        "G350"
+      ],
+      "contexts": [
+        "soldi.search.values",
+        "soldi.search.related",
+        "soldi.bank.values",
+        "soldi.transaction.values"
       ]
     }
   ]

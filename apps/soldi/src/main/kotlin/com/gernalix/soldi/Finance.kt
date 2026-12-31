@@ -155,7 +155,9 @@ internal data class Ledger(
     val stores: Map<String, String>, val categories: List<String>, val tags: List<String>,
     val subscriptions: List<Subscription>, val receipts: List<MailReceipt>, val owned: List<Owned>,
     val documents: List<RecordFile>, val banking: Statements,
+    val facetSources: FacetSources = FacetSources(),
 ) {
+    val facets by lazy { SoldiFacetIndex.build(this) }
     val byId = entries.associateBy { it.id }
     val byAccount = accounts.associateBy { it.id }
     val transferByEntry = transfers.flatMap { listOf(it.source to it, it.target to it) }.toMap()

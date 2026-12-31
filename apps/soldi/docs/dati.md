@@ -18,6 +18,14 @@ Il [convertitore separato](../../../tools/migration/README.md) proietta le fonti
 
 Le controparti possono avere un nome locale. Eliminare rimandi esterni anche dalle ricorrenze. Conservare per contenuto gli allegati del pagamento e quelli dei singoli articoli. Una foto dello scontrino resta facoltativa e indipendente dall’OCR. Il totale addebitato si contabilizza una volta. Le righe di dettaglio non producono movimenti aggiuntivi. Credenziali e autorizzazioni bancarie richiedono una configurazione separata sul dispositivo.
 
+## Campi ripetuti nel profilo attivo
+
+L’indice dei facet si ricava in memoria da una lettura coerente del profilo Soldi. Comprende le transazioni non eliminate, le singole righe degli acquisti e i movimenti bancari salvati, su tutte le date. Non aggiunge colonne, dati ai backup o chiamate di rete. Tornare alla lista dopo una modifica ricalcola i risultati. Il cambio di profilo chiude la navigazione e scarta la cache dei documenti dell’altro profilo.
+
+Un link richiede due occorrenze distinte nello stesso campo. Usare l’identità locale quando esiste e mantenere separati i tipi di campo. Per il testo si uniformano spazi, maiuscole e rappresentazione Unicode. Per le quantità si confrontano decimali esatti. Il pagamento e il movimento riconciliato valgono una sola occorrenza. Ogni riga prodotto vale una, a prescindere dalla quantità. Le tre sezioni della vista possono mostrare lo stesso acquisto e hanno contatori indipendenti. Non sommarli per ottenere il numero di spese.
+
+Per un estratto contano il conto di origine e il riferimento del movimento. Le versioni archiviate non moltiplicano le occorrenze. I campi supplementari provengono soltanto da stringhe descrittive ammesse nella posizione documentata del movimento. Il percorso del campo fa parte della chiave. Non usare importi, saldi, prezzi, identificativi esterni, credenziali, numeri completi di carta o testo OCR come dimensioni di ricerca. Se un originale non si può leggere, indicare la copertura parziale e mantenere accessibile il resto del profilo.
+
 ## Prova di accettazione con dati sintetici
 
 Provare entrate, uscite e un trasferimento con due conti, una ricorrenza e una ricevuta con due foto. Scegliere una ricevuta con righe la cui somma differisce dal totale confermato. Confrontare saldi per valuta, totale effettivo, rapporto fra i due movimenti e impronte degli allegati. Provare anche ad aggiungere una foto a una spesa esistente e verificare che il saldo rimanga invariato.

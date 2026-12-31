@@ -58,7 +58,7 @@ internal fun SQLiteDatabase.validateFinance() {
 }
 
 /** A single read under the profile lock pairs the data with the exact editor revision. */
-internal fun ProfileStore.ledger(): Ledger = synchronized(this) {
+internal fun ProfileStore.ledger(archive: StatementFieldCache? = null): Ledger = synchronized(this) {
     val profile = profiles().active
     val current = revision()
     read(profile.id) {
@@ -82,12 +82,15 @@ internal fun ProfileStore.ledger(): Ledger = synchronized(this) {
             ORDER BY a.created_at_ms,a.id""") {
             Attachment(str(0),str(1),optional(2),str(3),str(4),str(5),getLong(6),str(7)+" "+str(8))
         }.groupBy { it.entry }
+        val identities = mutableMapOf<String,PaymentRefs>()
         val entries = rows("""SELECT t.id,t.account_id,n.name,t.amount,t.currency,t.occurred_at_ms,t.category,c.name,
             s.name,t.counterparty,t.notes,t.card_id,t.reminder_at_ms,t.from_receipt,t.deleted_at_ms,t.recurrence_id,
-            t.occurrence_day,t.instalment_group,t.instalment_no,t.instalment_count FROM finance_transactions t
+            t.occurrence_day,t.instalment_group,t.instalment_no,t.instalment_count,t.title_id,t.chain_id,t.store_id,t.macro_id,m.title
+            FROM finance_transactions t LEFT JOIN finance_macros m ON m.id=t.macro_id
             LEFT JOIN finance_titles n ON n.id=t.title_id LEFT JOIN finance_chains c ON c.id=t.chain_id
             LEFT JOIN finance_stores s ON s.id=t.store_id ORDER BY t.occurred_at_ms DESC,t.id""") {
             val id = str(0)
+            identities[id] = PaymentRefs(optional(20),optional(21),optional(22),optional(23),str(24))
             Entry(id,str(1),str(2),decimal(str(3)),str(4),getLong(5),str(6),str(7),str(8),str(9),str(10),
                 tags[id].orEmpty().toSet(),optional(11),ms(12),getInt(13)==1,lines[id].orEmpty(),
                 attachments[id].orEmpty(),ms(14),optional(15),optional(16)?.let(LocalDate::parse),optional(17),
@@ -110,6 +113,9 @@ internal fun ProfileStore.ledger(): Ledger = synchronized(this) {
             FROM finance_recurrence_overrides""") {
             (str(0) to LocalDate.parse(str(1))) to ExceptionDay(dec(2),dec(3),getInt(4)==1,optional(5))
         }.toMap()
+        val bank = statements()
+        val tagIds = rows("SELECT name,id FROM finance_tags ORDER BY name") { str(0) to str(1) }.toMap()
+        val refs = FacetSources(identities,tagIds)
         Ledger(profile.id,profile.name,current,accounts,cards,entries,transfers,rules,exceptions,
             rows("SELECT month,currency,amount FROM budgets") { Budget(YearMonth.parse(str(0)),str(1),decimal(str(2))) },
             rows("SELECT name,query FROM saved_searches ORDER BY name") { str(0) to str(1) }.toMap(),
@@ -117,7 +123,7 @@ internal fun ProfileStore.ledger(): Ledger = synchronized(this) {
             rows("SELECT id,name FROM finance_products ORDER BY name") { str(0) to str(1) }.toMap(),
             rows("SELECT id,name FROM finance_stores ORDER BY name") { str(0) to str(1) }.toMap(),
             rows("SELECT name FROM categories ORDER BY name") { str(0) },
-            rows("SELECT name FROM finance_tags ORDER BY name") { str(0) },
+            tagIds.keys.toList(),
             rows("""SELECT id,title,amount,currency,renewal_at_ms,expires_at_ms,period,status,confirmed
                 FROM subscriptions ORDER BY renewal_at_ms""") {
                 Subscription(str(0),str(1),dec(2),optional(3),ms(4),ms(5),optional(6),str(7),getInt(8)==1)
@@ -132,6 +138,6 @@ internal fun ProfileStore.ledger(): Ledger = synchronized(this) {
             },
             rows("SELECT name,document_id,saved_at_ms FROM purchase_evidence ORDER BY saved_at_ms DESC") {
                 RecordFile(str(0),str(1),getLong(2))
-            }, statements())
+            }, bank,archive?.read(this,profile.id,bank,refs) ?: refs)
     }
 }

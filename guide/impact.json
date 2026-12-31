@@ -1,7 +1,7 @@
 {
   "version": "1",
   "reviewer": "Codex",
-  "scope": "Bind every context to its signed-out, read-only Workflowy destination. Public cross-links use the relations in the on-device reader. Verify the reader's response to an offline retry in G300 and resolve every packaged UI ID on the emulator.",
+  "scope": "Review repeated fields within the active ledger, item and statement counts, offline navigation and the four new help targets. Retain the published identities and reserve G195 below Search for anonymous verification.",
   "publicBindingCheck": {
     "revision": "c83b245e11d062b21c558cfd15649dd1db8229e9",
     "job": "https://github.com/gernalix/Soldi/actions/runs/52804524065/job/163450248033",
@@ -10,8 +10,8 @@
   },
   "topics": {
     "G100": {
-      "decision": "verified",
-      "reason": "Checked the balance cutoff, included accounts and independent monthly flows."
+      "decision": "updated",
+      "reason": "Distinguish a tap on a matching value from opening a payment by its amount or icon."
     },
     "G101": {
       "decision": "verified",
@@ -30,16 +30,16 @@
       "reason": "Matched the two payment forms, account constraint, validation and confirmation."
     },
     "G111": {
-      "decision": "verified",
-      "reason": "Reviewed copy semantics, repeat exclusions, saved message and statement-linked restrictions."
+      "decision": "updated",
+      "reason": "Show access to repeated details and the difference between selecting a field and editing a payment."
     },
     "G112": {
       "decision": "verified",
       "reason": "Verified paired transfer deletion, timed Undo and durable recovery list."
     },
     "G113": {
-      "decision": "verified",
-      "reason": "Checked line calculations, protected attachments and separation between item sum and posted total."
+      "decision": "updated",
+      "reason": "Explain when the same saved tag appears as a coloured link and how to open it."
     },
     "G114": {
       "decision": "verified",
@@ -114,20 +114,20 @@
       "reason": "Compared chart dimensions with the six absolute monthly totals and derived net flow."
     },
     "G180": {
-      "decision": "verified",
-      "reason": "Compared classification fields with catalogue creation, rename and search routes."
+      "decision": "updated",
+      "reason": "Separate exact field matches from a word search and from editing a category or tag."
     },
     "G181": {
-      "decision": "verified",
-      "reason": "Verified price history by currency, unit price, quantity and selection of the original payment."
+      "decision": "updated",
+      "reason": "Retain access to store search and per-currency price history beside exact record links."
     },
     "G182": {
       "decision": "verified",
       "reason": "Checked ownership, image selector, status transitions and preservation of payment."
     },
     "G190": {
-      "decision": "verified",
-      "reason": "Verified all-word matching over posted rows, item text, account, card and retained photo index."
+      "decision": "updated",
+      "reason": "Document the separate all-date value browser and the tag-only prefix from Search."
     },
     "G191": {
       "decision": "verified",
@@ -146,8 +146,8 @@
       "reason": "Checked manual entry without mailbox access, matching amount, currency and exclusion recovery."
     },
     "G240": {
-      "decision": "verified",
-      "reason": "Compared the Overview, Accounts and Settings routes, read-only status and offline filters."
+      "decision": "updated",
+      "reason": "Show how to open a movement and how to compare its bank or status across the active profile."
     },
     "G241": {
       "decision": "verified",
@@ -158,8 +158,8 @@
       "reason": "Reviewed same-currency associations, optional card selection and time-aligned comparison."
     },
     "G243": {
-      "decision": "verified",
-      "reason": "Checked pending rejection, signed three-day match window, review requirement and persistent import identity."
+      "decision": "updated",
+      "reason": "Distinguish statement navigation from importing or manually linking a booked movement."
     },
     "G244": {
       "decision": "verified",
@@ -222,8 +222,8 @@
       "reason": "Checked raw database import identities, inactive-only new profile and plain export."
     },
     "G350": {
-      "decision": "verified",
-      "reason": "Checked private database, independent opt-ins and browser boundary."
+      "decision": "updated",
+      "reason": "Specify the local scope and absence of financial search parameters from public help links."
     },
     "G351": {
       "decision": "verified",
@@ -250,12 +250,16 @@
       "reason": "Checked opt-in, permission denial, equal consecutive complete readings, independent currencies, deduplication and reset."
     },
     "G247": {
-      "decision": "verified",
-      "reason": "Checked manual reference selection, unlinked state, preserved historical matches and multiple card versions."
+      "decision": "updated",
+      "reason": "Clarify why observations of one movement and default import cards do not create repeated values."
     },
     "G115": {
       "decision": "verified",
       "reason": "Verified selection rather than typing, amount direction, exclusions and independent payment identity."
+    },
+    "G195": {
+      "decision": "new",
+      "reason": "Cover field identity, independent record counts, date and profile scope, grouped results, recovery and statement limits."
     }
   }
 }

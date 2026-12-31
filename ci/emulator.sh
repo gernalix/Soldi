@@ -111,6 +111,7 @@ adb shell wm density reset
 adb shell settings put system font_scale 1.00
 adb shell cmd uimode night no
 run_suite 'ReviewTest#bankMatchingAttachmentsInstalmentsAndStaleWriters' 1
+run_suite 'ReviewTest#repeatedFieldsAreLocalAndNavigateAcrossMonths' 1
 run_suite BankDeviceTest 7
 for name in $(adb shell run-as "$package" ls cache/review | tr -d '\r'); do
   [[ "$name" =~ ^[0-9][0-9]-[a-z]+\.png$ ]] || continue
@@ -121,7 +122,7 @@ jq -e --arg app "$GITHUB_SHA" --arg common "$COMMON_SHA" \
   '.app==$app and .common==$common and .profiles==2 and .originalsVerified==2 and .encrypted and .autoExport and .initialReimportBlocked
    and .tablesPerProfile>=18 and .projectionChecks==2 and .automaticRestoreChecks==2 and .integrityVerified' \
   "$review/device.json"
-for number in {00..28}; do
+for number in {00..34}; do
   [[ "$(find "$review" -type f -name "$number-*.png" -size +4k | wc -l)" == 1 ]]
 done
-echo '12 instrumentation tests and 29 Android captures with synthetic profiles'
+echo '13 instrumentation tests and 35 Android captures with synthetic profiles'

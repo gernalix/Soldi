@@ -69,14 +69,15 @@ internal enum class Page(val help: HelpKey,val label: String,val icon: String="l
     CAMERA(help_CAMERA,"Scan and review","camera"), IMAGE(help_IMAGE,"Original image"), SETTINGS(help_SETTINGS,"Display options","gear"),
     SUBSCRIPTIONS(help_SUBSCRIPTIONS,"Subscriptions","repeat"), SUBSCRIPTION(help_SUBSCRIPTION,"Subscription"), MAIL(help_MAIL,"Email receipts","mail"),
     RECEIPT(help_RECEIPT,"Receipt"), EVIDENCE(help_EVIDENCE,"Documents","file"), PRICE(help_PRICE,"Price history"),
-    GALLERY(help_GALLERY,"Photo gallery","camera"), CHECKS(help_CHECKS,"Balance alerts","notifications")
+    GALLERY(help_GALLERY,"Photo gallery","camera"), CHECKS(help_CHECKS,"Balance alerts","notifications"),
+    VALUES(help_VALUES,"Repeated values","search"), RELATED(help_RELATED,"Matching records","list")
 }
 internal val homeTabs=Page.entries.take(5)
 
 internal data class Route(
     val page: Page, val id: String="", val extra: String="", val seed: Entry?=null, val due: Due?=null,
     val scan: ParsedReceipt?=null, val exchange: RevolutScreenshotParser.Candidate?=null,
-    val source: Uri?=null, val statement: Statement?=null,
+    val source: Uri?=null, val statement: Statement?=null, val values: ValueNavigation?=null,
 )
 
 internal class WalletModel(application: Application) : AndroidViewModel(application) {
@@ -98,6 +99,13 @@ internal class WalletModel(application: Application) : AndroidViewModel(applicat
     val route: Route get() = stack.lastOrNull() ?: Route(tab)
     val root get() = stack.isEmpty()
     private var reload: Job? = null
+    private val archives = StatementFieldCache(java.io.File(host.cacheDir,"verified"))
+    private fun snapshot() = store.ledger(archives).also { it.facets }
+    fun browseValues() = go(Route(Page.VALUES,values=ValueNavigation()))
+    fun related(key: FacetKey) {
+        if (route.values?.selected == key || ledger?.facets?.selected(key) == null) return
+        go(Route(Page.RELATED,values=ValueNavigation(key)))
+    }
 
     private fun clear() { error=null;notice=null;undo=null }
     fun home(page: Page) { if(!busy) { clear();stack.clear();tab=page } }
@@ -135,7 +143,7 @@ internal class WalletModel(application: Application) : AndroidViewModel(applicat
         reload?.cancel()
         reload=viewModelScope.launch {
             try {
-                val data=withContext(Dispatchers.IO) { store.ledger() }
+                val data=withContext(Dispatchers.IO) { snapshot() }
                 show(data)
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_:Exception) {
@@ -158,7 +166,7 @@ internal class WalletModel(application: Application) : AndroidViewModel(applicat
             try {
                 val data = withContext(Dispatchers.IO) {
                     store.edit(snapshot,description,change)
-                    store.ledger()
+                    this@WalletModel.snapshot()
                 }
                 show(data)
                 if(!stay && stack.isNotEmpty()) stack.removeAt(stack.lastIndex)
@@ -298,9 +306,11 @@ class SoldiActivity : ComponentActivity() {
                     key(ledger.profile,route) {
                         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                             val gap=if(maxWidth<355.dp) 12.dp else 17.dp
-                            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal=gap)
+                            if(route.page==Page.VALUES || route.page==Page.RELATED) {
+                                Pages(model,ledger,route,gap)
+                            } else Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal=gap)
                                 .padding(top=5.dp,bottom=24.dp),verticalArrangement=Arrangement.spacedBy(13.dp)) {
-                                Pages(model,ledger,route)
+                                Pages(model,ledger,route,gap)
                             }
                         }
                     }
@@ -311,8 +321,9 @@ class SoldiActivity : ComponentActivity() {
     }
 }
 
-@Composable private fun Pages(m: WalletModel,d: Ledger,r: Route) {
+@Composable private fun Pages(m: WalletModel,d: Ledger,r: Route,gap: Dp) {
     when(r.page) {
+        Page.VALUES,Page.RELATED -> ValuePages(m,d,requireNotNull(r.values),gap)
         Page.OVERVIEW -> Overview(m,d)
         Page.ACCOUNTS -> Accounts(m,d)
         Page.RECURRING -> Recurring(m,d)

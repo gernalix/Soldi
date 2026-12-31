@@ -32,7 +32,8 @@
       "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Payments.kt#PaymentForm",
       "topics": [
         "G113",
-        "G114"
+        "G114",
+        "G195"
       ],
       "since": "1",
       "versions": [
@@ -426,7 +427,8 @@
       "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Catalogue.kt#Catalogue",
       "topics": [
         "G181",
-        "G113"
+        "G113",
+        "G195"
       ],
       "since": "1",
       "versions": [
@@ -908,7 +910,8 @@
       "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Catalogue.kt#Catalogue",
       "topics": [
         "G180",
-        "G190"
+        "G190",
+        "G195"
       ],
       "since": "1",
       "versions": [
@@ -1024,7 +1027,8 @@
       "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/BankingPages.kt#BankingPages",
       "topics": [
         "G243",
-        "G242"
+        "G242",
+        "G195"
       ],
       "since": "1",
       "versions": [
@@ -1275,7 +1279,8 @@
       "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/BankingPages.kt#StatementEvidence",
       "topics": [
         "G247",
-        "G243"
+        "G243",
+        "G195"
       ],
       "since": "1",
       "versions": [
@@ -1566,7 +1571,8 @@
       "topics": [
         "G111",
         "G112",
-        "G150"
+        "G150",
+        "G195"
       ],
       "since": "1",
       "versions": [
@@ -1811,7 +1817,8 @@
       "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Spending.kt#Search",
       "topics": [
         "G190",
-        "G191"
+        "G191",
+        "G195"
       ],
       "since": "1",
       "versions": [
@@ -1827,7 +1834,8 @@
       "topics": [
         "G240",
         "G241",
-        "G242"
+        "G242",
+        "G195"
       ],
       "since": "1",
       "versions": [
@@ -1871,7 +1879,8 @@
       "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/Catalogue.kt#Catalogue",
       "topics": [
         "G181",
-        "G113"
+        "G113",
+        "G195"
       ],
       "since": "1",
       "versions": [
@@ -1893,6 +1902,66 @@
         "1"
       ],
       "state": "active"
+    },
+    {
+      "uiId": 16187,
+      "key": "soldi.search.values",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/FacetUi.kt#ValueBrowser",
+      "topics": [
+        "G195",
+        "G190"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 17231,
+      "key": "soldi.search.related",
+      "type": "screen",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/FacetUi.kt#ValuePages",
+      "topics": [
+        "G195",
+        "G111"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 18407,
+      "key": "soldi.bank.values",
+      "type": "panel",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/FacetUi.kt#OtherValues",
+      "topics": [
+        "G195",
+        "G243"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
+    },
+    {
+      "uiId": 19883,
+      "key": "soldi.transaction.values",
+      "type": "panel",
+      "component": "apps/soldi/src/main/kotlin/com/gernalix/soldi/FacetUi.kt#OtherValues",
+      "topics": [
+        "G195",
+        "G113"
+      ],
+      "since": "1",
+      "versions": [
+        "1"
+      ],
+      "state": "active"
     }
   ],
   "topics": {
@@ -1904,7 +1973,8 @@
         "G101",
         "G110",
         "G120",
-        "G240"
+        "G240",
+        "G195"
       ],
       "dependsOn": [],
       "nodeId": "52404f22-eb14-4634-b710-a66950e2dd2d",
@@ -1979,7 +2049,8 @@
         "G243",
         "G247",
         "G160",
-        "G115"
+        "G115",
+        "G195"
       ],
       "dependsOn": [],
       "nodeId": "2dd636bb-7b78-418d-9384-b6bc978462be",
@@ -2008,7 +2079,8 @@
         "G114",
         "G150",
         "G180",
-        "G181"
+        "G181",
+        "G195"
       ],
       "dependsOn": [],
       "nodeId": "5018c63d-8265-4067-91b2-968a30a10edc",
@@ -2273,7 +2345,8 @@
       "related": [
         "G113",
         "G170",
-        "G191"
+        "G191",
+        "G195"
       ],
       "dependsOn": [],
       "nodeId": "d7e88423-8e00-4a3f-bfb3-d89431c5a96e",
@@ -2286,7 +2359,8 @@
       "order": 181,
       "related": [
         "G113",
-        "G182"
+        "G182",
+        "G195"
       ],
       "dependsOn": [],
       "nodeId": "cc716aa9-d8fb-469e-a99f-865cc12322f5",
@@ -2313,7 +2387,8 @@
       "related": [
         "G191",
         "G112",
-        "G194"
+        "G194",
+        "G195"
       ],
       "dependsOn": [],
       "nodeId": "e156e0fe-66d6-4e55-8da9-46ef2a51d5ba",
@@ -2383,7 +2458,8 @@
         "G242",
         "G243",
         "G244",
-        "G246"
+        "G246",
+        "G195"
       ],
       "dependsOn": [],
       "nodeId": "eed217ef-098e-4ede-bacb-6442e484a4a2",
@@ -2427,7 +2503,8 @@
         "G112",
         "G122",
         "G242",
-        "G247"
+        "G247",
+        "G195"
       ],
       "dependsOn": [],
       "nodeId": "2bdceb97-51ab-4b53-a45e-76a06783cfdc",
@@ -2651,7 +2728,8 @@
         "G241",
         "G331",
         "G332",
-        "G193"
+        "G193",
+        "G195"
       ],
       "dependsOn": [],
       "nodeId": "8c041d3e-7ad0-45a9-ac66-8a7a559516ef",
@@ -2751,7 +2829,8 @@
         "G201",
         "G200",
         "G243",
-        "G244"
+        "G244",
+        "G195"
       ],
       "dependsOn": [],
       "nodeId": "4783823c-f266-49b5-8f9e-3903c18e1e51",
@@ -2771,6 +2850,25 @@
       "nodeId": "d1869af4-fe4a-4663-9cdf-1391fd97868f",
       "url": "https://workflowy.com/s/soldi-user-guide/5MmKZV3sVekceFQ3#/1391fd97868f",
       "state": "active"
+    },
+    "G195": {
+      "key": "guide.values",
+      "parent": "G190",
+      "order": 195,
+      "related": [
+        "G190",
+        "G111",
+        "G113",
+        "G180",
+        "G181",
+        "G243",
+        "G247"
+      ],
+      "dependsOn": [],
+      "nodeId": null,
+      "url": null,
+      "state": "active",
+      "staged": true
     }
   }
 }

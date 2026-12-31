@@ -185,7 +185,7 @@ def package(pattern,personal):
         need(not any(int(suite.get(metric,"0")) for metric in ("skipped","failures","errors")),"Incomplete tests")
         names.add(suite.get("name","").split(".")[-1])
         count+=int(suite.get("tests","0"))
-    need({"FinanceTest","BankingTest"}<=names and count>0,"Missing financial or banking tests")
+    need({"FinanceTest","BankingTest","SoldiFacetIndexTest"}<=names and count>=7,"Missing financial or banking tests")
     print(tested,count,"JVM tests passed,",variant,"package, manifest and variant checks passed")
 
 

@@ -18,7 +18,8 @@ internal data class Statement(
 }
 internal data class HistoricBalance(val external: String, val bank: String, val seenMs: Long, val currency: String,
     val kind: String, val value: BigDecimal, val day: LocalDate?)
-internal data class SourceRow(val document: String, val dateMs: Long, val card: String?, val position: Int)
+internal data class SourceRow(val document: String, val dateMs: Long, val card: String?, val position: Int,
+    val bank: String = "", val kind: String = "", val digest: String = "")
 internal data class Statements(
     val banks: List<BankAccount>, val history: List<Statement>, val balances: List<HistoricBalance>,
     val mappings: Map<Pair<String,String>,Mapping>, val matches: Map<Pair<String,String>,String>,
@@ -54,10 +55,12 @@ internal fun SQLiteDatabase.statements() = Statements(
         RecordFile(str(0)+" · "+str(1),str(2),getLong(3))
     },
     one("SELECT fetched_at_ms FROM bank_reading")?.toLong(),
-    rows("""SELECT a.account,e.movement,a.document_id,a.observed_at_ms,e.card_id,e.position
+    rows("""SELECT a.account,e.movement,a.document_id,a.observed_at_ms,e.card_id,e.position,
+            a.bank,a.kind,hex(d.digest)
         FROM bank_archive_entries e JOIN bank_archive a ON e.archive_id=a.id
+        JOIN local_documents d ON d.id=a.document_id
         WHERE e.movement IS NOT NULL ORDER BY a.observed_at_ms DESC,e.position""") {
-        (str(0) to str(1)) to SourceRow(str(2),getLong(3),optional(4),getInt(5))
+        (str(0) to str(1)) to SourceRow(str(2),getLong(3),optional(4),getInt(5),str(6),str(7),str(8))
     }.groupBy({it.first},{it.second}),
     rows("SELECT account,card_id FROM bank_card_links") { str(0) to str(1) }.groupBy({it.first},{it.second}),
     rows("SELECT account,movement,subscription_id FROM subscription_matches") {

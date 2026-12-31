@@ -22,6 +22,7 @@ import com.gernalix.common.settings.HelpKey
 import com.gernalix.common.settings.SettingsActivity
 import com.gernalix.common.settings.SettingsApplication
 import com.gernalix.common.storage.EpochMillis
+import com.gernalix.common.storage.ProfileDocuments
 import java.io.File
 import java.math.BigDecimal
 import java.security.MessageDigest
@@ -411,6 +412,135 @@ class ReviewTest {
         ui.onNodeWithTag("amount").performImeAction()
         scroll("Save payment").assertIsDisplayed()
         shot("22-compactform")
+        ui.onNodeWithContentDescription("Back").performClick()
+        ui.onNodeWithContentDescription("Search").performClick()
+        scroll("Repeated values").performClick()
+        waitFor("Find a value or field")
+        ui.onNodeWithTag("value-list").assertIsDisplayed()
+        shot("34-compactvalues")
+    }
+
+    @Test fun repeatedFieldsAreLocalAndNavigateAcrossMonths() {
+        val start=profiles.ledger()
+        val model=ui.activity.wallet
+        val wallet=Account(name="Market wallet",currency="EUR")
+        val today=EpochMillis.now().local().toLocalDate()
+        fun beans()=Purchase(name="Coffee beans",quantity=BigDecimal("2.00"),price=BigDecimal("4.25"))
+        val recent=Entry(account=wallet.id,title="Saturday basket",amount=BigDecimal("-12.50"),currency="EUR",
+            atMs=today.midnight(),merchant="Corner Grocer",store="Riverside",category="Food",
+            tags=setOf("Weekend","One visit"),notes="Collect at the side door",
+            lines=listOf(beans(),Purchase(name="Olive bread",quantity=BigDecimal.ONE,price=BigDecimal("4"))))
+        val older=recent.copy(id=newId(),title="Coffee refill",amount=BigDecimal("-8.50"),
+            atMs=today.minusMonths(2).midnight(),tags=setOf("Weekend"),notes="",lines=listOf(beans()))
+        val basket=start.banking.current.single{it.title=="Green Basket"}
+        val metro=start.banking.current.single{it.title=="Metro pass"}
+        assertEquals(basket.external,metro.external)
+        val page="""{"transactions":[
+            {"payment_method":"Contactless","creditor":{"name":"Sample label"},"token":"Hidden value","title":"4000 0000 0000 0001"},
+            {"payment_method":"Contactless","debtor":{"name":"Sample label"},"token":"Hidden value","title":"4000 0000 0000 0001"}
+        ]}"""
+        profiles.edit(start,"Synthetic repeated fields"){
+            account(wallet)
+            payment(older)
+            payment(recent)
+            val doc=page.byteInputStream().use { ProfileDocuments.add(db,"sample.json","application/json",it) }
+            val id=newId()
+            db.updateSql("INSERT INTO bank_archive VALUES(?,?,?,?,?,?)",id,basket.external,basket.bank,
+                "transactions_page",nowMs,doc.id)
+            listOf(basket,metro).forEachIndexed { pos,row ->
+                db.updateSql("INSERT INTO bank_archive_entries VALUES(?,?,?,?)",id,pos,row.reference,null)
+            }
+        }
+        val added=profiles.ledger()
+        refresh(added)
+        val data=requireNotNull(model.ledger)
+        assertFalse(data.facetSources.incomplete)
+        val index=data.facets
+        val method=index.browse("Contactless").single()
+        assertEquals(2,index.count(method.key))
+        assertEquals("payment_method",method.key.path)
+        val bankResult=index.matching(method.key)
+        assertEquals(setOf(basket.key,metro.key),bankResult.bank.map{it.key}.toSet())
+        assertEquals(2,bankResult.payments.size)
+        assertEquals(2,bankResult.lines.size)
+        assertTrue(data.facetSources.archive.values.flatten().none{it.label.contains("Hidden") || it.label.contains("4000")})
+        assertTrue(index.browse("Sample label").isEmpty())
+        val tag=index.browse("#weekend").single()
+        val matches=index.matching(tag.key)
+        assertEquals(listOf(recent.id,older.id),matches.payments.map{it.id})
+        assertEquals(3,matches.lines.size)
+        assertTrue(matches.bank.isEmpty())
+        assertEquals(2,index.matching(index.browse("Coffee beans").single().key).lines.size)
+        ui.runOnIdle { model.openTransaction(recent.id) }
+        waitFor("Saturday basket")
+        ui.onNodeWithText("#One visit").assertHasNoClickAction()
+        scroll("#Weekend").assertIsDisplayed()
+        shot("29-links")
+        scroll("Corner Grocer").performClick()
+        waitFor("Matching records")
+        ui.onNodeWithTag("group-list").assertTextContains("2")
+        ui.onNodeWithTag("matching-list").performScrollToNode(hasTestTag("group-shop"))
+        ui.onNodeWithTag("group-shop").assertTextContains("3")
+        shot("30-related")
+        ui.onNodeWithTag("matching-list").performScrollToIndex(0)
+        ui.onNodeWithTag("group-list").performClick()
+        ui.onNodeWithTag("matching-list").performScrollToNode(hasText("Olive bread"))
+        select("Olive bread")
+        waitFor("Saturday basket")
+        assertEquals(recent.id,model.route.id)
+        ui.onNodeWithContentDescription("Back").performClick()
+        waitFor("Matching records")
+        assertTrue("Transactions" in requireNotNull(model.route.values).closed)
+        ui.onNodeWithContentDescription("Back").performClick()
+        scroll("#Weekend").performClick()
+        waitFor("Matching records")
+        assertEquals(tag.key,model.route.values?.selected)
+        ui.onNodeWithContentDescription("Help for Find records with the same value").performClick()
+        waitFor("On-device guide")
+        shot("31-valuehelp")
+        ui.onNodeWithText("Close").performClick()
+        assertEquals(added.revision,profiles.revision())
+        ui.runOnIdle { model.home(Page.OVERVIEW) }
+        ui.onNodeWithContentDescription("Search").performClick()
+        scroll("Repeated values").performClick()
+        waitFor("Find a value or field")
+        shot("32-values")
+        ui.onNodeWithTag("value-query").performTextReplacement("#wee")
+        select("#Weekend")
+        waitFor("Matching records")
+        assertEquals(tag.key,model.route.values?.selected)
+        ui.onNodeWithContentDescription("Back").performClick()
+        ui.onNodeWithTag("value-query").assertTextContains("#wee").performTextReplacement("Contactless")
+        select("Contactless")
+        waitFor("Matching records")
+        ui.onNodeWithTag("group-list").performClick()
+        ui.onNodeWithTag("group-shop").performClick()
+        ui.onNodeWithTag("matching-list").performScrollToNode(hasTestTag("group-bank"))
+        ui.onNodeWithTag("group-bank").assertTextContains("2")
+        shot("33-movements")
+        ui.onNodeWithTag("matching-list").performScrollToNode(hasText("Green Basket"))
+        select("Green Basket")
+        waitFor("View linked payment")
+        scroll("Contactless").performClick()
+        assertEquals(method.key,model.route.values?.selected)
+        assertEquals(added.revision,profiles.revision())
+        ui.runOnIdle { model.related(tag.key) }
+        profiles.edit(added,"Hide one purchase"){ deleted(older.id,true) }
+        refresh(profiles.ledger())
+        waitFor("This value is no longer repeated in this profile.")
+        profiles.edit(profiles.ledger(),"Restore one purchase"){ deleted(older.id,false) }
+        refresh(profiles.ledger())
+        ui.onNodeWithTag("group-list").assertTextContains("2")
+        profiles.switchTo(profiles.profiles().all.single{it.name=="Studio"}.id)
+        refresh(profiles.ledger())
+        assertTrue(model.root)
+        assertNull(model.route.values)
+        assertTrue(requireNotNull(model.ledger).facets.browse("#weekend").isEmpty())
+        assertTrue(requireNotNull(model.ledger).facetSources.archive.isEmpty())
+        profiles.switchTo(added.profile)
+        refresh(profiles.ledger())
+        assertEquals(2,requireNotNull(model.ledger).facets.count(tag.key))
+        println("Verified repeated fields, local profile, cross-month links, privacy, deduplication, navigation and refresh")
     }
 
     @Test fun bankMatchingAttachmentsInstalmentsAndStaleWriters() {

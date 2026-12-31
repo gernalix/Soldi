@@ -58,6 +58,8 @@ import kotlinx.coroutines.*
         Page.PRICE -> {
             val product=d.products[r.id] ?: return
             Heading(product,"Edit"){m.go(Page.RENAME,r.id,"Product")}
+            val repeated=field(FacetKind.PRODUCT,product,r.id)
+            if(repeated!=null && d.facets.isLink(repeated)) ActionButton("Matching records","list"){ m.related(repeated.key) }
             val lines=d.posted.flatMap{e->e.lines.filter{it.product==r.id}.map{e to it}}
             lines.groupBy{it.first.currency}.forEach { (currency,matches)->
                 Pane(true) {
@@ -142,11 +144,21 @@ import kotlinx.coroutines.*
                     "Category" -> e.category==name
                     "Tag" -> name in e.tags
                     "Product" -> e.lines.any{it.product==key}
-                    else -> e.store==name
+                    else -> d.facetSources.payments[e.id]?.store==key
                 }}
+                val value=when(type){
+                    "Category" -> field(FacetKind.CATEGORY,name,name)
+                    "Tag" -> field(FacetKind.TAG,name,d.facetSources.tags[name] ?: name)
+                    "Product" -> field(FacetKind.PRODUCT,name,key)
+                    else -> field(FacetKind.STORE,name,key)
+                }
                 Row(verticalAlignment=Alignment.CenterVertically) {
                     Box(Modifier.weight(1f)) {
-                        Cell(if(type=="Product" || type=="Store") "shop" else "tag",name,"${items.size} transactions",split=split){
+                        Cell(if(type=="Product" || type=="Store") "shop" else "tag",name,split=split,
+                            fields={
+                                ValueTitle(m,d,value?.display ?: name,value)
+                                Hint("${items.size} transactions")
+                            }){
                             if(type=="Product") m.go(Page.PRICE,key) else m.go(Page.SEARCH,name)
                         }
                     }

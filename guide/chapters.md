@@ -4,7 +4,7 @@ Start on Overview. The green card shows your available balance in one currency. 
 
 Income and Expenses cover the selected month. Transfers between your accounts are left out. A future entry can appear in the month before it affects the available balance. To hide it, open More, then Display options.
 
-Tap Expense or Income to record a payment. Tap a row to check its details. The magnifying glass searches the profile. Home banking opens saved statements. The gear opens Settings.
+Tap Expense or Income to record a payment. Tap an underlined value to find other records with the same field. Tap the amount or icon to open the transaction. The magnifying glass searches the profile. Home banking opens saved statements. The gear opens Settings.
 
 ## G101 · Choose a month and currency
 
@@ -38,7 +38,7 @@ Tap Add details and items for merchant, store, counterparty, tags, notes, items,
 
 ## G111 · Check, edit or repeat a payment
 
-Open a transaction to see the account, amount, date and details. A transfer shows both accounts and amounts. Scroll for items, originals, instalments and links.
+Open a transaction to see the account, amount, date and details. A transfer shows both accounts and amounts. Scroll for items, originals, instalments and links. Tap an underlined field or a coloured tag to compare matching records. More details includes the currency, receipt status and any available statement details.
 
 Tap Edit to correct the selected payment, then save. A payment matched to a statement must keep the same account, currency and amount. If a form has gone out of date, reopen the entry and check its latest state before trying again.
 
@@ -58,7 +58,7 @@ Profile deletion and full database replacement have a separate undo control in S
 
 ## G113 · Add details, items and tags
 
-In a payment, tap Add details and items. Enter a merchant, store, counterparty or notes as needed. Separate tags with commas. Suggestions reuse names already in this profile.
+In a payment, tap Add details and items. Enter a merchant, store, counterparty or notes as needed. Separate tags with commas. Suggestions reuse names already in this profile. For example, enter Weekend on two payments. Save both, open either one and tap the coloured #Weekend tag to see the pair.
 
 Under Purchased items, tap Add item. Enter the product, a positive quantity and its unit price. Add another row for each different item. The bin icon removes a row. A row with an original attached is protected.
 
@@ -220,15 +220,15 @@ Tap More, then Categories and tags. Choose Category or Tag. Filter by name and u
 
 Each payment has one category. Tags can overlap. For example, a payment in Food can also carry Weekend and Travel. Use a comma to separate tags when entering the payment.
 
-Tap a name to start a text search. For an exact category or tag filter, open Filters and saved searches and choose the matching field.
+Tap an underlined category or a coloured tag to see exact matches across all dates. Tap the rest of the row to start a text search. For a narrower search, open Filters and saved searches and choose the matching field.
 
 ## G181 · Compare products, stores and unit prices
 
 In More open Products and stores, then choose Product or Store. Search the list, tap Add for a new name or use the edit icon to rename an entry. Renaming a product also updates its linked item names.
 
-Tap a product to see its lowest and highest recorded unit prices and total quantity. Different currencies have separate figures. Tap a purchase to inspect the payment. Check that the quantities use comparable units before comparing prices.
+Tap an underlined product or store name for matching records. Tap the rest of a product row to see its lowest and highest recorded unit prices and total quantity. Choose Matching records there to see repeat purchases. Different currencies have separate figures. Tap a purchase to inspect the payment. Check that the quantities use comparable units before comparing prices.
 
-Tap a store to look for related transactions. A store can be different from the merchant. In a payment, enter the store in Add details and items and choose a suggestion to reuse the same spelling.
+Tap the rest of a store row to search for its name. A store can be different from the merchant. In a payment, enter the store in Add details and items and choose a suggestion to reuse the same spelling.
 
 ## G182 · Keep a purchased item
 
@@ -245,6 +245,8 @@ Tap the magnifying glass or choose Search under More. Enter a title, category, a
 Use several words to narrow the results. Each word must appear somewhere in the transaction's details. Letter case does not matter. Select All, Expense, Income or Transfer and tap a result to inspect it.
 
 If a record is missing, clear the filters, check the active profile and look in Recently deleted. Bank movements have their own search in Home banking.
+
+Choose Repeated values to compare records that share one field across all dates. Try entering a merchant name or # to see your repeated tags. This list is independent of your saved search filters.
 
 Photo gallery lets you browse images independently. Use Find an object there for a separate, optional visual search.
 
@@ -288,7 +290,7 @@ For a saved bank reference, tap the linked movement to inspect the statement. Se
 
 Open Home banking from Overview, Accounts or More. The page shows the time of the last complete reading, linked banks and saved movements. A blank page on first use means no statements have been saved. You can still manage local accounts.
 
-Filter offline movements by text, bank account or status. Booked entries have been posted by the bank. Pending amounts may change. Unlinked helps find movements still to review. Tap a row to compare it with your ledger.
+Filter offline movements by text, bank account or status. Booked entries have been posted by the bank. Pending amounts may change. Unlinked helps find movements still to review. Tap a movement's amount or icon to compare it with your ledger. Tap an underlined bank name or status to see every matching record in this profile.
 
 Access and refresh opens Home banking in Settings. The review build has no live bank service configured. Existing statements remain available offline. Reading a statement cannot move money or change the opening balances you entered.
 
@@ -317,6 +319,8 @@ Open a bank movement. Check the date, currency, amount and account. Only a dated
 Look at Existing payments. Soldi looks for the same signed amount and currency on that account within three days. If a row describes the same purchase, select it and confirm the link. The existing payment stays unchanged. If it is in Recently deleted, recover the original.
 
 Use Import as new payment only when the movement is missing. If there are possible duplicates, compare the statement, pending entries and deleted items before selecting This is a separate purchase. Confirming adds one payment. View linked payment opens a previous match. A match is a safeguard, so check the details even when there are no suggestions.
+
+Look under More details for other fields, such as currency and a repeated payment method from saved statements. Tapping an underlined value shows matches without importing or linking a movement.
 
 Scroll to Related records for saved documents, receipts and plans when available. They are separate from recording a payment.
 
@@ -446,6 +450,8 @@ Replace active database requires the same profile identity and replaces only the
 
 Profiles, images and history live in this app's private storage. Android cloud backup is disabled. A previous set of profiles can stay locally for undo. Avoid clearing app data or uninstalling while you depend on it.
 
+Repeated values uses saved records from the active profile on this device. Switching profiles closes the list. Opening the public guide sends no search terms or payment details with the link.
+
 Manual entry works offline. Optional connections start off. Read each consent before enabling it. Service availability depends on the build. Bank access, automatic reading, balance alerts, reminders and backup monitoring have separate controls. A copied database does not grant those permissions on a new device.
 
 A file provider may sync chosen exports online. The public guide opens through your browser or a compatible app, which may keep browsing history. No account login is required for help. Keep screenshots, recovery keys, access details and financial records private.
@@ -506,7 +512,7 @@ This choice stays on this device for this profile. Removing saved bank data clea
 
 ## G247 · Connect receipts, plans and bank statements
 
-Open a movement in Home banking. Look under Related records when saved documents, receipts or plans are available. Tap a dated row to inspect the saved statement. The row number counts from the beginning of that document. A card label is a clue. Different versions can identify different cards.
+Open a movement in Home banking. Look under Related records when saved documents, receipts or plans are available. Tap a dated row to inspect the saved statement. The row number counts from the beginning of that document. A card label is a clue. Different versions can identify different cards. Repeated values counts one movement even if several versions of a statement include it. A default card for imports alone does not establish which card was used.
 
 Soldi suggests receipts or plans for a booked expense with the same amount and currency. Check the merchant, date and description yourself. A receipt linked to another payment or statement is unavailable. Existing references can appear even if a price has changed.
 
@@ -519,3 +525,17 @@ Start a new Expense or Income and type part of the title. Typing alone leaves th
 Check the amount, account, currency, category, merchant, store, counterparty, notes and tags. They can replace draft values. The chosen date stays the same. Pick a card if needed. No original files or purchased items are imported from the previous payment.
 
 Tap Save payment to create a new entry or go back to cancel. A deleted entry or a transfer is not used as a suggestion here. Choose Repeat on a payment if you want to copy its purchased items too.
+
+## G195 · Find records with the same value
+
+Open Search and choose Repeated values. Type a value or field name, such as Merchant. Enter # to see only repeated tags, or #week to narrow the list. Tap a result. You can also tap an underlined value or a coloured tag on a saved record.
+
+Soldi checks all dates in the active profile. It looks for the same value in the same field on at least two records. A store and a merchant with the same name stay separate. A single use stays plain. Each purchased item counts as a line, so buying three units on one line counts once.
+
+For example, tap a store you visited twice. Transactions shows both payments. Purchased items includes the items on those payments. Tap a repeated product instead to see just its lines and the payments that contain them. Bank movements shows matching statements, including movements linked to those payments.
+
+Each section has its own count. Tap a heading to fold or reopen it. The same purchase can appear in more than one section. A payment and its linked bank movement count once in Repeated values, even if the statement was saved several times. These counts do not change balances.
+
+Tap an amount or icon to open a record. Tap another underlined field to compare a different value. Back returns to the previous list. Recently deleted payments are left out. A saved bank movement may still be available. If a value stops repeating after a change, browse other values or recover the missing payment.
+
+More details can show repeated descriptions from saved statements. A field such as the payment method must recur in the same place in two movements. If Soldi cannot read a saved statement, the list warns you and keeps the available matches. Viewing results works offline and never creates payments or bank links.

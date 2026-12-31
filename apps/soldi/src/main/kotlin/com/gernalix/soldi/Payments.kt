@@ -202,13 +202,14 @@ internal fun String.addTag(value: String) = (tagSet()+value).joinToString(", ")
 @Composable internal fun DetailPayment(m:WalletModel,d:Ledger,id:String) {
     val e=d.byId[id] ?: return Empty("list","This entry is unavailable in this profile.")
     val pair=d.transferByEntry[e.id]
+    val fields=d.facets.payment(e)
     val deleted=e.deletedMs!=null
     var remove by remember { mutableStateOf(false) }
     Pane(true) {
         Row(horizontalArrangement=Arrangement.spacedBy(10.dp),verticalAlignment=Alignment.CenterVertically) {
             Stamp(if(pair==null) e.icon() else "repeat")
             Column {
-                Text(e.label,fontSize=20.sp,fontWeight=FontWeight.Bold)
+                ValueTitle(m,d,e.label,fields.paymentTitle(e),large=true)
                 Text(e.atMs.displayTime(),style=MaterialTheme.typography.bodyMedium)
             }
         }
@@ -221,21 +222,16 @@ internal fun String.addTag(value: String) = (tagSet()+value).joinToString(", ")
         return
     }
     Pane {
-        PairLine("Account",d.accountLabel(e.account))
-        PairLine("Type",if(pair!=null) "Transfer" else if(e.amount.signum()>0) "Income" else "Expense")
-        listOf("Category" to e.category,"Merchant" to e.merchant,"Store" to e.store,
-            "Counterparty" to e.counterparty,"Tags" to e.tags.joinToString(", "),"Notes" to e.notes)
-            .forEach { (key,value)->if(value.isNotBlank()) PairLine(key,value) }
-        d.cards.find{it.id==e.card}?.let{PairLine("Card",it.label)}
+        PaymentFields(m,d,e,fields)
         e.reminderMs?.let { PairLine("Reminder",it.displayTime()) }
         e.occurrence?.let { PairLine("Occurrence",it.display()) }
         if(e.id in d.banking.matches.values) Hint("Linked to a bank statement")
         if(pair!=null) {
             val a=d.byId.getValue(pair.source)
             val b=d.byId.getValue(pair.target)
-            PairLine("From",d.accountLabel(a.account))
+            ValueLine(m,d,d.facets.payment(a).firstField(FacetKind.ACCOUNT),"From",d.accountLabel(a.account))
             PairLine("Debited",a.amount.abs().money(a.currency))
-            PairLine("To",d.accountLabel(b.account))
+            ValueLine(m,d,d.facets.payment(b).firstField(FacetKind.ACCOUNT),"To",d.accountLabel(b.account))
             PairLine("Received",b.amount.money(b.currency))
             pair.quote?.let{PairLine("Quoted rate",it.editText())}
             PairLine("Effective rate",pair.effective(a.amount,b.amount).editText())
@@ -259,13 +255,14 @@ internal fun String.addTag(value: String) = (tagSet()+value).joinToString(", ")
     if(e.lines.isNotEmpty()) {
         Heading("Purchased items")
         Pane {
-            e.lines.forEach { line->PairLine(line.name+" × "+line.quantity.editText(),(line.quantity*line.price).money(e.currency)) }
+            e.lines.forEach { line -> PurchaseLine(m,d,e,line) }
             HorizontalDivider(color=thin)
             PairLine("Items total",e.linesTotal.money(e.currency))
             PairLine("Confirmed total",e.amount.abs().money(e.currency))
             if(e.linesTotal.compareTo(e.amount.abs())!=0) Hint("Only the confirmed total is posted.")
         }
     }
+    OtherValues(m,d,fields,bank=false)
     d.banking.current.firstOrNull{d.banking.matches[it.key]==e.id}?.let{movement->
         ActionButton("View bank movement","bank"){m.go(Route(Page.STATEMENT,statement=movement))}
     }

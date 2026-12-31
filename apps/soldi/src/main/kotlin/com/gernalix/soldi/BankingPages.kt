@@ -93,15 +93,17 @@ import kotlinx.coroutines.*
             val item=data.current.singleOrNull { it.key==r.statement?.key }
                 ?: return Empty("bank","This movement is no longer available.")
             val mapping=data.mapping(item)
+            val fields=d.facets.movement(item).fields
             val linked=data.matches[item.key]?.let{d.byId[it]}
             Pane(true) {
-                Text(item.title.ifBlank{item.bank},fontWeight=FontWeight.Bold,fontSize=20.sp)
+                ValueTitle(m,d,item.title.ifBlank{item.bank},fields.firstField(if(item.title.isBlank()) FacetKind.BANK else FacetKind.DESCRIPTION),large=true)
                 FitAmount(item.amount.money(item.currency,true),30,modifier=Modifier.fillMaxWidth())
-                PairLine("Bank",item.bank)
-                PairLine("Status",item.status.statusName())
+                ValueLine(m,d,fields.firstField(FacetKind.BANK))
+                ValueLine(m,d,fields.firstField(FacetKind.STATUS))
                 PairLine("Booking date",item.day?.display() ?: "Unknown")
                 PairLine("First observed",item.seenMs.displayTime())
-                if(mapping!=null) PairLine("Local",d.accountLabel(mapping.account))
+                if(mapping!=null) ValueLine(m,d,fields.firstOrNull { it.key==FacetKey(FacetKind.ACCOUNT,"id:"+mapping.account) },
+                    "Local",d.accountLabel(mapping.account))
             }
             when {
                 linked!=null -> {
@@ -154,6 +156,7 @@ import kotlinx.coroutines.*
                 }
             }
             StatementEvidence(m,d,item)
+            OtherValues(m,d,fields,bank=true)
             Heading("Observed versions")
             Collection(data.history.filter{it.key==item.key},"No versions."){version,split->
                 Cell("history",version.status.statusName(),version.seenMs.displayTime(),version.amount.money(version.currency,true),split=split)
@@ -212,10 +215,8 @@ import kotlinx.coroutines.*
                     when(kind){"Booked"->item.booked;"Pending"->item.status=="PDNG";"Unlinked"->item.key !in data.matches;else->true}
                 }
                 Collection(filtered,"No matching bank movements."){ item,split->
-                    val status=when { item.key in data.matches->"Linked";item.booked->"Review";item.status=="PDNG"->"Pending";else->item.status.statusName() }
-                    val label=listOfNotNull(item.bank,item.day?.display(),status).joinToString(" · ")
-                    Cell("card",item.title.ifBlank{item.bank},label,item.amount.money(item.currency,true),item.amount.signum()>0,
-                        neutral=true,split=split){m.go(Route(Page.STATEMENT,statement=item))}
+                    val action=when { item.key in data.matches->"Linked";item.booked->"Review";else->"" }
+                    MovementCell(m,d,d.facets.movement(item),split,action)
                 }
             }
         }
@@ -236,7 +237,7 @@ internal val help_BALANCES = HelpKey("bank.history")
 
 internal val help_CHECKS=HelpKey("bank.difference")
 
-private fun String.statusName()=when(this){
+internal fun String.statusName()=when(this){
     "BOOK"->"Booked"
     "PDNG"->"Pending"
     "RJCT"->"Rejected"
