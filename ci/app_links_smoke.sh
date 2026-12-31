@@ -69,16 +69,21 @@ launch_https() {
 opened_soldi() {
   grep -Fxq 'Status: ok' <<< "$1" && grep -Fxq "Activity: $component" <<< "$1"
 }
+# Android 15 treats BROWSABLE-only queries differently when MATCH_DEFAULT_ONLY
+# is absent. Compare both on the same install, then let an unqualified VIEW
+# launch determine the outcome without selecting an activity.
+plain=$(adb shell cmd package resolve-activity --brief --user 0 "${intent[@]}" -d "$url" | tr -d '\r')
+resolved=$(resolve)
+printf 'Resolver without flags:\n%s\nDefault-only resolver:\n%s\n' "$plain" "$resolved"
 candidates=$(query "$url")
 printf 'Candidates:\n%s\n' "$candidates"
-grep -Fq "$component" <<< "$candidates" || { echo 'Missing expected Soldi handler'; exit 1; }
+candidate=false
+if grep -Fq "$component" <<< "$candidates"; then candidate=true; fi
 for other in "$url/extra" 'https://unrelated.invalid/soldi/v1/overview'; do
   unrelated=$(query "$other")
   if grep -Fq "$package/" <<< "$unrelated"; then echo "Out-of-scope route: $other"; exit 1; fi
 done
 echo 'An unrelated host and a different path did not match Soldi.'
-resolved=$(resolve)
-printf 'Fresh default-only resolver:\n%s\n' "$resolved"
 fresh=true
 launch=$(launch_https)
 printf 'Fresh install HTTPS launch:\n%s\n' "$launch"
@@ -111,13 +116,18 @@ sleep 2
 second=$(launch_https)
 printf 'Repeat HTTPS launch:\n%s\n' "$second"
 opened_soldi "$second" || { echo 'Repeat launch failed'; exit 1; }
+adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | tee "$review/app-links-repeat.txt"
+grep -Fq "$component" "$review/app-links-repeat.txt" || { echo 'Soldi did not resume again'; exit 1; }
 jq -n --arg app "$GITHUB_SHA" --arg common "$COMMON_SHA" --arg package "$package" \
   --arg certificate "$expected" --arg apk "$digest" --arg url "$url" --arg run "$GITHUB_RUN_ID" \
   --arg attempt "$GITHUB_RUN_ATTEMPT" --argjson fresh "$fresh" --arg resolver "$resolved" \
+  --arg plain "$plain" --argjson candidate "$candidate" \
   '{app:$app,common:$common,run:$run,attempt:$attempt,package:$package,certificate:$certificate,
     apkSha256:$apk,url:$url,androidApi:35,androidVerified:true,googleLinked:true,
+    resolverWithoutFlags:$plain,positiveControl:$candidate,
     freshResolver:$resolver,freshInstallDirect:$fresh,implicitLaunch:true,overviewVisible:true,
     repeatLaunch:true,negativeControls:true}' > "$review/device.json"
 echo "Android verified the real domain and opened the native Overview twice (fresh-install direct: $fresh)."
 [[ "$fresh" == true ]] || { echo 'Only the first-use fallback succeeded'; exit 1; }
+[[ "$candidate" == true ]] || { echo 'Missing positive route control'; exit 1; }
 echo 'PASS: Direct HTTPS opening on a clean installation, repeated launch and negative controls.'

@@ -7,6 +7,7 @@ import os
 import re
 import subprocess
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -98,9 +99,12 @@ def check_live():
                                     "target.androidApp.certificate.sha256Fingerprint": FINGERPRINT})
     google = "https://digitalassetlinks.googleapis.com/v1/assetlinks:check?" + query
     opener = urllib.request.build_opener(NoRedirect())
+    # Identify the same QA client that the original smoke test used.
+    opener.addheaders = [("Accept", "application/json"), ("User-Agent", "Soldi-AppLinks-QA/1")]
     deadline = time.monotonic() + 1200
     direct = False
     while time.monotonic() < deadline:
+        stage = "origin"
         try:
             with opener.open(address, timeout=12) as res:
                 direct = (res.status == 200 and res.url == address
@@ -111,6 +115,7 @@ def check_live():
             if direct:
                 print("DAL HTTPS 200, application/json, no redirect, exact package and sole signer",
                       flush=True)
+                stage = "Google"
                 with opener.open(google, timeout=15) as check:
                     api = json.load(check)
                     if check.status == 200 and api.get("linked") is True:
@@ -118,9 +123,12 @@ def check_live():
                               flush=True)
                         return
                 print("Google has not confirmed the exact signer yet", flush=True)
+        except urllib.error.HTTPError as error:
+            if error.code not in (404, 408, 429, 500, 502, 503, 504):
+                raise SystemExit(f"DAL {stage} refused the request: HTTP {error.code}") from None
+            print(f"Waiting on DAL {stage}: HTTP {error.code}", flush=True)
         except (OSError, ValueError, TypeError, AttributeError) as error:
-            print("Waiting on public DAL endpoint:", type(error).__name__, getattr(error, "code", ""),
-                  flush=True)
+            print(f"Waiting on DAL {stage}:", type(error).__name__, flush=True)
         time.sleep(25)
     raise SystemExit(f"DAL deadline exceeded (direct={direct}). No domain state was forced.")
 

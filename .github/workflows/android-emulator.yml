@@ -96,5 +96,6 @@ jobs:
             ${{ runner.temp }}/soldi-review/app-links-state.txt
             ${{ runner.temp }}/soldi-review/app-links-user-state.txt
             ${{ runner.temp }}/soldi-review/app-links-foreground.txt
+            ${{ runner.temp }}/soldi-review/app-links-repeat.txt
           retention-days: 7
           if-no-files-found: error
