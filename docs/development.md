@@ -44,7 +44,29 @@ I workflow conservano sette giorni solo XML, rapporti sintetici, analisi di impa
 
 ## Isolated App Links acceptance branch
 
-The temporary `task/soldi-app-links-smoke-20261231` branch adds a review-only HTTPS intent filter for `https://soldi.danielegalati.com/soldi/v1/overview`; the unsigned Play variant is unchanged. The hosted Android runner reports only the ephemeral QA certificate's public SHA-256 fingerprint, waits a bounded time for the matching public Digital Asset Links statement, then uses Android's actual domain verifier and an unqualified VIEW intent to open Overview. It distinguishes a direct fresh-install launch from a launch after ordinary first use, and never modifies link defaults. No forced verification state, distributor signing key, APK artifact or real records are used. Remove the QA public association after the test. This is intentionally a proof of routing to the native product, not an implementation of record-level links or a release candidate.
+The isolated `task/soldi-app-links-stable-20261231` branch tests only the review app
+`com.gernalix.soldi.qa` and `https://soldi.danielegalati.com/soldi/v1/overview`.
+It does not change the Play app or handle individual records.
+
+For this campaign, a dedicated QA key stays outside Actions and Git. The same
+public X.509 certificate is pinned in `ci/app_links_certificate.py` across fresh
+hosted runners. The operator adds a line `certificate BASE64_DER` on the exact
+test commit under `refs/notes/soldi-app-links-qa-20261231`. Android SDK apksig
+prepares the v2 signing data and publishes just the public request JSON for one
+day. Before signing, check the repository, workflow, branch, revision, run,
+attempt, package, single digest and embedded certificate. Sign only that SDK
+request with SHA256withRSA. Append its SHA-256 hex and Base64 signature separated
+by a space to the same note. Only public material goes into the note.
+Identical requests can reuse their signatures. A changed request requires a new
+signature from the same key. No APK, keystore or private signing material is
+published. Missing or mismatched responses stop the test.
+
+The runner verifies the exact signed APK, HTTPS association and Google Digital
+Asset Links before installation. Android 15 must verify the same signer and
+host without changes to link preferences. The test records the actual implicit
+VIEW launch on a clean installation, distinguishes a fallback after ordinary
+first use, checks the native Overview and rejects unrelated routes. Remove
+the temporary QA association from the dedicated host after the campaign.
 
 ## Optional image comparison
 
