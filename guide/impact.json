@@ -1,12 +1,12 @@
 {
   "version": "1",
   "reviewer": "Codex",
-  "scope": "Review repeated fields and the local calendar within the active ledger, the four help targets and the search order observed on Android. Retain the published identities and reserve G195 below Search for anonymous verification. Clarify and check the existing automatic backup interval, pending changes and manual publication.",
+  "scope": "Resolve only the new Search reservation through the public guide. Preserve the existing reader links and compare the planned field navigation and backup guidance with the last synchronized edition.",
   "publicBindingCheck": {
-    "revision": "c83b245e11d062b21c558cfd15649dd1db8229e9",
-    "job": "https://github.com/gernalix/Soldi/actions/runs/52804524065/job/163450248033",
+    "revision": "fc92283eebb1c85c540341ea16c61efeb87e730d",
+    "job": "https://github.com/gernalix/Soldi/actions/runs/52897491471/job/163764028026",
     "verifiedTopics": 62,
-    "atMs": 1798652481728
+    "atMs": 1798689531551
   },
   "topics": {
     "G100": {
@@ -259,7 +259,7 @@
     },
     "G195": {
       "decision": "new",
-      "reason": "Review purchase-first ordering, typed and calendar fields, counts and navigation through payments, items and bank movements. Recheck search input and result taps separately on Android."
+      "reason": "Discover the neutral Search reservation in a signed-out browser and prove that its public destination is stable before the app uses it."
     }
   }
 }
