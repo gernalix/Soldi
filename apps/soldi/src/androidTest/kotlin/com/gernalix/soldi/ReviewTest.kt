@@ -7,7 +7,9 @@ import android.os.SystemClock
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.*
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.core.content.FileProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -76,6 +78,11 @@ class ReviewTest {
 
     private fun select(label:String)=ui.onNode(hasText(label) and hasClickAction()).assertIsDisplayed().performClick()
     private fun scroll(label:String)=ui.onNode(hasText(label) and hasClickAction()).performScrollTo().assertIsDisplayed()
+    // The row centre may be a linked value. Its leading icon always opens the original record.
+    private fun openRecord(label:String) {
+        scroll(label).performTouchInput { click(Offset(33.dp.toPx(),center.y)) }
+        ui.waitForIdle()
+    }
     private fun waitFor(label:String) {
         ui.waitUntil(15000){ui.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()}
     }
@@ -203,18 +210,20 @@ class ReviewTest {
         scroll("Home banking").performClick()
         waitFor("Access and refresh")
         shot("06-banking")
-        scroll("Metro pass").performClick()
+        openRecord("Metro pass")
+        assertEquals(Page.STATEMENT,ui.activity.wallet.route.page)
         waitFor("Review possible duplicates")
         shot("07-review")
         scroll("Linked plan").assertIsDisplayed()
         ui.onNodeWithContentDescription("Back").performClick()
-        scroll("Green Basket").performClick()
+        openRecord("Green Basket")
         ui.onNodeWithText("Related records").performScrollTo().assertIsDisplayed()
         scroll("Linked receipt").assertIsDisplayed()
         shot("27-statement")
         ui.onNodeWithContentDescription("Back").performClick()
         ui.onNodeWithContentDescription("Back").performClick()
-        scroll("Groceries").performClick()
+        openRecord("Groceries")
+        assertEquals(Page.PAYMENT,ui.activity.wallet.route.page)
         waitFor("Confirmed total")
         shot("08-payment")
         ui.onNodeWithText("Receipt photos").performScrollTo().assertIsDisplayed()
@@ -271,8 +280,23 @@ class ReviewTest {
         requireNotNull(app.contentResolver.openInputStream(backup)).use {
             assertEquals("age-encryption.org/v1",it.bufferedReader().readLine())
         }
+        val verified=engine.status()
+        assertFalse(verified.pending)
         profiles.edit(edited,"Exercise backup rollback"){ deleted(lunch.id,true) }
         equal("3995.86",profiles.ledger().total("EUR",EpochMillis.now()))
+        // A commit schedules work. A recent verified copy still limits the automatic publication rate.
+        assertTrue(engine.status().pending)
+        SystemClock.sleep(3000)
+        val pending=engine.status()
+        assertTrue(pending.pending)
+        assertEquals(verified.lastSuccessAtMs,pending.lastSuccessAtMs)
+        assertEquals(verified.copies,pending.copies)
+        assertTrue(engine.exportNow())
+        val forced=engine.status()
+        assertFalse(forced.pending)
+        assertEquals(verified.copies+1,forced.copies)
+        assertTrue(requireNotNull(forced.lastSuccessAtMs)>requireNotNull(verified.lastSuccessAtMs))
+        assertEquals(2,children(picker).keys.count{it.startsWith(app.packageName+"-copy-")})
         engine.restore(backup,RestoreAction.ALL_PROFILES,edited.profile,key)
         val after=profiles.ledger()
         assertEquals(editedRows,profiles.tableProofs(after.profile))
@@ -295,6 +319,8 @@ class ReviewTest {
         File(app.cacheDir,"review/device.json").writeText(JSONObject().put("profiles",2)
             .put("entries",after.entries.size).put("originalsVerified",2).put("bankAccounts",after.banking.banks.size)
             .put("encrypted",true).put("autoExport",true).put("initialReimportBlocked",true)
+            .put("pendingAfterEdit",pending.pending).put("manualBackupVerified",!forced.pending)
+            .put("automaticCopyAtMs",verified.lastSuccessAtMs).put("manualCopyAtMs",forced.lastSuccessAtMs)
             .put("tablesPerProfile",startingRows.size).put("projectionChecks",2)
             .put("automaticRestoreChecks",2).put("integrityVerified",true)
             .put("activeAfterConversion",startingRows.receipt()).put("activeAfterEdit",editedRows.receipt())
@@ -359,7 +385,7 @@ class ReviewTest {
         device.pressBack()
         ui.waitForIdle()
         ui.onNodeWithContentDescription("Back").performClick()
-        scroll("Lunch").performClick()
+        openRecord("Lunch")
         scroll("Delete transaction").performClick()
         ui.onNodeWithContentDescription("Help for Delete and recover a transaction").assertIsDisplayed()
         ui.onNodeWithText("Delete").performClick()
@@ -465,6 +491,9 @@ class ReviewTest {
         assertEquals(2,bankResult.lines.size)
         assertTrue(data.facetSources.archive.values.flatten().none{it.label.contains("Hidden") || it.label.contains("4000")})
         assertTrue(index.browse("Sample label").isEmpty())
+        val time=requireNotNull(index.payment(recent).firstField(FacetKind.TIME))
+        assertTrue(index.isLink(time))
+        assertTrue(index.matching(time.key).payments.map{it.id}.containsAll(listOf(recent.id,older.id)))
         val tag=index.browse("#weekend").single()
         val matches=index.matching(tag.key)
         assertEquals(listOf(recent.id,older.id),matches.payments.map{it.id})
@@ -485,7 +514,7 @@ class ReviewTest {
         ui.onNodeWithTag("matching-list").performScrollToIndex(0)
         ui.onNodeWithTag("group-list").performClick()
         ui.onNodeWithTag("matching-list").performScrollToNode(hasText("Olive bread"))
-        select("Olive bread")
+        openRecord("Olive bread")
         waitFor("Saturday basket")
         assertEquals(recent.id,model.route.id)
         ui.onNodeWithContentDescription("Back").performClick()
@@ -519,7 +548,7 @@ class ReviewTest {
         ui.onNodeWithTag("group-bank").assertTextContains("2")
         shot("33-movements")
         ui.onNodeWithTag("matching-list").performScrollToNode(hasText("Green Basket"))
-        select("Green Basket")
+        openRecord("Green Basket")
         waitFor("View linked payment")
         scroll("Contactless").performClick()
         assertEquals(method.key,model.route.values?.selected)
@@ -540,6 +569,25 @@ class ReviewTest {
         profiles.switchTo(added.profile)
         refresh(profiles.ledger())
         assertEquals(2,requireNotNull(model.ledger).facets.count(tag.key))
+        // An optional, damaged statement must not block opening the ledger or hide valid evidence.
+        profiles.edit(profiles.ledger(),"Unreadable optional statement") {
+            val doc="{".byteInputStream().use { ProfileDocuments.add(db,"partial.json","application/json",it) }
+            val id=newId()
+            db.updateSql("INSERT INTO bank_archive VALUES(?,?,?,?,?,?)",id,basket.external,basket.bank,
+                "transactions_page",nowMs,doc.id)
+            db.updateSql("INSERT INTO bank_archive_entries VALUES(?,?,?,?)",id,0,basket.reference,null)
+        }
+        refresh(profiles.ledger())
+        val partial=requireNotNull(model.ledger)
+        assertTrue(partial.facetSources.incomplete)
+        assertEquals(2,partial.facets.matching(method.key).bank.size)
+        ui.runOnIdle { model.browseValues() }
+        ui.onNodeWithText("Some saved statements could not be indexed.").assertIsDisplayed()
+        ui.onNodeWithTag("value-query").performTextReplacement("#unavailable")
+        waitFor("No repeated values match this search.")
+        ui.onNodeWithTag("value-query").performTextReplacement("#wee")
+        select("#Weekend")
+        ui.onNodeWithTag("group-list").assertTextContains("2")
         println("Verified repeated fields, local profile, cross-month links, privacy, deduplication, navigation and refresh")
     }
 

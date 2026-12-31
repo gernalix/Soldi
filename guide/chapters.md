@@ -4,7 +4,7 @@ Start on Overview. The green card shows your available balance in one currency. 
 
 Income and Expenses cover the selected month. Transfers between your accounts are left out. A future entry can appear in the month before it affects the available balance. To hide it, open More, then Display options.
 
-Tap Expense or Income to record a payment. Tap an underlined value to find other records with the same field. Tap the amount or icon to open the transaction. The magnifying glass searches the profile. Home banking opens saved statements. The gear opens Settings.
+Tap Expense or Income to record a payment. Tap an underlined value to find other records with the same field. Tap the amount or icon to open the transaction. A coloured tag also opens matches. Cards show a masked suffix when available. The magnifying glass searches the profile. Home banking opens saved statements. The gear opens Settings.
 
 ## G101 · Choose a month and currency
 
@@ -38,7 +38,7 @@ Tap Add details and items for merchant, store, counterparty, tags, notes, items,
 
 ## G111 · Check, edit or repeat a payment
 
-Open a transaction to see the account, amount, date and details. A transfer shows both accounts and amounts. Scroll for items, originals, instalments and links. Tap an underlined field or a coloured tag to compare matching records. More details includes the currency, receipt status and any available statement details.
+Open a transaction to see the account, amount, date and details. A transfer shows both accounts and amounts. Scroll for items, originals, instalments and links. Tap an underlined field or a coloured tag to compare matching records. Tap an underlined date or time to compare payment dates or times. More details includes the currency, receipt status, repeated calendar fields and any available statement details.
 
 Tap Edit to correct the selected payment, then save. A payment matched to a statement must keep the same account, currency and amount. If a form has gone out of date, reopen the entry and check its latest state before trying again.
 
@@ -410,7 +410,11 @@ This does not restore the payment itself. Use Recently deleted for a removed pay
 
 In Settings open Database & backup. Check Encryption and add your public recipient first. Under Automatic backup tap Choose folder. In Android, select a writable folder and grant continuing read and write access. Its provider may copy files online.
 
-Soldi schedules a complete backup of all current profiles after changes and checks again periodically. Use Back up now to request one directly. Choose Refresh status to check the last verified copy and whether new changes are pending. A selected folder alone is no proof of a successful copy.
+A save changes your local database immediately. With a folder and the required key set up, Soldi requests a backup after each change. Android can combine several requests. A complete copy includes all current profiles. Browsing repeated values does not change your database.
+
+Automatic copies are spaced at least 15 minutes apart. The minimum interval grows with the size of the last copy, up to 24 hours. Soldi rechecks for pending changes periodically. Android or the folder provider may delay the actual copy further.
+
+Before replacing a phone or making an important change, tap Back up now. This bypasses the automatic interval. Choose Refresh status and check the time of the last verified copy and whether changes are still pending. Exporting one unencrypted SQLite database is a separate manual action.
 
 Soldi keeps the two newest copies and the newest for each recovery key or plain format. Extra hourly and daily copies use a 512 MB budget where possible. Change folder moves future backups. Disconnect folder stops automatic copies and monitoring. Existing files stay where they were.
 
@@ -533,6 +537,8 @@ Open Search and choose Repeated values. Type a value or field name, such as Merc
 Soldi checks all dates in the active profile. It looks for the same value in the same field on at least two records. A store and a merchant with the same name stay separate. A single use stays plain. Each purchased item counts as a line, so buying three units on one line counts once.
 
 For example, tap a store you visited twice. Transactions shows both payments. Purchased items includes the items on those payments. Tap a repeated product instead to see just its lines and the payments that contain them. Bank movements shows matching statements, including movements linked to those payments.
+
+To compare when you pay, try Day of week, Month or Time of day. Dates and times use the payment time on your device. A week starts on Monday and follows the ISO week year, which can differ from the calendar year in late December or early January. Since previous payment compares elapsed time between consecutive transactions to the second. A bank statement's booking date alone supplies no time of purchase.
 
 Each section has its own count. Tap a heading to fold or reopen it. The same purchase can appear in more than one section. A payment and its linked bank movement count once in Repeated values, even if the statement was saved several times. These counts do not change balances.
 

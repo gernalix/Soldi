@@ -210,7 +210,9 @@ internal fun String.addTag(value: String) = (tagSet()+value).joinToString(", ")
             Stamp(if(pair==null) e.icon() else "repeat")
             Column {
                 ValueTitle(m,d,e.label,fields.paymentTitle(e),large=true)
-                Text(e.atMs.displayTime(),style=MaterialTheme.typography.bodyMedium)
+                val time=fields.firstField(FacetKind.TIME)
+                if (time==null) Text(e.atMs.displayTime(),style=MaterialTheme.typography.bodyMedium)
+                else ValueSummary(m,d,listOf(e.day.display() to fields.firstField(FacetKind.DATE),time.label to time))
             }
         }
         FitAmount(e.amount.money(e.currency,true),33,modifier=Modifier.fillMaxWidth())

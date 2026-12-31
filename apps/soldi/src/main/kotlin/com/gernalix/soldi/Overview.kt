@@ -170,14 +170,23 @@ private fun Modifier.clipToBoundsForCard() = this.clip(RoundedCornerShape(26.dp)
         e.category.isNotBlank() -> FacetKind.CATEGORY
         else -> FacetKind.MERCHANT
     }
-    val suffix=listOfNotNull(part,if(showDate) e.day.display() else null,
-        if(e.atMs>m.nowMs) "Scheduled" else null).joinToString(" · ")
+    val suffix=listOfNotNull(part,if(e.atMs>m.nowMs) "Scheduled" else null).joinToString(" · ")
+    val details=buildList {
+        add(kind to fields.firstField(kindKey))
+        if (e.merchant.isNotBlank() && e.merchant != kind && e.merchant != e.label)
+            add(e.merchant to fields.firstField(FacetKind.MERCHANT))
+        add(account.orEmpty() to fields.firstField(FacetKind.ACCOUNT))
+        fields.firstField(FacetKind.CARD)?.let { card ->
+            add(card.label.substringAfterLast(" · ").replace(' ','\u00a0') to card)
+        }
+        if (showDate) add(e.day.display() to fields.firstField(FacetKind.DATE))
+    }
     Cell(if(transfer!=null) "repeat" else e.icon(),e.label,amount=e.amount.money(e.currency,true),
         gain=e.amount.signum()>0,neutral=true,split=split,
         fields={
             ValueTitle(m,d,e.label,fields.paymentTitle(e))
-            ValueSummary(m,d,listOf(kind to fields.firstField(kindKey),
-                account.orEmpty() to fields.firstField(FacetKind.ACCOUNT)),suffix)
+            ValueSummary(m,d,details,suffix)
+            ValueTags(m,d,fields)
         },leading=e.attachments.firstOrNull{
             it.line==null && it.mime.startsWith("image/")
         }?.let { photo -> @Composable { Box(Modifier.size(42.dp).clip(smallPaper)){ Preview(m,d,photo,tile=true) } } }

@@ -120,7 +120,7 @@ internal val thin @Composable get() = colors.outline.copy(alpha=.20f)
 ) {
     if(split) HorizontalDivider(Modifier.padding(start=67.dp,end=12.dp),thickness=.75.dp,color=thin)
     BoxWithConstraints(Modifier.fillMaxWidth().then(if(onClick==null) Modifier else
-        Modifier.clickable(role=Role.Button,onClick=onClick))) {
+        Modifier.clickable(role=Role.Button,onClickLabel=if(fields==null) null else "Open $title",onClick=onClick))) {
         val stack = amount!=null && (maxWidth<342.dp || LocalDensity.current.fontScale>1.16f || amount.length>15)
         Row(Modifier.fillMaxWidth().heightIn(min=68.dp).padding(horizontal=14.dp,vertical=11.dp),
             verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {

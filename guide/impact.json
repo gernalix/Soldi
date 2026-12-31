@@ -1,7 +1,7 @@
 {
   "version": "1",
   "reviewer": "Codex",
-  "scope": "Review repeated fields within the active ledger, item and statement counts, offline navigation and the four new help targets. Retain the published identities and reserve G195 below Search for anonymous verification.",
+  "scope": "Review repeated fields, local calendar values, item and statement counts, offline navigation and the four new help targets. Retain the published identities and reserve G195 below Search for anonymous verification. Document the automatic backup interval and check pending changes and manual publication on Android.",
   "publicBindingCheck": {
     "revision": "c83b245e11d062b21c558cfd15649dd1db8229e9",
     "job": "https://github.com/gernalix/Soldi/actions/runs/52804524065/job/163450248033",
@@ -11,7 +11,7 @@
   "topics": {
     "G100": {
       "decision": "updated",
-      "reason": "Distinguish a tap on a matching value from opening a payment by its amount or icon."
+      "reason": "Show how to open a record, a repeated field or tag and recognise a masked card in Overview."
     },
     "G101": {
       "decision": "verified",
@@ -31,7 +31,7 @@
     },
     "G111": {
       "decision": "updated",
-      "reason": "Show access to repeated details and the difference between selecting a field and editing a payment."
+      "reason": "Distinguish opening a transaction from comparing its payment time, item or secondary value."
     },
     "G112": {
       "decision": "verified",
@@ -202,8 +202,8 @@
       "reason": "Compared profile event paging with additive import from a matching backup."
     },
     "G330": {
-      "decision": "verified",
-      "reason": "Verified folder permission, delayed background work, verified retention and disconnect semantics."
+      "decision": "updated",
+      "reason": "Distinguish local writes, scheduled backups, the size-based minimum interval and an immediate manual request in the current library."
     },
     "G331": {
       "decision": "verified",
@@ -259,7 +259,7 @@
     },
     "G195": {
       "decision": "new",
-      "reason": "Cover field identity, independent record counts, date and profile scope, grouped results, recovery and statement limits."
+      "reason": "Cover field and time identity, independent record counts, date and profile scope, grouped results, recovery and statement limits."
     }
   }
 }

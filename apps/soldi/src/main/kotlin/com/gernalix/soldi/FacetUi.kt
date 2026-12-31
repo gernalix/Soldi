@@ -2,6 +2,7 @@ package com.gernalix.soldi
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -105,7 +106,7 @@ internal fun List<Facet>.paymentTitle(entry: Entry) = firstField(when {
 }
 
 @OptIn(ExperimentalLayoutApi::class)
-@Composable private fun ValueTags(m: WalletModel,d: Ledger,values: List<Facet>) {
+@Composable internal fun ValueTags(m: WalletModel,d: Ledger,values: List<Facet>) {
     val tags = values.filter { it.kind == FacetKind.TAG }
     if (tags.isEmpty()) return
     FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(7.dp),
@@ -145,7 +146,12 @@ internal fun List<Facet>.paymentTitle(entry: Entry) = firstField(when {
     val kinds = if (bank) setOf(FacetKind.CARD,FacetKind.CURRENCY,FacetKind.DIRECTION,FacetKind.RAW)
         else setOf(FacetKind.SOURCE,FacetKind.CURRENCY,FacetKind.MACRO,FacetKind.RECURRENCE,
             FacetKind.BANK,FacetKind.STATUS,FacetKind.DESCRIPTION,FacetKind.RAW)
-    val details = values.filter { it.kind in kinds && (it.kind != FacetKind.RAW || d.facets.isLink(it)) }
+    val calendar = if (bank) emptySet() else setOf(FacetKind.WEEKDAY,FacetKind.WEEK,FacetKind.MONTH,
+        FacetKind.YEAR,FacetKind.DAY_TYPE,FacetKind.HOUR,FacetKind.PERIOD,FacetKind.INTERVAL)
+    val details = values.filter { value ->
+        if (value.kind in calendar || value.kind == FacetKind.RAW) d.facets.isLink(value)
+        else value.kind in kinds
+    }
     if (details.isEmpty() && !d.facetSources.incomplete) return
     HelpRow("More details",if (bank) HelpKey("bank.values") else HelpKey("transaction.values"))
     Pane {
@@ -238,7 +244,8 @@ internal fun List<Facet>.paymentTitle(entry: Entry) = firstField(when {
     Cell("shop",item.name,amount=(item.quantity*item.price).money(entry.currency),fields={
         ValueTitle(m,d,item.name,fields.firstField(FacetKind.PRODUCT))
         ValueSummary(m,d,listOf(item.quantity.editText() to fields.firstField(FacetKind.QUANTITY),
-            entry.label to d.facets.payment(entry).paymentTitle(entry)),entry.day.display())
+            entry.label to d.facets.payment(entry).paymentTitle(entry),
+            entry.day.display() to d.facets.payment(entry).firstField(FacetKind.DATE)))
     }) { m.openTransaction(entry.id) }
 }
 
@@ -255,6 +262,7 @@ internal fun List<Facet>.paymentTitle(entry: Entry) = firstField(when {
         return
     }
     val result=remember(d.facets,key){d.facets.matching(key)}
+    val outline=Modifier.border(1.dp,thin,paper)
     LazyColumn(Modifier.fillMaxSize().padding(horizontal=gap).testTag("matching-list"),state=navigation.list,
         contentPadding=PaddingValues(bottom=24.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
         item("value") {
@@ -269,20 +277,20 @@ internal fun List<Facet>.paymentTitle(entry: Entry) = firstField(when {
             stickyHeader(key="payments") { ResultHeading(navigation,"Transactions",result.payments.size,"list") }
             if ("Transactions" !in navigation.closed) {
                 itemsIndexed(result.payments,key={_,e -> "t-" + e.id}) { _,e ->
-                    Group { TransactionCell(m,d,e,false,true) }
+                    Group(outline) { TransactionCell(m,d,e,false,true) }
                 }
             }
         }
         if (result.lines.isNotEmpty()) {
             stickyHeader(key="products") { ResultHeading(navigation,"Purchased items",result.lines.size,"shop") }
             if ("Purchased items" !in navigation.closed) {
-                items(result.lines,key={ "p-" + it.item.id }) { row -> Group { ItemResult(m,d,row) } }
+                items(result.lines,key={ "p-" + it.item.id }) { row -> Group(outline) { ItemResult(m,d,row) } }
             }
         }
         if (result.bank.isNotEmpty()) {
             stickyHeader(key="movements") { ResultHeading(navigation,"Bank movements",result.bank.size,"bank") }
             if ("Bank movements" !in navigation.closed) {
-                items(result.bank) { item -> Group { MovementCell(m,d,item,false) } }
+                items(result.bank) { item -> Group(outline) { MovementCell(m,d,item,false) } }
             }
         }
     }

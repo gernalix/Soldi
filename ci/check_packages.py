@@ -180,12 +180,17 @@ def package(pattern,personal):
     reports=list((BUILD/"test-results"/("test"+tested+"UnitTest")).glob("TEST-*.xml"))
     names=set()
     count=0
+    field_tests=0
     for report in reports:
         suite=ET.parse(report).getroot()
         need(not any(int(suite.get(metric,"0")) for metric in ("skipped","failures","errors")),"Incomplete tests")
         names.add(suite.get("name","").split(".")[-1])
         count+=int(suite.get("tests","0"))
-    need({"FinanceTest","BankingTest","SoldiFacetIndexTest"}<=names and count>=7,"Missing financial or banking tests")
+        if suite.get("name")==BASE+".SoldiFacetIndexTest":
+            field_tests+=int(suite.get("tests","0"))
+    need({"FinanceTest","BankingTest"}<=names and count>0,"Missing financial or banking tests")
+    need(field_tests>=9,"Missing repeated field tests")
+    print(tested,field_tests,"repeated field tests passed")
     print(tested,count,"JVM tests passed,",variant,"package, manifest and variant checks passed")
 
 

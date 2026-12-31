@@ -1,6 +1,11 @@
 package com.gernalix.soldi
 
 import java.text.Normalizer
+import java.time.LocalDate
+import java.time.YearMonth
+import java.time.ZoneId
+import java.time.format.TextStyle
+import java.time.temporal.IsoFields
 import java.util.Locale
 
 /** Identities are scoped to one snapshot of one profile. Never persist them or put them in routes outside this process. */
@@ -11,7 +16,11 @@ internal enum class FacetKind(val label: String, val icon: String) {
     TAG("Tag", "tag"), QUANTITY("Quantity", "bars"), DIRECTION("Type", "repeat"),
     SOURCE("Source", "file"), RECURRENCE("Schedule", "calendar"), MACRO("Group", "folder"),
     NOTES("Notes", "edit"), BANK("Bank", "bank"), STATUS("Status", "checkring"),
-    DESCRIPTION("Bank description", "file"), RAW("Statement field", "bank")
+    DESCRIPTION("Bank description", "file"), RAW("Statement field", "bank"),
+    DATE("Payment date","calendar"), WEEKDAY("Day of week","calendar"), WEEK("Week","calendar"),
+    MONTH("Month","calendar"), YEAR("Year","calendar"), DAY_TYPE("Day type","calendar"),
+    TIME("Payment time","clock"), HOUR("Hour","clock"), PERIOD("Time of day","clock"),
+    INTERVAL("Since previous payment","clock")
 }
 
 internal data class FacetKey(val kind: FacetKind, private val identity: String, val path: String? = null) {
@@ -49,6 +58,54 @@ internal fun field(kind: FacetKind, text: String?, localId: String? = null, path
     return Facet(FacetKey(kind,identity,path),label)
 }
 
+/** Payment timestamps have a local calendar. Booking dates and archive fetch times are separate facts. */
+private class PaymentCalendar {
+    private val zone = ZoneId.systemDefault()
+    private val dates = mutableMapOf<LocalDate,List<Facet>>()
+    private val minutes = mutableMapOf<Int,List<Facet>>()
+
+    fun values(atMs: Long, previousMs: Long?): List<Facet> {
+        val stamp = atMs.local(zone)
+        val day = stamp.toLocalDate()
+        val date = dates.getOrPut(day) {
+            val week = day.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR)
+            val year = day.get(IsoFields.WEEK_BASED_YEAR)
+            val month = YearMonth.from(day)
+            listOfNotNull(
+                field(FacetKind.DATE,day.display(),day.toString()),
+                field(FacetKind.WEEKDAY,day.dayOfWeek.getDisplayName(TextStyle.FULL,Locale.getDefault()),day.dayOfWeek.name),
+                field(FacetKind.WEEK,"$year · W$week","$year-$week"),
+                field(FacetKind.MONTH,month.display(),month.toString()),
+                field(FacetKind.YEAR,day.year.toString()),
+                field(FacetKind.DAY_TYPE,if(day.dayOfWeek.value >= 6) "Weekend" else "Weekday")
+            )
+        }
+        val minute = stamp.hour*60 + stamp.minute
+        val time = minutes.getOrPut(minute) {
+            val hour = stamp.hour.toString().padStart(2,'0')
+            val period = when (stamp.hour) {
+                in 5..11 -> "Morning"
+                in 12..17 -> "Afternoon"
+                in 18..21 -> "Evening"
+                else -> "Night"
+            }
+            listOfNotNull(
+                field(FacetKind.TIME,hour + ":" + stamp.minute.toString().padStart(2,'0')),
+                field(FacetKind.HOUR,"$hour:00"),field(FacetKind.PERIOD,period)
+            )
+        }
+        val seconds = previousMs?.let { (atMs-it)/1000L } ?: 0L
+        if (seconds <= 0L) return date + time
+        val duration = listOfNotNull(
+            (seconds/86400).takeIf { it>0 }?.let { "${it}d" },
+            (seconds/3600%24).takeIf { it>0 }?.let { "${it}h" },
+            (seconds/60%60).takeIf { it>0 }?.let { "${it}m" },
+            (seconds%60).takeIf { it>0 }?.let { "${it}s" }
+        ).joinToString(" ")
+        return date + time + listOfNotNull(field(FacetKind.INTERVAL,duration,seconds.toString()))
+    }
+}
+
 internal data class MovementRecord(
     val key: MovementKey, val row: Statement?, val source: SourceRow?, val fields: List<Facet>,
 ) {
@@ -81,17 +138,21 @@ internal class SoldiFacetIndex private constructor(
     fun count(key: FacetKey) = counts[key] ?: 0
     fun isLink(value: Facet?) = value != null && value.key in repeated
 
-    private val catalogue by lazy {
-        repeated.values.sortedWith(compareBy<Facet> { normalized(it.label) }.thenBy { it.caption })
+    // Prepare search strings once while the ledger snapshot is loaded away from the UI thread.
+    private class Choice(val value: Facet) {
+        val label = normalized(value.label)
+        val caption = normalized(value.caption)
     }
+    private val catalogue = repeated.values.map(::Choice)
+        .sortedWith(compareBy<Choice> { it.label }.thenBy { it.caption })
 
     fun browse(text: String): List<Facet> {
         val tagsOnly = text.trimStart().startsWith('#')
         val query = normalized(text.trimStart().trimStart('#'))
-        return catalogue.filter { value ->
-            (!tagsOnly || value.kind == FacetKind.TAG) &&
-                (query.isBlank() || normalized(value.label).contains(query) ||
-                    (!tagsOnly && normalized(value.caption).contains(query)))
+        return catalogue.mapNotNull { item ->
+            if (tagsOnly && item.value.kind != FacetKind.TAG) null
+            else if (item.label.contains(query) || (!tagsOnly && item.caption.contains(query))) item.value
+            else null
         }
     }
 
@@ -165,7 +226,9 @@ internal class SoldiFacetIndex private constructor(
                         val local = match?.let { d.byId[it]?.account } ?: linked
                         account(local)?.let(::add) ?: field(FacetKind.ACCOUNT,
                             row.bank + " · " + row.currency, "statement:" + row.external)?.let(::add)
-                        field(FacetKind.DESCRIPTION,row.title)?.let(::add)
+                        StatementFields.descriptive("description",row.title)?.let {
+                            field(FacetKind.DESCRIPTION,it.label)?.let(::add)
+                        }
                         field(FacetKind.CURRENCY,row.currency)?.let(::add)
                         field(FacetKind.STATUS,row.status.statusName(),row.status)?.let(::add)
                         if (row.amount.signum() != 0) field(FacetKind.DIRECTION,
@@ -179,7 +242,8 @@ internal class SoldiFacetIndex private constructor(
                 if (match != null) bankByPayment[match] = key else countOnce(fields)
             }
 
-            val transactions = posted.associate { e ->
+            val calendar = PaymentCalendar()
+            val transactions = posted.withIndex().associate { (position,e) ->
                 val ids = refs.payments[e.id]
                 val movement = bankByPayment[e.id]?.let(bank::get)
                 val fields = buildList {
@@ -199,6 +263,7 @@ internal class SoldiFacetIndex private constructor(
                         e.rule?.let { field(FacetKind.RECURRENCE,rules[it]?.title,it) },
                         ids?.macro?.let { field(FacetKind.MACRO,ids.macroLabel,it) }
                     ))
+                    addAll(calendar.values(e.atMs,posted.getOrNull(position+1)?.atMs))
                     e.tags.mapNotNullTo(this) { field(FacetKind.TAG,it,refs.tags[it] ?: it) }
                     if (movement != null) addAll(movement.fields)
                 }.distinctBy { it.key }

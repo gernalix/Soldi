@@ -14,6 +14,7 @@ package=com.gernalix.soldi.qa
 base=com.gernalix.soldi
 capture_failure_evidence() {
   local name
+  adb exec-out screencap -p > "$review/test-failure.png" || true
   while read -r name; do
     [[ "$name" =~ ^[0-9][0-9]-[a-z]+\.png$ ]] || continue
     adb exec-out run-as "$package" cat "cache/review/$name" > "$review/$name" || true
@@ -120,6 +121,7 @@ done
 adb exec-out run-as "$package" cat cache/review/device.json > "$review/device.json"
 jq -e --arg app "$GITHUB_SHA" --arg common "$COMMON_SHA" \
   '.app==$app and .common==$common and .profiles==2 and .originalsVerified==2 and .encrypted and .autoExport and .initialReimportBlocked
+   and .pendingAfterEdit and .manualBackupVerified and .manualCopyAtMs>.automaticCopyAtMs
    and .tablesPerProfile>=18 and .projectionChecks==2 and .automaticRestoreChecks==2 and .integrityVerified' \
   "$review/device.json"
 for number in {00..34}; do

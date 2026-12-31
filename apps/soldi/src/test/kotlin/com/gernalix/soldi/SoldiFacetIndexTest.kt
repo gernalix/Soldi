@@ -1,5 +1,6 @@
 package com.gernalix.soldi
 
+import com.gernalix.common.storage.EpochMillis
 import java.math.BigDecimal
 import java.time.LocalDate
 import org.junit.Assert.*
@@ -145,6 +146,49 @@ class SoldiFacetIndexTest {
         val updated=index(emptyList(),data,refs.copy(archive=refs.archive+(other.key to setOf(approved))))
         assertTrue(updated.isLink(approved))
         assertTrue(updated.matching(approved.key).bank.all { it.row==null && it.source!=null })
+    }
+
+    @Test fun calendarUsesOnlyLocalPaymentTimesAndIsoWeekYears() {
+        val dates=listOf(LocalDate.of(2024,12,30),LocalDate.of(2024,12,31),LocalDate.of(2025,1,1))
+        val payments=dates.mapIndexed { pos,date ->
+            val at=date.atTime(8,15).atZone(java.time.ZoneId.systemDefault()).toInstant()
+            first.copy(id="order"+pos,atMs=EpochMillis.from(at),lines=emptyList())
+        }
+        val index=index(payments,statement(listOf(bank.copy(day=dates.first()))))
+        val last=index.payment(payments.last())
+        fun part(kind: FacetKind) = requireNotNull(last.firstField(kind))
+        assertEquals("2025 · W1",part(FacetKind.WEEK).label)
+        assertFalse(index.isLink(part(FacetKind.DATE)))
+        assertFalse(index.isLink(part(FacetKind.YEAR)))
+        assertFalse(index.isLink(part(FacetKind.MONTH)))
+        assertEquals(2,index.count(part(FacetKind.INTERVAL).key))
+        assertEquals("08:15",part(FacetKind.TIME).label)
+        assertEquals("08:00",part(FacetKind.HOUR).label)
+        assertEquals("Morning",part(FacetKind.PERIOD).label)
+        for (kind in listOf(FacetKind.TIME,FacetKind.HOUR,FacetKind.PERIOD,FacetKind.WEEK,FacetKind.DAY_TYPE)) {
+            val result=index.matching(part(kind).key)
+            assertEquals(payments.reversed(),result.payments)
+            assertTrue(result.bank.isEmpty())
+        }
+        val sameDay=first.copy(id="afternoon",atMs=payments.first().atMs+7L*3600000,lines=listOf(fruit))
+        val pair=payments.first().copy(lines=listOf(tea))
+        val dayIndex=this.index(listOf(sameDay,pair))
+        val day=requireNotNull(dayIndex.payment(pair).firstField(FacetKind.DATE))
+        assertEquals(listOf(fruit,tea),dayIndex.matching(day.key).lines.map { it.item })
+        assertFalse(dayIndex.isLink(dayIndex.payment(pair).firstField(FacetKind.TIME)))
+    }
+
+    @Test fun technicalBankDescriptionsAndFullCardNumbersStayOutOfRepeatedValues() {
+        val card=CardInfo("debit","Daily","Test","Coast Bank","a","1234","","ACTIVE","4000000000001234")
+        val payments=listOf(first.copy(card=card.id),second.copy(card=card.id))
+        for (text in listOf("4000000000001234","GB82 WEST 1234 5698 7654 32","one@example.invalid","123456789")) {
+            val data=statement(listOf(bank.copy(title=text),bank.copy(reference="two",title=text)))
+            val values=index(payments,data,cards=listOf(card)).browse("")
+            assertFalse(values.any { it.kind==FacetKind.DESCRIPTION || text in it.label })
+            val compact=values.single { it.kind==FacetKind.CARD }
+            assertTrue(compact.label.endsWith("•• 1234"))
+            assertFalse(compact.label.contains("4000000000001234"))
+        }
     }
 
     @Test fun editedDeletedAndForeignProfilesNeverContributeToTheCurrentSelection() {
