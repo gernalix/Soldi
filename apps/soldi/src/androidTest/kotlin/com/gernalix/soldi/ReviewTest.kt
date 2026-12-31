@@ -77,6 +77,9 @@ class ReviewTest {
     }
 
     private fun select(label:String)=ui.onNode(hasText(label) and hasClickAction()).assertIsDisplayed().performClick()
+    private fun selectValue(label:String)=ui.onNode(
+        hasAnyAncestor(hasTestTag("value-list")) and hasText(label) and hasClickAction()
+    ).assertIsDisplayed().performClick()
     private fun scroll(label:String)=ui.onNode(hasText(label) and hasClickAction()).performScrollTo().assertIsDisplayed()
     // The row centre may be a linked value. Its leading icon always opens the original record.
     private fun openRecord(label:String) {
@@ -505,6 +508,7 @@ class ReviewTest {
         ui.onNodeWithText("#One visit").assertHasNoClickAction()
         scroll("#Weekend").assertIsDisplayed()
         shot("29-links")
+        ui.onNodeWithContentDescription("Help for Find records with the same value").performScrollTo().assertIsDisplayed()
         scroll("Corner Grocer").performClick()
         waitFor("Matching records")
         ui.onNodeWithTag("group-list").assertTextContains("2")
@@ -533,14 +537,15 @@ class ReviewTest {
         ui.onNodeWithContentDescription("Search").performClick()
         scroll("Repeated values").performClick()
         waitFor("Find a value or field")
+        ui.onNode(hasAnyAncestor(hasTestTag("value-list")) and hasText("Corner Grocer")).assertIsDisplayed()
         shot("32-values")
         ui.onNodeWithTag("value-query").performTextReplacement("#wee")
-        select("#Weekend")
+        selectValue("#Weekend")
         waitFor("Matching records")
         assertEquals(tag.key,model.route.values?.selected)
         ui.onNodeWithContentDescription("Back").performClick()
         ui.onNodeWithTag("value-query").assertTextContains("#wee").performTextReplacement("Contactless")
-        select("Contactless")
+        selectValue("Contactless")
         waitFor("Matching records")
         ui.onNodeWithTag("group-list").performClick()
         ui.onNodeWithTag("group-shop").performClick()
@@ -550,6 +555,7 @@ class ReviewTest {
         ui.onNodeWithTag("matching-list").performScrollToNode(hasText("Green Basket"))
         openRecord("Green Basket")
         waitFor("View linked payment")
+        ui.onNodeWithContentDescription("Help for Find records with the same value").performScrollTo().assertIsDisplayed()
         scroll("Contactless").performClick()
         assertEquals(method.key,model.route.values?.selected)
         assertEquals(added.revision,profiles.revision())
@@ -586,7 +592,7 @@ class ReviewTest {
         ui.onNodeWithTag("value-query").performTextReplacement("#unavailable")
         waitFor("No repeated values match this search.")
         ui.onNodeWithTag("value-query").performTextReplacement("#wee")
-        select("#Weekend")
+        selectValue("#Weekend")
         ui.onNodeWithTag("group-list").assertTextContains("2")
         println("Verified repeated fields, local profile, cross-month links, privacy, deduplication, navigation and refresh")
     }

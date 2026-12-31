@@ -516,7 +516,7 @@ This choice stays on this device for this profile. Removing saved bank data clea
 
 ## G247 · Connect receipts, plans and bank statements
 
-Open a movement in Home banking. Look under Related records when saved documents, receipts or plans are available. Tap a dated row to inspect the saved statement. The row number counts from the beginning of that document. A card label is a clue. Different versions can identify different cards. Repeated values counts one movement even if several versions of a statement include it. A default card for imports alone does not establish which card was used.
+Open a movement in Home banking. Look under Related records when saved documents, receipts or plans are available. Tap a dated row to inspect the saved statement. The row number counts from the beginning of that document. A card label is a clue. Different versions can identify different cards. In Repeated values, a movement counts once even if several versions of a statement include it. A default card for imports alone does not establish which card was used.
 
 Soldi suggests receipts or plans for a booked expense with the same amount and currency. Check the merchant, date and description yourself. A receipt linked to another payment or statement is unavailable. Existing references can appear even if a price has changed.
 
@@ -532,11 +532,11 @@ Tap Save payment to create a new entry or go back to cancel. A deleted entry or 
 
 ## G195 · Find records with the same value
 
-Open Search and choose Repeated values. Type a value or field name, such as Merchant. Enter # to see only repeated tags, or #week to narrow the list. Tap a result. You can also tap an underlined value or a coloured tag on a saved record.
+Open Search and choose Repeated values. The list groups values by field, with merchants, stores, tags and products first. Type a value or field name, such as Merchant. Enter # to see only repeated tags, or #week to narrow the list. Tap a result. You can also tap an underlined value or a coloured tag on a saved record.
 
 Soldi checks all dates in the active profile. It looks for the same value in the same field on at least two records. A store and a merchant with the same name stay separate. A single use stays plain. Each purchased item counts as a line, so buying three units on one line counts once.
 
-For example, tap a store you visited twice. Transactions shows both payments. Purchased items includes the items on those payments. Tap a repeated product instead to see just its lines and the payments that contain them. Bank movements shows matching statements, including movements linked to those payments.
+For example, tap a store you visited twice. Look under Transactions for both payments and under Purchased items for the items you bought. Tap a repeated product to see just its lines and the payments that contain them. Under Bank movements you can find matching statements, including movements linked to those payments.
 
 To compare when you pay, try Day of week, Month or Time of day. Dates and times use the payment time on your device. A week starts on Monday and follows the ISO week year, which can differ from the calendar year in late December or early January. Since previous payment compares elapsed time between consecutive transactions to the second. A bank statement's booking date alone supplies no time of purchase.
 

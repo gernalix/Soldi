@@ -1,7 +1,7 @@
 {
   "version": "1",
   "reviewer": "Codex",
-  "scope": "Review repeated fields, local calendar values, item and statement counts, offline navigation and the four new help targets. Retain the published identities and reserve G195 below Search for anonymous verification. Document the automatic backup interval and check pending changes and manual publication on Android.",
+  "scope": "Review repeated fields and the local calendar within the active ledger, the four help targets and the search order observed on Android. Retain the published identities and reserve G195 below Search for anonymous verification. Clarify and check the existing automatic backup interval, pending changes and manual publication.",
   "publicBindingCheck": {
     "revision": "c83b245e11d062b21c558cfd15649dd1db8229e9",
     "job": "https://github.com/gernalix/Soldi/actions/runs/52804524065/job/163450248033",
@@ -259,7 +259,7 @@
     },
     "G195": {
       "decision": "new",
-      "reason": "Cover field and time identity, independent record counts, date and profile scope, grouped results, recovery and statement limits."
+      "reason": "Review purchase-first ordering, typed and calendar fields, counts and navigation through payments, items and bank movements. Recheck search input and result taps separately on Android."
     }
   }
 }

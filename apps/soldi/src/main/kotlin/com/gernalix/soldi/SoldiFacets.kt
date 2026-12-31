@@ -10,10 +10,11 @@ import java.util.Locale
 
 /** Identities are scoped to one snapshot of one profile. Never persist them or put them in routes outside this process. */
 internal enum class FacetKind(val label: String, val icon: String) {
+    // Display order in Search. Give purchase details priority over dates and times.
+    MERCHANT("Merchant", "shop"), STORE("Store", "shop"), TAG("Tag", "tag"),
+    PRODUCT("Product", "shop"), CATEGORY("Category", "grid"), COUNTERPARTY("Counterparty", "list"),
     TITLE("Title", "list"), ACCOUNT("Account", "card"), CARD("Card", "card"),
-    MERCHANT("Merchant", "shop"), STORE("Store", "shop"), CATEGORY("Category", "grid"),
-    COUNTERPARTY("Counterparty", "list"), CURRENCY("Currency", "soldi"), PRODUCT("Product", "shop"),
-    TAG("Tag", "tag"), QUANTITY("Quantity", "bars"), DIRECTION("Type", "repeat"),
+    CURRENCY("Currency", "soldi"), QUANTITY("Quantity", "bars"), DIRECTION("Type", "repeat"),
     SOURCE("Source", "file"), RECURRENCE("Schedule", "calendar"), MACRO("Group", "folder"),
     NOTES("Notes", "edit"), BANK("Bank", "bank"), STATUS("Status", "checkring"),
     DESCRIPTION("Bank description", "file"), RAW("Statement field", "bank"),
@@ -144,7 +145,7 @@ internal class SoldiFacetIndex private constructor(
         val caption = normalized(value.caption)
     }
     private val catalogue = repeated.values.map(::Choice)
-        .sortedWith(compareBy<Choice> { it.label }.thenBy { it.caption })
+        .sortedWith(compareBy<Choice> { it.value.kind }.thenBy { it.caption }.thenBy { it.label })
 
     fun browse(text: String): List<Facet> {
         val tagsOnly = text.trimStart().startsWith('#')
